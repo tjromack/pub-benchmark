@@ -1,0 +1,15 @@
+# Private: the playbook and reference copies. Never commit.
+private/
+
+# Secrets and local data
+.env
+data/
+
+# Python / Node
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+.next/
+dist/
