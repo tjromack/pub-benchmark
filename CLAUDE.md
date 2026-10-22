@@ -82,6 +82,14 @@ multi-model jury elsewhere, and the key's error rate is measured by one blind hu
 - **A test that asserts only "not ok" can pass for the wrong reason.** Assert why the check failed; run
   `tools/mutation_check.py` after changing a check or its tests (M1: two mutants survived until the tests did).
 - **Appending long markdown to a file through a bash heredoc failed** with a quoting error (M0). Use the Edit tool.
+- **Gemini's free tier is 20 requests per model per day,** and its 429 carries a `retryDelay` of hours. Read the
+  quota details in the 429 body before tuning any retry loop (M3: the first loop would have slept 11 hours).
+- **A model alias isn't a model id.** `gemini-3.5-flash` was served by `gemini-3.6-flash`. Record the served id (the
+  response's `model` / `modelVersion`), never only the requested one.
+- **The Batches API can sit at "0 succeeded" for hours** and then finish all at once (M3: about 2.5 hours for 234).
+  That's normal; don't resubmit.
+- **A job started before a lock existed doesn't hold the lock.** When adding a lock while a job runs, hold it on
+  the job's behalf until it exits (M3).
 - **A labeler who sees the model's answer is not blind.** Build 3's suggestion-assisted labels came back 0/99
   overrides (FD-DEC 026). The audit page never shows, preloads or ships the jury's answer to the browser.
 

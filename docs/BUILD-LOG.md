@@ -13,7 +13,7 @@ Entry template: **What happened · Decisions · Learnings · What broke (+ fix) 
 | Phase 0 · scaffold | `e2e1b48` (approved) | 60 Build 3 candidates checked against their manifest hashes | 13 of 23 Build 3 unanswerable items were labeled with no document shown |
 | M0 · methodology, guide, schema | `3233f73` (approved) | 35 of 60 Build 3 items fit a single-document task; schema v2.0 catches 9 of 9 broken samples | Build 3's "unverifiable → abstain" rule would score hallucinations as abstentions |
 | M1 · finance candidates | `36f73e2` (approved) | 97 items: 35 Build 3 candidates + 28 construction pairs + 6 dev; all validate; 68 tests, 7/7 mutants | the first drafting prompt built 3 pairs from 76: anchors were the filer's everyday words |
-| M2 · Medicare corpus + candidates | (this entry) | 71 chapter revisions from 179 captures (154 ok / 2 partial / 23 failed, logged); 144 Medicare items (12 construction pairs + 120 drafted); 89 tests, 9/9 mutants | the extractor started chapter 10's body inside its table of contents; CMS rewords instead of deleting, so construction yielded 12 of 110 |
+| M2 · Medicare corpus + candidates | `28a89f6` (approved) | 71 chapter revisions from 179 captures (154 ok / 2 partial / 23 failed, logged); 144 Medicare items (12 construction pairs + 120 drafted); 89 tests, 9/9 mutants | the extractor started chapter 10's body inside its table of contents; CMS rewords instead of deleting, so construction yielded 12 of 110 |
 
 ---
 
@@ -271,3 +271,60 @@ Entry template: **What happened · Decisions · Learnings · What broke (+ fix) 
 - **Trevor: approve the M3 budget** (PB-DEC 036: cap $30, expected about $15 with Batches) before the jury runs.
 - M3: provider adapters (Gemini, through the recorder), the jury prompt and runner, Batches for the Opus half, the
   free-tier pacing for the Gemini half, and the key for the first items across both domains.
+
+---
+
+## 2026-10-22 — M3, first stage (the jury: Opus half done; Gemini on the free tier)
+
+### What happened
+- Trevor approved M2 and the M3 budget ($30).
+- **Built the jury:**
+  - a Gemini REST adapter and Anthropic Message Batches, both through the recorder;
+  - `pub_benchmark/jury.py`: the prompt (`jury-v1`, document first and cached), parsing, quote location (exact,
+    or differing only in whitespace, never fuzzier), sentence-level gold, and the decision rules;
+  - `tools/run_jury.py`: a budget check before any paid call, a spend ledger over every recorded jury call, and the
+    report.
+- **Pilot, 4 items at full price:** Opus answered in seconds. Gemini's first response took 40 minutes of 429
+  back-off for 6 seconds of work. Stopped the pilot and read the 429 body: **20 requests per model per day** on the
+  free tier, reset in 11 hours.
+- Trevor chose to stay on the free tier, keep developing in parallel, and have it scheduled daily (PB-DEC 037). Built
+  the daily cap, a fail-fast on an exhausted quota, the dev-first rotation, a lock file, and the Windows scheduled
+  task (03:00, tested with the lock held).
+- **Opus half:** one Message Batch of 234 requests, submitted about 15:10. It sat at "0 succeeded" for over two
+  hours, then finished at about 17:40, all 234 succeeded. **Jury spend: $18.87** (estimate at most $23; cap $30).
+- Added a 20-item dev slice with both labels in each domain. Rebuilt both domains offline and re-applied the jury.
+  2 items are fully keyed so far (the pilot's).
+
+### Decisions
+- PB-DEC 037: free tier, daily schedule, dev slice, development in parallel. The juror id is the served model.
+
+### Learnings
+- **Opus agrees with Opus's drafts 100% of the time.** On the 120 drafted Medicare items, Opus as juror gave exactly
+  the drafter's intended label every time. That's the self-agreement risk PB-DEC 034 named, now measured. The
+  Gemini verdict is what makes these labels mean anything, and the audit should be read with this in mind.
+- **The jury screen catches what the anchor check misses,** on the first look. Opus called 2 of 28 finance
+  construction items answerable:
+  - pb-fin-1047: Apple's later 10-K makes the "regulate technology companies" point through the EU Digital
+    Markets Act. That item was on M1's list of risky phrase anchors.
+  - pb-fin-1033: Walmart's later 10-K still lists its kinds of competitors, without "cash & carry" or
+    "hypermarkets".
+
+  Both will be contested unless Gemini disagrees. All 12 Medicare construction items held up.
+- **Build 3's labels mostly hold up against Opus:** 23 of 29 answerable agree, and 7 of 9 not answerable, with 2 more
+  failing plausibility. 5 Build 3 items are rejected as yes/no questions, the dev items PB-DEC 022 already
+  flagged.
+- **A model alias isn't a model:** `gemini-3.5-flash` → `gemini-3.6-flash`.
+
+### What broke (+ fix)
+- **The Gemini retry loop would have slept 11 hours** on a daily-quota 429. Now a retry delay over 10 minutes raises
+  `QuotaExhausted` and the run moves on, leaving those items pending with the reason.
+- **The batch job started before the lock existed,** so a 03:00 run could have overlapped it. Held the lock on its
+  behalf, with a watcher keeping it fresh until the job exited.
+- **The first priority-order code was muddled** (dead branches). Rewritten as one function, `free_tier_order`.
+
+### Open / next
+- The Gemini half runs daily from 03:00: dev items first (20 in the first run), then the rotation. The M3 gate (a
+  key for the first ~50 items across both domains) is about 3 days out.
+- **Parallel:** M4's runner. The answer prompt and reply classification are written and tested (`runner.py`,
+  `answer-v1`). Next is the run loop with cost and latency. Shake-out on the dev slice needs a small budget (under
+  $5, PB-DEC 036): ask Trevor before any paid call.

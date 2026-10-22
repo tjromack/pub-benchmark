@@ -85,8 +85,15 @@ Decisions already settled: `DECISIONS.md` PB-DEC 001–011. OPEN: 012–014.
 - [x] **Gate:** corpus locked with coverage stated; extraction failures logged and counted; construction labels
       re-checked by code. **← stop: needs Trevor's OK on the M3 budget**
 
-## M3 — the jury (needs PB-DEC 013)
-- [ ] Provider adapters behind the recorder; juror model ids from env
+## M3 — the jury — in progress (Gemini free tier: 20 calls a day, PB-DEC 037)
+- [x] Provider adapters behind the recorder (Anthropic direct + Message Batches; Gemini REST, served model recorded);
+      juror model ids from env; jury prompt `jury-v1`, quote location, sentence-level gold, decision rules
+      (`pub_benchmark/jury.py`; 12 tests)
+- [x] Opus 5.5 half: all 238 items (pilot of 4 + one batch of 234); **$18.87** of the $30 budget
+- [x] Free-tier pacing: daily cap, fail fast on an exhausted quota, dev-first rotation; scheduled task
+      "pub-benchmark daily jury" at 03:00 with a lock (tested)
+- [x] Dev slice of 20 items with both labels in each domain (PB-DEC 037)
+- [ ] Gemini half: 2 of 238 so far; about 20 a day (or one run once a Google balance is added)
 - [ ] Jury labels for every non-construction candidate, with stored rationales; plausibility screen
 - [ ] **Gate:** the first ~50 items across both domains have a key; jury agreement rate published; splits handled per
       the guide; keyless replay byte-identical. **← stop**

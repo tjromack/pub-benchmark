@@ -16,6 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from pub_benchmark import devslice  # noqa: E402
 from pub_benchmark.build3 import import_items  # noqa: E402
 from pub_benchmark.construct import absence, draft  # noqa: E402
 from pub_benchmark.construct.build import build  # noqa: E402
@@ -120,6 +121,10 @@ def main() -> int:
     recorder = Recorder(offline=a.offline)
     constructed, rejected = build(drafts(sources, corpus, recorder, model), corpus, model)
     items = sorted(imported + constructed, key=lambda i: i["id"])
+    # dev slice (PB-DEC 037): 2 construction pairs + 2 of Build 3's not-answerable candidates (its own label, known
+    # before any model output here), joining the 6 yes/no items
+    devslice.mark(items, pairs=2, singles=2, single_pool=lambda i: bool(i["provenance"]["origin"]) and
+                  i["provenance"]["origin"]["original_item"]["label"]["state"] == "not_answerable")
     problems = validate(items, corpus)
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text("".join(json.dumps(i, sort_keys=True, ensure_ascii=False) + "\n" for i in items),

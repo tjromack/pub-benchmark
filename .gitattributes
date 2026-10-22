@@ -1,3 +1,5 @@
 # LF everywhere: the inputs are checked by sha256 (inputs/filing-delta/MANIFEST.md), and span offsets index exact
 # bytes. A CRLF checkout would break both.
 * text=auto eol=lf
+# cmd.exe needs CRLF in batch files
+*.cmd text eol=crlf

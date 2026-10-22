@@ -16,6 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from pub_benchmark import devslice  # noqa: E402
 from pub_benchmark import drafted as drafted_sets  # noqa: E402
 from pub_benchmark.construct import absence, draft  # noqa: E402
 from pub_benchmark.construct.build import build  # noqa: E402
@@ -90,6 +91,8 @@ def main() -> int:
         items += new
         set_rows.append((doc, len(new), dropped))
     items.sort(key=lambda i: i["id"])
+    # dev slice (PB-DEC 037): 2 construction pairs + 4 drafted items, chosen by seed before any jury or model output
+    devslice.mark(items, pairs=2, singles=4, single_pool=lambda i: i["provenance"]["decision"] == "PB-DEC 035")
     from pub_benchmark.validate import validate  # noqa: E402
 
     problems = validate(items, corpus)

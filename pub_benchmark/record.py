@@ -13,6 +13,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -27,6 +28,10 @@ class OfflineMiss(RuntimeError):
 
 
 class MissingModel(RuntimeError):
+    pass
+
+
+class QuotaExhausted(RuntimeError):
     pass
 
 
@@ -70,14 +75,64 @@ class AnthropicProvider:
 
     def complete(self, request: dict) -> dict:
         t = time.perf_counter()
-        r = self._client.messages.create(**request)
-        usage = r.usage.to_dict() if hasattr(r.usage, "to_dict") else dict(r.usage)
-        return {"id": r.id, "model": r.model, "stop_reason": r.stop_reason,
-                "text": "".join(b.text for b in r.content if b.type == "text"), "usage": usage,
+        rec = message_record(self._client.messages.create(**request))
+        rec["latency_ms"] = round((time.perf_counter() - t) * 1000, 1)
+        return rec
+
+
+class GoogleProvider:
+    """Gemini `generateContent` over REST. The request is {"model", "body"}; the key comes from GOOGLE_API_KEY and is
+    never part of the recorded request. The free tier rate-limits (PB-DEC 034): calls are spaced, and a 429 is waited
+    out and retried, up to a limit."""
+
+    GAP_S = 4.0
+    MAX_429 = 12
+
+    def __init__(self) -> None:
+        import truststore  # TLS-inspecting proxy on this machine (CLAUDE.md gotcha)
+
+        truststore.inject_into_ssl()
+        self._key = model_from_env("GOOGLE_API_KEY")
+        self._last = 0.0
+
+    def complete(self, request: dict) -> dict:
+        import urllib.error
+        import urllib.request
+
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{request['model']}:generateContent"
+        data = json.dumps(request["body"]).encode("utf-8")
+        for attempt in range(self.MAX_429 + 1):
+            wait = self.GAP_S - (time.monotonic() - self._last)
+            if wait > 0:
+                time.sleep(wait)
+            t = time.perf_counter()
+            req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json",
+                                                                  "x-goog-api-key": self._key})
+            try:
+                with urllib.request.urlopen(req, timeout=600) as r:
+                    d = json.loads(r.read())
+                self._last = time.monotonic()
+                break
+            except urllib.error.HTTPError as e:
+                self._last = time.monotonic()
+                body = e.read().decode("utf-8", "replace")
+                m = re.search(r'"retryDelay":\s*"(\d+)', body)
+                delay = int(m.group(1)) + 2 if m else 30 * (attempt + 1)
+                if e.code == 429 and delay > 600:
+                    # a per-day quota (the free tier allows 20 requests per model per day): waiting is hours, so stop
+                    raise QuotaExhausted(f"Gemini daily quota exhausted; resets in about {delay // 3600} h") from None
+                if e.code in (429, 500, 503) and attempt < self.MAX_429:
+                    time.sleep(delay)
+                    continue
+                raise RuntimeError(f"Gemini {e.code}: {body[:300]}") from None
+        cand = (d.get("candidates") or [{}])[0]
+        text = "".join(p.get("text", "") for p in (cand.get("content") or {}).get("parts", []) if not p.get("thought"))
+        return {"model": d.get("modelVersion", request["model"]), "stop_reason": cand.get("finishReason"),
+                "text": text, "usage": d.get("usageMetadata", {}),
                 "latency_ms": round((time.perf_counter() - t) * 1000, 1)}
 
 
-PROVIDERS = {"anthropic": AnthropicProvider}
+PROVIDERS = {"anthropic": AnthropicProvider, "google": GoogleProvider}
 
 
 @dataclass
@@ -93,6 +148,9 @@ class Recorder:
     def _path(self, key: str) -> Path:
         return self.cache_dir / key[:2] / f"{key}.json"
 
+    def has(self, provider: str, request: dict) -> bool:
+        return self._path(request_key(provider, request)).exists()
+
     def complete(self, provider: str, request: dict) -> tuple[dict, str]:
         key = request_key(provider, request)
         p = self._path(key)
@@ -105,9 +163,52 @@ class Recorder:
             self.providers[provider] = PROVIDERS[provider]()
         response = self.providers[provider].complete(request)
         self.calls += 1
+        self.record(provider, request, response)
+        return response, key
+
+    def record(self, provider: str, request: dict, response: dict) -> None:
+        """Store a response obtained elsewhere (a Message Batches result) exactly as the direct path would."""
+        p = self._path(request_key(provider, request))
         p.parent.mkdir(parents=True, exist_ok=True)
         tmp = p.with_suffix(".part")
         tmp.write_text(json.dumps({"provider": provider, "request": request, "response": response}, sort_keys=True,
                                   ensure_ascii=False, indent=1), encoding="utf-8")
         os.replace(tmp, p)
-        return response, key
+
+
+def message_record(r) -> dict:
+    """An SDK Message (direct or from a batch) -> the plain, JSON-serialisable recorded response."""
+    usage = r.usage.to_dict() if hasattr(r.usage, "to_dict") else dict(r.usage)
+    return {"id": r.id, "model": r.model, "stop_reason": r.stop_reason,
+            "text": "".join(b.text for b in r.content if b.type == "text"), "usage": usage}
+
+
+def run_batch(recorder: Recorder, requests: dict[str, dict], poll_s: float = 30.0, log=print) -> dict[str, str]:
+    """Send the not-yet-recorded Anthropic requests as one Message Batch (half price), wait, and record each result
+    under the same hash a direct call would use. -> {custom_id: error} for any that failed."""
+    todo = {cid: r for cid, r in requests.items() if not recorder.has("anthropic", r)}
+    if not todo:
+        return {}
+    if recorder.offline:
+        raise OfflineMiss(f"{len(todo)} requests have no recorded response (offline)")
+    if "anthropic" not in recorder.providers:
+        recorder.providers["anthropic"] = AnthropicProvider()
+    client = recorder.providers["anthropic"]._client
+    batch = client.messages.batches.create(requests=[{"custom_id": cid, "params": r} for cid, r in todo.items()])
+    log(f"batch {batch.id}: {len(todo)} requests submitted")
+    while True:
+        b = client.messages.batches.retrieve(batch.id)
+        if b.processing_status == "ended":
+            break
+        log(f"batch {batch.id}: {b.request_counts.processing} processing, {b.request_counts.succeeded} succeeded")
+        time.sleep(poll_s)
+    errors = {}
+    for res in client.messages.batches.results(batch.id):
+        if res.result.type == "succeeded":
+            rec = message_record(res.result.message)
+            rec["batch"] = True   # billed at the batch rate (pub_benchmark.spend)
+            recorder.record("anthropic", todo[res.custom_id], rec)
+            recorder.calls += 1
+        else:
+            errors[res.custom_id] = res.result.type
+    return errors

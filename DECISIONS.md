@@ -564,3 +564,37 @@ credits; Anthropic is paid from his own credits. Revises PB-DEC 031.
   Each later re-run on a new model release costs roughly $10–40 per model.
 - **Proposed budget caps:** M3 $30; M8 $70. A run that would cross its cap stops and asks. The recorder makes a
   stopped run resumable at no extra cost.
+
+> **M2 approved; M3 budget approved, $30 (Trevor, 2026-10-22).**
+
+## PB-DEC 037 — The jury on Gemini's free tier, a dev slice, and development in parallel (2026-10-22)
+**Status:** Decided. Trevor chose the free tier ("start with 2"), asked for a scheduled daily run, and asked to keep
+developing meanwhile.
+
+- **The limit, measured:** the free tier allows **20 requests per day per model**: quota
+  `GenerateRequestsPerDayPerProjectPerModel-FreeTier`, value 20, reset at midnight Pacific. The jury needs about
+  240 Gemini calls, so it takes about 12–13 days. Paid limits would take under an hour; Trevor may add a Google
+  balance later, and then `tools/run_jury.py --daily 0` finishes it in one run.
+- **The alias isn't the model:** `gemini-3.5-flash` is served by `gemini-3.6-flash` (the response's
+  `modelVersion`). A verdict records the model that served it, so PB-DEC 004 flags attach to the real id.
+- **Spending 20 calls a day well:**
+  - dev items first, so M4 can shake out the runner on labeled items;
+  - then a round-robin over (domain, source) groups in a seeded order (`free_tier_order`), so the first items
+    keyed are a cross-section. M3's gate (the first ~50 items across both domains keyed) is met in about 3 days.
+  - A 429 whose retry delay is over 10 minutes means the day's quota is gone: the run stops instead of sleeping.
+- **The daily run:**
+  - Windows scheduled task "pub-benchmark daily jury" runs `tools/daily_jury.cmd` daily at 03:00 local time (an hour
+    after the reset), or as soon as possible if missed. It logs to `data/logs/jury-daily.log` and commits nothing.
+  - `run_jury.py` holds a lock (`data/jury.lock`, taken over after 6 hours), so a scheduled run and a manual run
+    never write the datasets together.
+  - Tested by triggering the task while holding the lock: it started, saw the lock, logged and exited 0.
+- **The dev slice** (`pub_benchmark/devslice.py`, seeded, chosen at build time before any model output):
+  - finance: Build 3's 6 yes/no items, 2 construction pairs, and 2 of Build 3's not-answerable candidates;
+  - Medicare: 2 construction pairs and 4 drafted items.
+
+  That's 20 items, with both labels in each domain, never scored. It replaces the 6-item slice, which held only
+  answerable items, and a prompt can't be shaken out on items that never call for abstaining.
+- **Development continues in parallel:** M4 (runner), M5 (scoring), M9 (viewer) and M10 (release) don't need the full
+  key; M6–M8 do.
+- **Alternatives rejected:** spreading the free tier across several Gemini models (the "second juror" would then be
+  several different models); waiting for the key before building anything else.
