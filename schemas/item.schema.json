@@ -57,11 +57,12 @@
       "properties": {
         "text": {"type": "string", "minLength": 10},
         "author": {"$ref": "#/$defs/actor", "description": "who wrote the question; a model author is flagged on this item (PB-DEC 004)"},
-        "template": {"enum": ["what_does_say", "how_much_many", "why", "how_describe", "who_which", "other"], "description": "question form, for the leak check (labeling guide §2)"}
+        "template": {"enum": ["what_does_say", "what_value", "how_much_many", "why", "how_describe", "who_which", "yes_no", "other"], "description": "question form, for the leak check (labeling guide §2); yes_no is never scored"}
       }
     },
     "label": {
-      "type": "object",
+      "type": ["object", "null"],
+      "description": "null only while the label is pending (a candidate no jury has seen yet)",
       "additionalProperties": false,
       "required": ["answerable", "unanswerable_kind", "gold_answers", "evidence"],
       "properties": {
@@ -90,7 +91,7 @@
       "additionalProperties": false,
       "required": ["label_method", "construction", "jury", "human", "note", "origin", "decision"],
       "properties": {
-        "label_method": {"enum": ["construction", "jury", "human_adjudicated"]},
+        "label_method": {"enum": ["construction", "jury", "human_adjudicated", "pending"], "description": "pending: a candidate not yet labeled; never scored"},
         "construction": {
           "oneOf": [
             {"type": "null"},
@@ -168,10 +169,10 @@
           ]
         },
         "note": {
-          "type": "object",
+          "type": ["object", "null"],
           "additionalProperties": false,
           "required": ["text", "author", "model_written", "model_id"],
-          "description": "why the item is answerable or not, with its author (pin 2)",
+          "description": "why the item is answerable or not, with its author (pin 2); null only while the label is pending",
           "properties": {
             "text": {"type": "string", "minLength": 10},
             "author": {"enum": ["construction", "jury", "human"]},
@@ -185,12 +186,12 @@
             {
               "type": "object",
               "additionalProperties": false,
-              "required": ["source", "original_id", "original_provenance"],
+              "required": ["source", "original_id", "original_item"],
               "description": "an item imported from another dataset keeps its own record (PB-DEC 009)",
               "properties": {
                 "source": {"type": "string", "description": "e.g. filing-delta b4-input-v1"},
                 "original_id": {"type": "string"},
-                "original_provenance": {"type": "object", "description": "the imported item's provenance, verbatim"}
+                "original_item": {"type": "object", "description": "the imported item, verbatim: its label, spans and provenance"}
               }
             }
           ]
@@ -267,6 +268,14 @@
   },
   "allOf": [
     {
+      "if": {"properties": {"provenance": {"properties": {"label_method": {"const": "pending"}}}}},
+      "then": {"properties": {
+        "status": {"properties": {"state": {"enum": ["candidate", "dev"]}}},
+        "label": {"type": "null"},
+        "provenance": {"properties": {"note": {"type": "null"}}}}},
+      "else": {"properties": {"label": {"type": "object"}, "provenance": {"properties": {"note": {"type": "object"}}}}}
+    },
+    {
       "if": {"properties": {"label": {"properties": {"answerable": {"const": true}}}}},
       "then": {"properties": {"label": {"properties": {
         "evidence": {"minItems": 1}, "gold_answers": {"minItems": 1}, "unanswerable_kind": {"const": null}}}}}
@@ -301,7 +310,7 @@
       "then": {"properties": {"provenance": {"properties": {"human": {"type": "object"}}}}}
     },
     {
-      "if": {"properties": {"provenance": {"properties": {"note": {"properties": {"author": {"const": "human"}}}}}}},
+      "if": {"properties": {"provenance": {"properties": {"note": {"type": "object", "properties": {"author": {"const": "human"}}}}}}},
       "then": {"properties": {"provenance": {"properties": {"human": {"type": "object"}, "note": {"properties": {"model_written": {"const": false}, "model_id": {"const": null}}}}}}}
     },
     {

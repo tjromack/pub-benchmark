@@ -11,7 +11,8 @@ Entry template: **What happened · Decisions · Learnings · What broke (+ fix) 
 | Milestone | Commit | Headline (measured) | The break worth telling |
 |---|---|---|---|
 | Phase 0 · scaffold | `e2e1b48` (approved) | 60 Build 3 candidates checked against their manifest hashes | 13 of 23 Build 3 unanswerable items were labeled with no document shown |
-| M0 · methodology, guide, schema | (this entry) | 35 of 60 Build 3 items fit a single-document task; schema v2.0 catches 9 of 9 broken samples | Build 3's "unverifiable → abstain" rule would score hallucinations as abstentions |
+| M0 · methodology, guide, schema | `3233f73` (approved) | 35 of 60 Build 3 items fit a single-document task; schema v2.0 catches 9 of 9 broken samples | Build 3's "unverifiable → abstain" rule would score hallucinations as abstentions |
+| M1 · finance candidates | (this entry) | 97 items: 35 Build 3 candidates + 28 construction pairs + 6 dev; all validate; 68 tests, 7/7 mutants | the first drafting prompt built 3 pairs from 76: anchors were the filer's everyday words |
 
 ---
 
@@ -129,3 +130,79 @@ Entry template: **What happened · Decisions · Learnings · What broke (+ fix) 
   - the audit time (unmeasured; long sections make absence checks slow).
 - After approval: M1, finance candidates (Build 3 import + construction), starting with copying the verifier and
   writing the validator with committed forge/break tests.
+
+---
+
+## 2026-10-22 — M1 (finance candidates: Build 3 import + construction)
+
+### What happened
+- M0 approved; PB-DEC 015–023 decided.
+- **Corpus.** `tools/extract_filing_delta.py`, run with filing-delta's own Python at `b4-input-v1`, copied the
+  corpus into `data/finance/` (34 MB, gitignored): 144 filings, 238 section texts, 200 diffs. It committed two
+  manifests: hashes in `corpus/finance.json`, and the sections Build 3's jury saw for each item in
+  `corpus/build3-scopes.json`. All 202 Build 3 evidence spans re-read exactly.
+- **Package.**
+  - `pub_benchmark/`: text folding, the corpus reader (re-hashes every read), the validator, the Build 3 importer,
+    the recorder (copied from filing-delta and adapted, PB-DEC 027), and construction (sources → draft → absence
+    check → pairs).
+  - `tools/build_finance.py` writes `dataset/finance.jsonl` and `docs/finance-candidates.md`.
+  - `tools/mutation_check.py`.
+- **Import:** 41 of 60 Build 3 items. 35 are candidates and 6 dev (yes/no). 19 weren't imported: 13 with no
+  document, and 6 change questions that need two documents (PB-DEC 029 amends 022, which had sent those six to dev).
+- **Construction.** 188 eligible paragraphs, 76 selected, drafted by `claude-opus-5-5` (Trevor's choice). 28 pairs
+  pass the absence check under `draft-v2`; `draft-v1` built 3 (below). About 76 + 76 drafting calls; the cache is
+  1.3 MB.
+- **Result:** 97 items, all valid: 91 candidates, 6 dev.
+  - 28 labeled not answerable by construction.
+  - 63 pending the jury: 28 construction siblings, plus 35 from Build 3 (25 answerable and 10 not answerable there).
+- **Checks.**
+  - 68 tests pass.
+  - Mutation-checked: 7/7 mutants killed, after one fix.
+  - The offline rebuild replays 76 drafts with 0 calls, and both output files are byte-identical.
+  - No model id is hardcoded in code.
+
+### Decisions (PB-DEC 024–029)
+- 024: the corpus is copied once and pinned by hash, rather than importing filing-delta at run time.
+- 025: the validator's scope. The schema was amended before first use (`pending` label method, whole original item
+  in `origin`, two more question templates).
+- 026: construction sources: removed Item 1A paragraphs only, seeded, 8 per filer.
+- 027: the recorder copy. The provider is in the hash, and there's no default model.
+- 028: the drafter is Opus 5.5 (Trevor), with prompt `draft-v2`.
+- 029: corrections to 022: change questions aren't imported; Build 3's drafter is recorded as `claude-unrecorded`.
+
+### Learnings
+- **The check works; the anchors were the problem.** `draft-v1` produced anchors such as "pandemic", "tariffs",
+  "FDIC", "Ford Credit" and "joint venture", and variants such as "Middle East" for "Russia and Ukraine". With an
+  all-must-be-absent rule, one everyday word sinks the item: 71 of 76 failed the check. `draft-v2` asks for anchors
+  specific to the matter and variants that name the same thing: 28 of 76 built, with the check unchanged.
+- **Some rejections were right, and they show the diff's limit.** Pfizer's Chantix recall paragraph is "removed" by
+  the diff in two different year pairs, yet "Chantix" is still in the later filing both times: rewording the aligner
+  didn't match. JPMorgan's 2025 restyling to "JPMorganChase" makes many of its paragraphs look removed. The anchor
+  check is what separates removal from rewording.
+- **Yield and safety trade against each other, and v2 took some safety.** Several v2 anchors are the passage's own
+  wording rather than names: Netflix's "companies that promote our service", Apple's "regulate technology
+  companies" and "Internet-enabled devices", Coca-Cola's "cyber-strikes". These are the most likely false
+  "unanswerable" labels. For the M3 jury screen to pay most attention to: pb-fin-1009, 1021, 1041, 1047, 1049, 1053.
+  (Written by the session that also drafted them, so this is a pointer, not a label.)
+- **Question form already leans.** Among the Build 3 candidates, "how much/many" questions are 5 not answerable to 2
+  answerable. The pairs share one form by construction, and the question-only baseline (M5) will measure what's
+  left.
+- **Build 3's drafter has no recorded id.** Its 30 drafted candidates can't be matched to a leaderboard model for the
+  PB-DEC 004 flag. They're reported as drafted by an unrecorded Claude model.
+
+### What broke (+ fix)
+- **The schema's `note.author == human` rule fired on null notes.** A JSON Schema `if` tests `properties` vacuously
+  on null, so every pending item was told it needed a human record. The validator's first run on real items caught
+  it, and `"type": "object"` inside the `if` fixed it. Banked.
+- **Two of seven mutants survived the first test suite.** With casefolding removed, the case test still passed, because
+  the anchor then failed to match the *source* as well, and the test asserted only "not ok". With the left word
+  boundary removed, no test had an anchor appearing inside the end of a longer word. Tests now assert why a check
+  failed, and two boundary cases were added. Banked.
+- **First drafting run: 3 pairs from 76** (above). The fix was the prompt, not the check.
+
+### Open / next
+- Trevor's review of M1. The things worth a look:
+  - `docs/finance-candidates.md` (the 28 built pairs and the 48 rejections, each with its reason);
+  - PB-DEC 028 (the v2 trade-off);
+  - PB-DEC 029 (amends an approved decision).
+- PB-DEC 012 (second domain) blocks M2. PB-DEC 013 (jurors) blocks M3.

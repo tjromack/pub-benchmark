@@ -151,8 +151,9 @@ The 60 items in `inputs/filing-delta/` against this guide:
 | Disposition | Items | Count | Why |
 |---|---|---|---|
 | **Candidate for scoring** | answerable: QA04, 05, 07, 08, 12, 13, 14, 18, 21, 22, 23, 25, 27, 29, 30, 32, 34, 38, 39, 43, 44, 45, 55, 58, 59 · not answerable: QA02, 19, 24, 28, 33, 47, 49, 50, 51, 57 | 25 + 10 | Single document, content question. They still go through re-labeling under this guide (the jury sees the shown parts and rates plausibility) |
-| **Dev slice** | yes/no: QA11, 15, 17, 46, 52, 60 · change between two filings: QA16, 20, 35, 37, 42, 56 | 12 | Existence questions break §2; change questions need two documents. Both are useful for prompt shake-out, which never scores |
-| **Excluded: no document** | QA01, 03, 06, 09, 10, 26, 31, 36, 40, 41, 48, 53, 54 | 13 | The jurors were shown no filing text: the asked-about filing is outside the corpus, the company isn't in it, or it asks for advice. These fail P4 |
+| **Dev slice** | yes/no: QA11, 15, 17, 46, 52, 60 | 6 | Existence questions break §2, but they still serve for prompt shake-out, which never scores |
+| **Not imported: two documents** | change between two filings: QA16, 20, 35, 37, 42, 56 | 6 | An item has one document (amended at M1, PB-DEC 029; first proposed for the dev slice) |
+| **Not imported: no document** | QA01, 03, 06, 09, 10, 26, 31, 36, 40, 41, 48, 53, 54 | 13 | The jurors were shown no filing text: the asked-about filing is outside the corpus, the company isn't in it, or it asks for advice. These fail P4 |
 
 The 10 not-answerable candidates are all `undisclosed_detail` as worded. Several are borderline on §2 (QA47 asks for
 an executive's bonus, which a 10-K's narrative sections don't usually carry, so P2 may fail) and are left for the jury

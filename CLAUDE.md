@@ -75,6 +75,11 @@ multi-model jury elsewhere, and the key's error rate is measured by one blind hu
 - **The Windows console is cp1252.** Python printing non-ASCII to it crashes with `UnicodeEncodeError`. Set
   `PYTHONIOENCODING=utf-8`, or write to a file. A `�` on screen is the console, not the data (Build 3, M0).
 - **Labeling happens in a local page, never the claude.ai artifact viewer.** Labeling there failed in Build 3 (M6).
+- **JSON Schema `if` on a null value passes vacuously.** `{"properties": {"author": {"const": "human"}}}` is true for
+  `null`, so its `then` fires. Put `"type": "object"` inside any `if` that tests a nullable object (M1).
+- **A test that asserts only "not ok" can pass for the wrong reason.** Assert why the check failed; run
+  `tools/mutation_check.py` after changing a check or its tests (M1: two mutants survived until the tests did).
+- **Appending long markdown to a file through a bash heredoc failed** with a quoting error (M0). Use the Edit tool.
 - **A labeler who sees the model's answer is not blind.** Build 3's suggestion-assisted labels came back 0/99
   overrides (FD-DEC 026). The audit page never shows, preloads or ships the jury's answer to the browser.
 
