@@ -1,23 +1,21 @@
 """Pick the removed units that construction drafts questions from (labeling guide §4, PB-DEC 026). Deterministic.
 
-Eligible: a 10-K Item 1A unit that filing-delta's diff marks `removed`, on its own (not part of a split or merge),
+Finance: a 10-K Item 1A unit that filing-delta's diff marks `removed`, on its own (not part of a split or merge),
 from a pair with full text on both sides and no anomaly flag (a flag can mean a boundary error upstream, filing-delta
-FD-DEC 019). The unit must be a whole paragraph of 300 to 2,000 characters that starts like a sentence and ends with
+FD-DEC 019). Risk factors only: MD&A units are often removed just because the period rolled forward, and the later
+filing restates the figure (guide §4.1). Medicare units come from `pub_benchmark.medicare.diff` (PB-DEC 033).
+
+Either way the unit must be a whole paragraph of 300 to 2,000 characters that starts like a sentence and ends with
 one, so it states something a question can ask about and isn't a page-break fragment.
 
-Risk factors only: MD&A units are often removed just because the period rolled forward, and the later filing restates
-the figure (guide §4.1).
-
-Selection is a seeded shuffle within each company, taken round-robin across that company's year pairs, so every
-filer and every year is represented before any one contributes more.
+Selection is a seeded shuffle within each group (a filer, a manual chapter), taken round-robin across that group's
+version pairs, so every group and every pair is represented before any one contributes more.
 """
 from __future__ import annotations
 
 import hashlib
 import re
 from dataclasses import dataclass
-
-from ..corpus import FinanceCorpus
 
 SEED = "pb-m1-construction-v1"
 SECTION = "10K_1A"
@@ -28,20 +26,27 @@ _ENDS = re.compile(r"[.!?][\"'”’)]?$")
 
 @dataclass(frozen=True)
 class Source:
-    diff: str            # the diff file
-    cik: int
-    old: str             # accession of version t (the unit is in it)
-    new: str             # accession of version t+1 (the unit is gone from it)
+    diff: str            # the version pair it was removed in
+    group: object        # what selection spreads across: a filer's CIK, a manual chapter
+    old: str             # document key of version t (the unit is in it)
+    new: str             # document key of version t+1 (the unit is gone from it)
     start: int
     end: int
     text: str
+    part: str = SECTION
+    context: str = ""    # the section heading over the unit, when the domain has one
 
     @property
     def key(self) -> str:
-        return f"{self.old}|{SECTION}|{self.start}"
+        return f"{self.old}|{self.part}|{self.start}"
 
 
-def eligible(corpus: FinanceCorpus) -> list[Source]:
+def paragraph_ok(t: str) -> bool:
+    return MIN_CHARS <= len(t) <= MAX_CHARS and bool(_STARTS.match(t)) and bool(_ENDS.search(t.strip()))
+
+
+def eligible(corpus) -> list[Source]:
+    """Finance: removed Item 1A paragraphs from filing-delta's diffs."""
     out = []
     for meta in corpus.manifest["diffs"]:
         if meta["section"] != SECTION or meta["state"] != "full -> full" or meta["flags"]:
@@ -53,7 +58,7 @@ def eligible(corpus: FinanceCorpus) -> list[Source]:
                 continue
             kind, s, e = d["old_units"][op["old"][0]]
             t = text[s:e]
-            if kind == "paragraph" and MIN_CHARS <= len(t) <= MAX_CHARS and _STARTS.match(t) and _ENDS.search(t.strip()):
+            if kind == "paragraph" and paragraph_ok(t):
                 out.append(Source(meta["file"], meta["cik"], meta["old"], meta["new"], s, e, t))
     return out
 
@@ -62,18 +67,18 @@ def _rank(src: Source) -> str:
     return hashlib.sha256(f"{SEED}|{src.key}".encode()).hexdigest()
 
 
-def select(sources: list[Source], per_company: int) -> list[Source]:
-    """Up to `per_company` units per filer: seeded order within each year pair, then round-robin across pairs."""
+def select(sources: list[Source], per_group: int) -> list[Source]:
+    """Up to `per_group` units per group: seeded order within each version pair, then round-robin across pairs."""
     picked = []
-    for cik in sorted({s.cik for s in sources}):
+    for g in sorted({s.group for s in sources}, key=lambda g: (isinstance(g, str), g)):   # CIKs stay numeric
         by_pair: dict[str, list[Source]] = {}
-        for s in sorted((s for s in sources if s.cik == cik), key=_rank):
+        for s in sorted((s for s in sources if s.group == g), key=_rank):
             by_pair.setdefault(s.diff, []).append(s)
         queues = [by_pair[k] for k in sorted(by_pair, key=lambda k: _rank(by_pair[k][0]))]
         mine = []
-        while len(mine) < per_company and any(queues):
+        while len(mine) < per_group and any(queues):
             for q in queues:
-                if q and len(mine) < per_company:
+                if q and len(mine) < per_group:
                     mine.append(q.pop(0))
         picked += mine
     return picked

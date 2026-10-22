@@ -116,6 +116,14 @@ Construction makes an unanswerable item whose label code can check, and an answe
 **Why this is plausible by construction:** the source's own previous version answered the question, which is P2's
 strongest reason.
 
+## 4a. Drafted question sets (PB-DEC 035)
+
+Where construction yields little (the Medicare manual mostly rewords rather than deletes), a model reads a document
+whole and proposes questions on both sides, following §1–§3. Answerable proposals must quote their answering
+sentences, and code drops any whose quote isn't in the document. Unanswerable proposals must name their kind and their
+P2 reason. Every drafted item starts with its label pending, and the jury decides it. The drafter's intent is never
+stored on the item, so neither the jury nor the auditor sees it.
+
 ## 5. Pairs
 
 A **pair** is two items with the same question text asked of two documents: one where it's answerable and one where

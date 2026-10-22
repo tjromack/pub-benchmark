@@ -12,7 +12,8 @@ Entry template: **What happened · Decisions · Learnings · What broke (+ fix) 
 |---|---|---|---|
 | Phase 0 · scaffold | `e2e1b48` (approved) | 60 Build 3 candidates checked against their manifest hashes | 13 of 23 Build 3 unanswerable items were labeled with no document shown |
 | M0 · methodology, guide, schema | `3233f73` (approved) | 35 of 60 Build 3 items fit a single-document task; schema v2.0 catches 9 of 9 broken samples | Build 3's "unverifiable → abstain" rule would score hallucinations as abstentions |
-| M1 · finance candidates | (this entry) | 97 items: 35 Build 3 candidates + 28 construction pairs + 6 dev; all validate; 68 tests, 7/7 mutants | the first drafting prompt built 3 pairs from 76: anchors were the filer's everyday words |
+| M1 · finance candidates | `36f73e2` (approved) | 97 items: 35 Build 3 candidates + 28 construction pairs + 6 dev; all validate; 68 tests, 7/7 mutants | the first drafting prompt built 3 pairs from 76: anchors were the filer's everyday words |
+| M2 · Medicare corpus + candidates | (this entry) | 71 chapter revisions from 179 captures (154 ok / 2 partial / 23 failed, logged); 144 Medicare items (12 construction pairs + 120 drafted); 89 tests, 9/9 mutants | the extractor started chapter 10's body inside its table of contents; CMS rewords instead of deleting, so construction yielded 12 of 110 |
 
 ---
 
@@ -206,3 +207,67 @@ Entry template: **What happened · Decisions · Learnings · What broke (+ fix) 
   - PB-DEC 028 (the v2 trade-off);
   - PB-DEC 029 (amends an approved decision).
 - PB-DEC 012 (second domain) blocks M2. PB-DEC 013 (jurors) blocks M3.
+
+---
+
+## 2026-10-22 — M2 (Medicare corpus + candidates)
+
+### What happened
+- Trevor approved M1 and delegated the open decisions: "go with your recommended best suggestions". Resolved as
+  PB-DEC 030 (CMS Medicare Benefit Policy Manual), 031 (jury and leaderboard) and 032 (about 200 items; audit
+  n = 50).
+- Trevor added OpenAI and Google keys and said neither account has credits. Checked with one minimal request
+  each: OpenAI `credit_balance_exhausted`; Google's free tier serves `gemini-3.5-flash` but not
+  `gemini-3.1-pro-preview`. The jury is revised to Opus 5.5 + Gemini 3.5 Flash (PB-DEC 034).
+- **Fetch:** 179 Internet Archive captures of the 16 chapter PDFs since 2016, 114 MB, about 5 minutes at 1.5 s
+  between requests. One connection drop was retried.
+- **Extract:** 154 ok, 2 partial, 23 failed → 71 documents in 15 chapters. Chapter 15 (785k characters) is over the
+  new 450k context cap.
+- **Candidates:**
+  - Construction over 56 consecutive revision pairs: 110 eligible removed paragraphs, 12 pairs built.
+  - Drafted sets: 15 chapters × 8 = 120 items, every answerable quote verified.
+  - 144 Medicare items in all, every one valid.
+- The corpus, builder and validator now work for any domain. Finance was rebuilt offline with the same 28 pairs.
+- **Spend:** $7.26 of Opus 5.5 in all to date (drafting only).
+
+### Decisions (PB-DEC 030–036)
+- 030–032: the delegated resolutions above.
+- 033: the Medicare corpus (captures, extraction, diff); the 450k cap; hyphen rejoining in folding.
+- 034: jury = Opus 5.5 + Gemini 3.5 Flash; OpenAI absent until credits; known weaknesses disclosed.
+- 035: drafted question sets, labeled by the jury, with the drafter's intent kept off the items.
+- 036 *proposed*: Batches + document-first caching; budget caps M3 $30, M8 $70.
+
+### Learnings
+- **The contents list is the trap in a manual, as the pointer stub was in a 10-K.** Chapter 10's last contents
+  entry is followed, three lines on, by the first section's revision line, so "a heading with a revision line within
+  three lines" started the body inside the contents. A heading can only wrap onto non-heading lines; the fix is that
+  rule, plus a mutant that removes it.
+- **CMS rewords; it rarely deletes.** 97 of 110 "removed" paragraphs still had their anchors in the next revision.
+  The ones read by hand were rewrites (the 190-day lifetime limit, the hospice cap methods). A 60% word-containment
+  diff calls a heavy rewrite "removed", and the anchor check is what catches it. Construction is a finance-shaped
+  method. Medicare's unanswerables come mostly from drafted sets (PB-DEC 035).
+- **Measure tokens, don't assume 4 characters each.** These documents run about 2.9 characters per token, so
+  estimates built on 4 would be about 30% low.
+- **The drafter can mirror forms when told to.** Templates matched exactly across the drafted answerable and
+  unanswerable questions. Length differs slightly (median 18 and 20 words), and that is what the question-only
+  baseline is for.
+
+### What broke (+ fix)
+- **The body started in the table of contents** (above). It showed up in the first run against the current PDFs,
+  before any capture was processed.
+- **Revision lines in the wild:** `(Rev. 12421; Issued; 12-21-23)` with two stacked lines, `(Rev. 198, 11- 06-14)`
+  with a space inside the date, and 2017 captures with none at all. The pattern was made tolerant, the highest
+  revision is taken, and when the contents page has none it falls back to the highest section revision (`partial`).
+- **A test caught a header window that was too wide.** The first 15 non-blank lines reached past a short contents
+  page into the body, so a section's revision could be read as the chapter's. The window now ends at the first
+  numbered heading.
+- **Chapter 3's PDF moved.** `bp102c03.pdf` now serves CMS's "Page Not Found" page, which correctly extracts as
+  `failed`. The fetcher tries both names.
+- **Almost fixed something that wasn't broken:** the `�` in console output looked like lost characters. `ascii()`
+  showed real `§ – ’ •`. Banked.
+- **Construction yield** (above): not a bug. The cheap step (all 110 paragraphs instead of 53) gave 5 more pairs.
+
+### Open / next
+- **Trevor: approve the M3 budget** (PB-DEC 036: cap $30, expected about $15 with Batches) before the jury runs.
+- M3: provider adapters (Gemini, through the recorder), the jury prompt and runner, Batches for the Opus half, the
+  free-tier pacing for the Gemini half, and the key for the first items across both domains.

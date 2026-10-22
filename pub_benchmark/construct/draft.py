@@ -49,9 +49,56 @@ Reply with one JSON object and nothing else:
 "anchors": [{"term": "...", "variants": ["...", "..."]}]}"""
 
 
-def build_request(company: str, passage: str, model: str) -> dict:
-    user = f"Company: {company}\n\nParagraph from its 10-K risk factors:\n\n{passage}"
-    return {"model": model, "max_tokens": MAX_TOKENS, "system": SYSTEM,
+MEDICARE_SYSTEM = """You draft questions for a public benchmark that tests whether a model answers from a document \
+when it can, and says so when the document doesn't contain the answer. The documents are chapters of the CMS \
+Medicare Benefit Policy Manual (Pub. 100-02).
+
+You will see one paragraph from a chapter of that manual, with the section it sits in. Write one question that this \
+paragraph answers. The same question will also be asked of the chapter's next revision, so it must make sense for \
+either revision.
+
+Rules for the question:
+1. It asks about one specific thing the paragraph states: a named condition, requirement, provider type, service, \
+time limit, exception, form or definition. The paragraph alone must answer it.
+2. It asks what the manual says: "What does {doc} say about ...?", "Under what conditions does {doc} say ...?", \
+"How does {doc} define ...?", "Which ... does {doc} list ...?". Never a yes/no question, and never "does it \
+mention" or "does it discuss".
+3. It contains the placeholder {doc} exactly once, where the document is named. {doc} will be replaced by text such \
+as "Chapter 10 of the Medicare Benefit Policy Manual (Rev. 13459)". Don't write a chapter number, a revision \
+number or a date anywhere else.
+4. It doesn't quote the paragraph or give away the answer.
+5. It asks what the manual says Medicare covers or requires. Never whether a person should get a service, what a \
+claim will pay, or any medical, billing or legal advice. No prediction, no opinion, and no premise the paragraph \
+doesn't support.
+
+Anchors: list 1 to 3 anchor terms, each a word or short phrase copied exactly from the paragraph, that are specific \
+to the matter the question asks about: a name, a defined term or a distinctive phrase that any passage about this \
+particular matter would have to contain, and that a passage about anything else would rarely contain. The question \
+must be about the matter the anchors name, so that a chapter without those terms can't answer it.
+- Never use as an anchor a word the chapter would use throughout anyway: "Medicare", "beneficiary", "contractor", \
+"A/B MAC", "coverage", "physician", "claim", "payment", or the chapter's own subject (for example "ambulance" in \
+the ambulance chapter).
+- For each anchor, list its variants: only other ways of writing that same term, such as other spellings, \
+abbreviations, spelled-out forms and exact synonyms. A variant must name the same thing, never a broader or related \
+topic. The variants matter: if the next revision says the same thing in different words, they must catch it.
+
+If the paragraph states nothing specific enough for such a question (a cross-reference, a general statement), set \
+"usable" to false and say why.
+
+Reply with one JSON object and nothing else:
+{"usable": true, "reason": "", "question": "...", "answer": "the short answer, from the paragraph", \
+"anchors": [{"term": "...", "variants": ["...", "..."]}]}"""
+
+
+def build_request(group: str, passage: str, model: str, domain: str = "finance", context: str = "") -> dict:
+    """The finance request is unchanged from M1, so its recorded drafts still replay by hash."""
+    if domain == "finance":
+        system, user = SYSTEM, f"Company: {group}\n\nParagraph from its 10-K risk factors:\n\n{passage}"
+    elif domain == "medicare":
+        system, user = MEDICARE_SYSTEM, f"Chapter: {group}\nSection: {context}\n\nParagraph:\n\n{passage}"
+    else:
+        raise ValueError(f"no drafting prompt for domain {domain!r}")
+    return {"model": model, "max_tokens": MAX_TOKENS, "system": system,
             "messages": [{"role": "user", "content": user}]}
 
 

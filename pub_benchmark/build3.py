@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import re
 
-from .corpus import PART_HEADING, FinanceCorpus
+from .corpus import CONTEXT_CAP, PART_HEADING, FinanceCorpus
 
 SOURCE = "filing-delta b4-input-v1"
 # Build 3's questions were drafted in the Claude Code session that built it; its model id wasn't recorded.
@@ -62,8 +62,13 @@ def import_items(originals: list[dict], scopes: dict[str, list[dict]], corpus: F
             continue
         f = corpus.filings[accs.pop()]
         parts = [s["section"] for s in scope if s["accession"] == f.accession]
-        state, reason = ("dev", "yes/no existence question (labeling guide §2)") if YES_NO.match(q) else \
-            ("candidate", None)
+        size = sum(f.parts[p]["chars"] for p in parts)
+        if size > CONTEXT_CAP:
+            state, reason = "excluded", f"context of {size:,} characters is over the {CONTEXT_CAP:,} cap"
+        elif YES_NO.match(q):
+            state, reason = "dev", "yes/no existence question (labeling guide §2)"
+        else:
+            state, reason = "candidate", None
         items.append({
             "schema_version": "2.0",
             "id": f"pb-fin-{int(oid.removeprefix('fd-qa-')):04d}",

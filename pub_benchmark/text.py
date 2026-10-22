@@ -15,11 +15,15 @@ _MAP = str.maketrans({
     " ": " ", " ": " ", " ": " ",
 })
 _WS = re.compile(r"\s+")
+_BROKEN_HYPHEN = re.compile(r"(?<=\w)- (?=\w)")
 
 
 def fold(s: str) -> str:
-    """Casefolded, NFKC, typography mapped to ASCII, whitespace collapsed to single spaces."""
-    return _WS.sub(" ", unicodedata.normalize("NFKC", s.translate(_MAP)).casefold()).strip()
+    """Casefolded, NFKC, typography mapped to ASCII, whitespace collapsed to single spaces, and a hyphen that a
+    line break separated from the rest of its word rejoined ("bed-\\nconfinement" -> "bed-confinement"; PDF text
+    breaks lines there, PB-DEC 033)."""
+    s = _WS.sub(" ", unicodedata.normalize("NFKC", s.translate(_MAP)).casefold()).strip()
+    return _BROKEN_HYPHEN.sub("-", s)
 
 
 def word_pattern(term: str) -> re.Pattern:

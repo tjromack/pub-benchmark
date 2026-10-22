@@ -61,7 +61,7 @@ def report(items, skipped, n_eligible, sources, rejected, model) -> str:
          "scored, and only the construction labels exist yet. The jury (M3) labels the rest.", "",
          "## Summary", "",
          f"- **{len(items)} items** in `dataset/finance.jsonl`: {by_state['candidate']} candidates, "
-         f"{by_state['dev']} dev. Every one passes `pub_benchmark.validate` (schema, span re-read, hash re-check, "
+         f"{by_state['dev']} dev, {by_state['excluded']} excluded (context over the cap). Every one passes `pub_benchmark.validate` (schema, span re-read, hash re-check, "
          "construction re-check, pair check).",
          f"- From Build 3: {sum(1 for i in items if i['provenance']['origin'])} imported, {len(skipped)} not "
          "imported (below).",
@@ -98,10 +98,10 @@ def report(items, skipped, n_eligible, sources, rejected, model) -> str:
                             for a in u["provenance"]["construction"]["anchors"])
         L.append(f"| {u['pair']['pair_id']} | {u['id']} | {u['pair']['sibling_id']} | {u['question']['text']} | "
                  f"{anchors} |")
-    L += ["", "### Rejected", "", "| Company | Years | Stage | Reason | Drafted question |", "|---|---|---|---|---|"]
+    L += ["", "### Rejected", "", "| Company | Versions | Stage | Reason | Drafted question |", "|---|---|---|---|---|"]
     for r in rejected:
         reason = r["reason"].replace("|", "/")
-        L.append(f"| {r['company']} | {r['years']} | {r['stage']} | {reason} | {r.get('question', '')} |")
+        L.append(f"| {r['group']} | {r['versions']} | {r['stage']} | {reason} | {r.get('question', '')} |")
     return "\n".join(L) + "\n"
 
 

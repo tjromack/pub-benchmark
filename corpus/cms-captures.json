@@ -1,0 +1,1438 @@
+{
+ "captures": [
+  {
+   "archive_url": "https://web.archive.org/web/20160810224633id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c01.pdf",
+   "bytes": 218907,
+   "chapter": "01",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c01.pdf",
+   "sha256": "e45286efb88d9d664e0e971de6a01919e1c14fbf31dfa782a5c283b050963a0a",
+   "timestamp": "20160810224633"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20170104222113id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c01.pdf",
+   "bytes": 499750,
+   "chapter": "01",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c01.pdf",
+   "sha256": "1cb1014721bb9bc68244fb2238b4196bf283ed288dea76cbfa751515b474773a",
+   "timestamp": "20170104222113"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20170308223310id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c01.pdf",
+   "bytes": 500070,
+   "chapter": "01",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c01.pdf",
+   "sha256": "83da438cfa56a5df5e0696ce1b5b21ad52403b8e9a9abdeae7e4efb2374ff306",
+   "timestamp": "20170308223310"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20170611071221id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c01.pdf",
+   "bytes": 603984,
+   "chapter": "01",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c01.pdf",
+   "sha256": "b83dd1f118463b1a95e9da9c92751d4a2e86ddb457e774b9a8bc9950b15927b9",
+   "timestamp": "20170611071221"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20211104214443id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c01.pdf",
+   "bytes": 536977,
+   "chapter": "01",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c01.pdf",
+   "sha256": "39d4eb5926ade5c153e4db7a0451bdfab0f9dc1bb8f070172c22aee9fbcdce6a",
+   "timestamp": "20211104214443"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20211211111304id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c01.pdf",
+   "bytes": 690022,
+   "chapter": "01",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c01.pdf",
+   "sha256": "a1c2a6b299ab6e485b5408b833390fe1a834945d66a5397ab2786de80b0e684b",
+   "timestamp": "20211211111304"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20220119000617id_/http://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c01.pdf",
+   "bytes": 695686,
+   "chapter": "01",
+   "cms_url": "http://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c01.pdf",
+   "sha256": "2579dcd1e3359f8749b14c01e0353bbc0bd9d1f2e3b0704346dede02e635b9f0",
+   "timestamp": "20220119000617"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20160825013452id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c02.pdf",
+   "bytes": 95936,
+   "chapter": "02",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c02.pdf",
+   "sha256": "9b91cf65b58c73de463aad032828cc69d781cd12915272bac2c8854814044868",
+   "timestamp": "20160825013452"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20190117082331id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c02.pdf",
+   "bytes": 105223,
+   "chapter": "02",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c02.pdf",
+   "sha256": "29e980bb9bafaa0d28bb338cb059544b9f24bc2a22b1edcf2d6d3179a7173490",
+   "timestamp": "20190117082331"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20220119001016id_/http://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c02.pdf",
+   "bytes": 113942,
+   "chapter": "02",
+   "cms_url": "http://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c02.pdf",
+   "sha256": "5880fbbafad34895870bf8d18514bb5ba3d45726dcfbd6c9ee896ca9423a9664",
+   "timestamp": "20220119001016"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20170202195243id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c03.pdf",
+   "bytes": 30747,
+   "chapter": "03",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c03.pdf",
+   "sha256": "9791b5d71e52f3b30819bbc58927e5f3c200b78c257f5f8d72f23194b109e6db",
+   "timestamp": "20170202195243"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20191107082547id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c03.pdf",
+   "bytes": 41583,
+   "chapter": "03",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c03.pdf",
+   "sha256": "2988696fde0879df19801c820fe1b9ac78b7ff27c7d9725e9b579119f443dc1d",
+   "timestamp": "20191107082547"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20201022005710id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c03pdf.pdf",
+   "bytes": 41583,
+   "chapter": "03",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c03pdf.pdf",
+   "sha256": "2988696fde0879df19801c820fe1b9ac78b7ff27c7d9725e9b579119f443dc1d",
+   "timestamp": "20201022005710"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20170201233755id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c04.pdf",
+   "bytes": 33806,
+   "chapter": "04",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c04.pdf",
+   "sha256": "f62594f3fda38c75fa6969e67f742d8915bfdcbca9db1582372a83dfdb5c1b3a",
+   "timestamp": "20170201233755"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20170119014452id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c05.pdf",
+   "bytes": 100067,
+   "chapter": "05",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c05.pdf",
+   "sha256": "b0e38ae28931e81e93f360cf48e12f11f56c9be6888950ff612eeb44a502a1eb",
+   "timestamp": "20170119014452"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20170201233757id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c05.pdf",
+   "bytes": 88786,
+   "chapter": "05",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c05.pdf",
+   "sha256": "fc8736f597d015ebccef9cc1c59cf41a94034051f819adcead867844a9d793cc",
+   "timestamp": "20170201233757"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20190404032430id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c05.pdf",
+   "bytes": 79962,
+   "chapter": "05",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c05.pdf",
+   "sha256": "0ab0d19aeb28d61bed9e3cc2e6445a32bfc6f32426d0a0a231587ad681b7712c",
+   "timestamp": "20190404032430"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20160106020358id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c06.pdf",
+   "bytes": 192133,
+   "chapter": "06",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c06.pdf",
+   "sha256": "8e83c0da5d1c5f0e51b0e880c46b7e230faf54f21311050ad7594199538c3bbb",
+   "timestamp": "20160106020358"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20170201233759id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c06.pdf",
+   "bytes": 224804,
+   "chapter": "06",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c06.pdf",
+   "sha256": "f0433bf999724538771280e3b9c48efe5e805d695cae10df496ebec3890f476d",
+   "timestamp": "20170201233759"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20200302104135id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c06.pdf",
+   "bytes": 198742,
+   "chapter": "06",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c06.pdf",
+   "sha256": "673c5c6c478782822f13d4f1fd7349c0b17cc15f797c3e0d19f661bf0a33a5f6",
+   "timestamp": "20200302104135"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20210308005348id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c06.pdf",
+   "bytes": 199993,
+   "chapter": "06",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c06.pdf",
+   "sha256": "fb72b3330e22bd744edac86950663ef01c923a30566d6057296e42ab8cd18b1e",
+   "timestamp": "20210308005348"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20210323040403id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c06.pdf",
+   "bytes": 220662,
+   "chapter": "06",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c06.pdf",
+   "sha256": "f5c5245e1212b48b57562df6c215d2a0b6758f3a065680a583686f87149e4fcf",
+   "timestamp": "20210323040403"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20220308120101id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c06.pdf",
+   "bytes": 379011,
+   "chapter": "06",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c06.pdf",
+   "sha256": "8c30d1acb4e9d4ce108b51a81c62736a85d069aeddceb85f125f150d23aa46c2",
+   "timestamp": "20220308120101"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20240114181920id_/https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/bp102c06.pdf",
+   "bytes": 427800,
+   "chapter": "06",
+   "cms_url": "https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/bp102c06.pdf",
+   "sha256": "32501cdb7c6ed39a2ac82ca1e1512e47af3792fd5933a7643e71646780881c4f",
+   "timestamp": "20240114181920"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20160119051804id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c07.pdf",
+   "bytes": 465968,
+   "chapter": "07",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c07.pdf",
+   "sha256": "0ff536e0fdb950ed7876556aadf6661e2ed5f45f3ace5c9218140ffdf2ffc1fc",
+   "timestamp": "20160119051804"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20170412223823id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c07.pdf",
+   "bytes": 474729,
+   "chapter": "07",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c07.pdf",
+   "sha256": "46b42eb5210d4b6232db677213c7fc113883d4c3248766274f86845437c254b2",
+   "timestamp": "20170412223823"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20190425034343id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c07.pdf",
+   "bytes": 466321,
+   "chapter": "07",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c07.pdf",
+   "sha256": "3e5b8e34d21e559df3624f6f7464d419bd6580d6030fef9a0454d8ba81bdfd74",
+   "timestamp": "20190425034343"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20200511212341id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c07.pdf",
+   "bytes": 505395,
+   "chapter": "07",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c07.pdf",
+   "sha256": "54d6f3fbd7805c7232524d9e8013f57ab13c98f81818c8b7798dc73b767ea565",
+   "timestamp": "20200511212341"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20210204122133id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c07.pdf",
+   "bytes": 556046,
+   "chapter": "07",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c07.pdf",
+   "sha256": "0c3990e38591b50441dc20bf2c19b2196b325e720f212a9270e3e9e5a0dcc2a9",
+   "timestamp": "20210204122133"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20210812081315id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c07.pdf",
+   "bytes": 783809,
+   "chapter": "07",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c07.pdf",
+   "sha256": "17f9c2a280717495c7f9cc225bc82c315ff2ba7956a1cec4b78d04b1b131c61b",
+   "timestamp": "20210812081315"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20211017035131id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c07.pdf",
+   "bytes": 789286,
+   "chapter": "07",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c07.pdf",
+   "sha256": "d4d9d92184cf259830891a937f6bc5c23aa9bdfd1e9c16a083420c161f300d76",
+   "timestamp": "20211017035131"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20220107115426id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c07.pdf",
+   "bytes": 797900,
+   "chapter": "07",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c07.pdf",
+   "sha256": "7c28d354f1d7099573514f02f9185d4229fa84799905e9a9dec5926525e8673e",
+   "timestamp": "20220107115426"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20220605130935id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c07.pdf",
+   "bytes": 786797,
+   "chapter": "07",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c07.pdf",
+   "sha256": "366d3c93cf0e52d63180fd93a9d0e8aec2be683bc7b9db5ec7b3f6e5a95784ed",
+   "timestamp": "20220605130935"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20220831233719id_/http://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c07.pdf",
+   "bytes": 788122,
+   "chapter": "07",
+   "cms_url": "http://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c07.pdf",
+   "sha256": "473d6deae6018230965f565ead268d4735db79915b400766e72e7b58ce9e3c3f",
+   "timestamp": "20220831233719"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20240119094554id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c07.pdf",
+   "bytes": 759629,
+   "chapter": "07",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c07.pdf",
+   "sha256": "a0777bd2428a9a1140b89ae3c2264260696dd07fa38c1a3f8c514d3a7297177f",
+   "timestamp": "20240119094554"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20160808155011id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c08.pdf",
+   "bytes": 264192,
+   "chapter": "08",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c08.pdf",
+   "sha256": "54057ade4588cddb54699e735ea9fea4310bd0133d734fe6c766615823186a20",
+   "timestamp": "20160808155011"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20161019223144id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c08.pdf",
+   "bytes": 279097,
+   "chapter": "08",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c08.pdf",
+   "sha256": "9168e63ac120076499228abb6fa893ae954e829df13f1e4544b75ef6d2a1f992",
+   "timestamp": "20161019223144"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20170201233803id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c08.pdf",
+   "bytes": 279980,
+   "chapter": "08",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c08.pdf",
+   "sha256": "601b7d3197f529692214030593506eab320acb96724be4482b04507db6870939",
+   "timestamp": "20170201233803"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20180621025325id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c08.pdf",
+   "bytes": 301686,
+   "chapter": "08",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c08.pdf",
+   "sha256": "4e449090b9280b3d9cbe8dfab8afca74fcfff6eb14b496204d2967026e2c2cbd",
+   "timestamp": "20180621025325"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20181129043411id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c08.pdf",
+   "bytes": 303521,
+   "chapter": "08",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c08.pdf",
+   "sha256": "ba3265aa210b359c716ad4962a2339205938fa5e47a3d00c1c0b7822f537f490",
+   "timestamp": "20181129043411"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20181226005935id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c08.pdf",
+   "bytes": 303498,
+   "chapter": "08",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c08.pdf",
+   "sha256": "b46179663c13d5914b2e157537b3bc8132323e934f83d5eac8795388dcbca85c",
+   "timestamp": "20181226005935"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20191107082645id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c08.pdf",
+   "bytes": 285265,
+   "chapter": "08",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c08.pdf",
+   "sha256": "6a2d5451ba05185f2327dd52320626fe0091c4b5f57997a2573b7487105ece66",
+   "timestamp": "20191107082645"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20201017044941id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c08pdf.pdf",
+   "bytes": 285265,
+   "chapter": "08",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c08pdf.pdf",
+   "sha256": "6a2d5451ba05185f2327dd52320626fe0091c4b5f57997a2573b7487105ece66",
+   "timestamp": "20201017044941"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20211106042235id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c08pdf.pdf",
+   "bytes": 458011,
+   "chapter": "08",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c08pdf.pdf",
+   "sha256": "3b3be617f4a88b339936038eff4f948e030aca72d9ab34ad32db09d075960700",
+   "timestamp": "20211106042235"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20240529001349id_/https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/bp102c08pdf.pdf",
+   "bytes": 446217,
+   "chapter": "08",
+   "cms_url": "https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/bp102c08pdf.pdf",
+   "sha256": "9e6bd59dfad61dcce32921c6fb5f1981840f1eaa8a7ebe5c2b533e97c9e0974f",
+   "timestamp": "20240529001349"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20160304062123id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c09.pdf",
+   "bytes": 270983,
+   "chapter": "09",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c09.pdf",
+   "sha256": "89036bce5e7a514f4bedfcf6b09190753d6ce1114a74549556da3129bdc01b0d",
+   "timestamp": "20160304062123"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20170210200306id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads//bp102c09.pdf",
+   "bytes": 633563,
+   "chapter": "09",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads//bp102c09.pdf",
+   "sha256": "87b0b5cf17b84f04a066771ea7170f2caa23e098b2d7a4da97d070b3485608c7",
+   "timestamp": "20170210200306"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20190116135404id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c09.pdf",
+   "bytes": 655096,
+   "chapter": "09",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c09.pdf",
+   "sha256": "c327e22f3996ff942e07e27ab51fe86a6b83d2f1585359c11983a5043a0bdced",
+   "timestamp": "20190116135404"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20200514114511id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c09.pdf",
+   "bytes": 662474,
+   "chapter": "09",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c09.pdf",
+   "sha256": "549e9edff17992598db947be3c897d6761a9ff2a914de85d15ca0176b1445e38",
+   "timestamp": "20200514114511"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20200917064555id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c09.pdf",
+   "bytes": 266853,
+   "chapter": "09",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c09.pdf",
+   "sha256": "a2d201c3e29290fcd04e43499a42e401ffeb42a261b15636d1d02c11c40412ef",
+   "timestamp": "20200917064555"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20201218050011id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c09.pdf",
+   "bytes": 287170,
+   "chapter": "09",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c09.pdf",
+   "sha256": "bcfe1065ce25d39e363e9d6ec5afe44ceceae5d4de9b1fba12a939c1bf9b6b93",
+   "timestamp": "20201218050011"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20210318193703id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c09.pdf",
+   "bytes": 463221,
+   "chapter": "09",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c09.pdf",
+   "sha256": "f646ed146ed1c549d17c29ca466017bc6a1e58e72f4a0c1f066528cc067cea14",
+   "timestamp": "20210318193703"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20211216014615id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c09.pdf",
+   "bytes": 498221,
+   "chapter": "09",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c09.pdf",
+   "sha256": "08a7827e447fbd6a49a9514bd5af8293926d4fbb178ea79b411114dfab93b2b0",
+   "timestamp": "20211216014615"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20220323231015id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c09.pdf",
+   "bytes": 678552,
+   "chapter": "09",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c09.pdf",
+   "sha256": "cf2b3addbd2b6c9f6204f947f6f1d54a3cb0a4a835cfe1175229d94867c00a49",
+   "timestamp": "20220323231015"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20240302034141id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c09.pdf",
+   "bytes": 496287,
+   "chapter": "09",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c09.pdf",
+   "sha256": "d76f2cf40d24b7f145cbe62aac20e242a6b926196342ee0aae769342b2ac0879",
+   "timestamp": "20240302034141"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20240408165706id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c09.pdf",
+   "bytes": 497278,
+   "chapter": "09",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c09.pdf",
+   "sha256": "58a8c0b7ff5f0cfe49f4386cb219988a704f4a5196883d2debd326b7ccd2aeaf",
+   "timestamp": "20240408165706"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20240530081342id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c09.pdf",
+   "bytes": 498868,
+   "chapter": "09",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c09.pdf",
+   "sha256": "b41c73ba16a9d9b9e72a57afe2ea05f1d093bb62f5be42f9d9a2414385af2e5a",
+   "timestamp": "20240530081342"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20240922145100id_/https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/bp102c09.pdf",
+   "bytes": 500920,
+   "chapter": "09",
+   "cms_url": "https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/bp102c09.pdf",
+   "sha256": "95b0e57e440cdaca98f07b4b17ed900622d18346f478778366485050fe7a71f2",
+   "timestamp": "20240922145100"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20250626070612id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c09.pdf",
+   "bytes": 520636,
+   "chapter": "09",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c09.pdf",
+   "sha256": "c7dbe14962729e73a869282def1a8de47701b3b5dc5e25740796fe3abe55e1b0",
+   "timestamp": "20250626070612"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20260626052256id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c09.pdf",
+   "bytes": 496424,
+   "chapter": "09",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c09.pdf",
+   "sha256": "29df9d8b4a51ef5245dc701450797b47d611abcda8e5a2edc97f67a095ce8ce6",
+   "timestamp": "20260626052256"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20161207132209id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c10.pdf",
+   "bytes": 184207,
+   "chapter": "10",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c10.pdf",
+   "sha256": "febc779c7b33efbfe3de15d23df2707477b2d263476d69486f18a7cc559af05f",
+   "timestamp": "20161207132209"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20170315133137id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c10.pdf",
+   "bytes": 409390,
+   "chapter": "10",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c10.pdf",
+   "sha256": "777e8e6cc8280590efaf1c53f7f6d684c6c9810141e01293686d0ccf137d8535",
+   "timestamp": "20170315133137"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20170920135826id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c10.pdf",
+   "bytes": 410237,
+   "chapter": "10",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c10.pdf",
+   "sha256": "2017cb98d6980764819e12a0a0e58f98b381147bbd7e5ed3613e304891e8b6fa",
+   "timestamp": "20170920135826"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20180718135716id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c10.pdf",
+   "bytes": 168859,
+   "chapter": "10",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c10.pdf",
+   "sha256": "fc0e1b444109917edb1c68203e9e898098fdc19efeb5e78b45d9e7622a72c55b",
+   "timestamp": "20180718135716"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20200507045322id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c10.pdf",
+   "bytes": 168859,
+   "chapter": "10",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c10.pdf",
+   "sha256": "fc0e1b444109917edb1c68203e9e898098fdc19efeb5e78b45d9e7622a72c55b",
+   "timestamp": "20200507045322"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20251009093352id_/https://www.cms.gov/Regulations-and-guidance/Guidance/Manuals/downloads/bp102c10.pdf",
+   "bytes": 316786,
+   "chapter": "10",
+   "cms_url": "https://www.cms.gov/Regulations-and-guidance/Guidance/Manuals/downloads/bp102c10.pdf",
+   "sha256": "aee3034f7df7aca2690d39005bc06e6ed4570ced7d87c772c4f81fb16a5b65d4",
+   "timestamp": "20251009093352"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20251216175101id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c10.pdf",
+   "bytes": 342335,
+   "chapter": "10",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c10.pdf",
+   "sha256": "ef81a3a2975cafcfbc1d5a81116c4bff74977049cee44d1506e5312e1f6c7dbe",
+   "timestamp": "20251216175101"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20260831131835id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c10.pdf",
+   "bytes": 334370,
+   "chapter": "10",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c10.pdf",
+   "sha256": "60e7b343053dc5a976535c621afba3c60cc4a82e0b08d614161a3b5c6c939ab1",
+   "timestamp": "20260831131835"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20160120023743id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c11.pdf",
+   "bytes": 422991,
+   "chapter": "11",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c11.pdf",
+   "sha256": "e83cefa546b57b59c6eeb6ec3c2604b4ce449fa7d1e5613798fbad0805fad6a2",
+   "timestamp": "20160120023743"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20160907223825id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c11.pdf",
+   "bytes": 460924,
+   "chapter": "11",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c11.pdf",
+   "sha256": "73e1f790dbb9e97fd9bb111aea295898af6acf59a8fcc30f976324c43f4740e8",
+   "timestamp": "20160907223825"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20180215003940id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c11.pdf",
+   "bytes": 459476,
+   "chapter": "11",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c11.pdf",
+   "sha256": "2eb4524763a12bfe429ca963329a14d97ad8cf07b3919e330a09d9b55fe2c3f4",
+   "timestamp": "20180215003940"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20181025041754id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c11.pdf",
+   "bytes": 457920,
+   "chapter": "11",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c11.pdf",
+   "sha256": "8453466bf8e3298b7cbc9bdb10d26be65e625c9bc11b693073dc8a9b30ac68d6",
+   "timestamp": "20181025041754"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20190110045859id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c11.pdf",
+   "bytes": 500680,
+   "chapter": "11",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c11.pdf",
+   "sha256": "078d4fdc4935569c6d6804fff4e8c11e255ecd17b69e235f6bba87f18aacfe4d",
+   "timestamp": "20190110045859"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20190404032443id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c11.pdf",
+   "bytes": 466491,
+   "chapter": "11",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c11.pdf",
+   "sha256": "72a3276dfbec7a00ebc19dcff0205ee1d812642b822dcc5dfd5bfb28cc554245",
+   "timestamp": "20190404032443"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20200509200448id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c11.pdf",
+   "bytes": 479471,
+   "chapter": "11",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c11.pdf",
+   "sha256": "9e3c8275d14f4efcf226e368ca9c5952e7487b55e226e1731356bb093f0ff75d",
+   "timestamp": "20200509200448"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20260908012453id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c11.pdf",
+   "bytes": 852738,
+   "chapter": "11",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c11.pdf",
+   "sha256": "d38319c87e3315966bf19c969a33829f7749989e147726199123ec70c0751699",
+   "timestamp": "20260908012453"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20170202195343id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c12.pdf",
+   "bytes": 105498,
+   "chapter": "12",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c12.pdf",
+   "sha256": "4adafaa950f1db3d6da4d3f80136806e07ec5c9259e88713fbd1d3b2b85937f0",
+   "timestamp": "20170202195343"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20190227152457id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c12.pdf",
+   "bytes": 101711,
+   "chapter": "12",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c12.pdf",
+   "sha256": "3da91d2ac15d1bbc1191c81c820f5c2d50344219b86e8fdbb85db7f021453970",
+   "timestamp": "20190227152457"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20160202183601id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "bytes": 264834,
+   "chapter": "13",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "sha256": "e6074bd4328c2ff767f6fd679b3e9795c99b2e6f6ffd6ba386f623966acc4237",
+   "timestamp": "20160202183601"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20170308133312id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "bytes": 595229,
+   "chapter": "13",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "sha256": "a00fa66d0b6de7f2e35924ce2dba532ddbf08a746870fb3623b985030432d651",
+   "timestamp": "20170308133312"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20180131200137id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "bytes": 629026,
+   "chapter": "13",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "sha256": "b6a2536a33217e4721ee14f6c76952b353e8598aa052949e6c8613da6f170032",
+   "timestamp": "20180131200137"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20190104153807id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "bytes": 678474,
+   "chapter": "13",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "sha256": "94c901452ea28a40105bd43591b1e1ad99ab7b8f53d65e894f795ca6a7dbbfa7",
+   "timestamp": "20190104153807"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20200124051032id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "bytes": 289386,
+   "chapter": "13",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "sha256": "8549dc9d6e970e6f807413c72072acb14b5fd32c25bcd7cb73ccfd58b2b7bf9e",
+   "timestamp": "20200124051032"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20200521032401id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "bytes": 409980,
+   "chapter": "13",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "sha256": "80a3593eb56bdff0764da8cf75d5d1306c6b9970c53bc3bbb4e47970c4dbdbda",
+   "timestamp": "20200521032401"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20210529054439id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "bytes": 480820,
+   "chapter": "13",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "sha256": "0a1f4834f44a12cd6cc422e8f60e5fafeee8106d127222a59c77fb531334c2cd",
+   "timestamp": "20210529054439"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20210716110504id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "bytes": 510024,
+   "chapter": "13",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "sha256": "3ed025de0ea8088904eb182fdcf4d538bada09f93f0781393eaf0e605ca5df5f",
+   "timestamp": "20210716110504"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20230513212548id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "bytes": 565225,
+   "chapter": "13",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "sha256": "4b1497d29db7f96c865259353db3c4f285ba0e78cf03f9e8aed668dbb4885da8",
+   "timestamp": "20230513212548"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20241120193110id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "bytes": 554244,
+   "chapter": "13",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "sha256": "bbee45967735c8284b7971dd57e8c86f0df34d62d5370a7762655aab026c5024",
+   "timestamp": "20241120193110"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20250617001631id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "bytes": 571979,
+   "chapter": "13",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "sha256": "00d811f0a7b989ce5d40a03f447c281b9a5580c1c1a6fae4c2fec2c0cff50572",
+   "timestamp": "20250617001631"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20260129092950id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "bytes": 563100,
+   "chapter": "13",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "sha256": "4725605010d71343e8fed5e6c3d2f2c95ed28c2114aa8bb59e65a37fb20e9551",
+   "timestamp": "20260129092950"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20260427041504id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "bytes": 585992,
+   "chapter": "13",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "sha256": "ea551aee86fc84723926331c9f5fcb94284b26c5f94f89c507ac205c1d68cb06",
+   "timestamp": "20260427041504"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20170202013843id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c14.pdf",
+   "bytes": 56549,
+   "chapter": "14",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c14.pdf",
+   "sha256": "7a5a98496bad9f527b8009a884f51d8182859a7e422d692fb24ba6de7bbacbb9",
+   "timestamp": "20170202013843"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20160105234036id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1335882,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "af3314b966298711f024fa764e7cf870b0aa33b732f2c0c7a16f9a5571e56f86",
+   "timestamp": "20160105234036"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20160216191425id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1281863,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "fff2e2cbb5da4c7eb81fdc008c3f195585b34deea23f949d4f5e0491ba851c82",
+   "timestamp": "20160216191425"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20160730165200id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "bytes": 1238478,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "sha256": "4c0f24d7053c0f21eb76feb0cee41783fb1e713997b47e89b909726b97489e7b",
+   "timestamp": "20160730165200"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20160812173008id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1287215,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "dddb5d6c396115af10770b422e13fc6d3ec4c739d7860a0520e2d8965cb57d83",
+   "timestamp": "20160812173008"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20161019133024id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1280147,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "a91d666b51a9b8ade29b4088324a9a4ccbfb35fcee31054fedb2a6daad99758b",
+   "timestamp": "20161019133024"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20170201133012id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1287252,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "55ee2f457d8df7636457945a10c9e6ca0d3e8cfabae99d05b91979b1a9dbbb81",
+   "timestamp": "20170201133012"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20170715185244id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "bytes": 1397201,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "sha256": "f749fe521a5a01e8a6ed998226b9c8e6a086fa238d45eefa4cea41a8f3a9878e",
+   "timestamp": "20170715185244"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20180404130951id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1395804,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "04007e3c0f48be6e12a238b0e5f3d53fb828211db21de301e97d38f3d015b7e5",
+   "timestamp": "20180404130951"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20190102141542id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1392397,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "709763b9aad89f785e7d607f943a3a28b2ec96816d5b09a5f77fd6cf4c0a8a8a",
+   "timestamp": "20190102141542"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20190227134146id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1309814,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "df79c650726fccba4a3c50d21711e65ffa08314fb26f7604ae2aa84638f84a1f",
+   "timestamp": "20190227134146"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20190320141103id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1434396,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "d5177fe46588979a00c73f21c8e2fb5a55ecd5a161b701494b55db06856d93fc",
+   "timestamp": "20190320141103"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20190821132451id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1321953,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "b5f7c8fc0d4a6f7137600af7ab6ab087169a5137d7b252e1e90b3cf741b4ff93",
+   "timestamp": "20190821132451"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20200514111724id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1351804,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "2cf499e391ab7a56178c3d3c4dae4bb66e53feeec5a23cc8a42e24df23b27fdf",
+   "timestamp": "20200514111724"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20201029052020id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "bytes": 1048576,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "sha256": "5ede0b1f29fc538158c645ffa1fef8286d71861e9381f7f2e588769758759d57",
+   "timestamp": "20201029052020"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20201029132550id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1351804,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "2cf499e391ab7a56178c3d3c4dae4bb66e53feeec5a23cc8a42e24df23b27fdf",
+   "timestamp": "20201029132550"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20201029224347id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "bytes": 1048576,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "sha256": "5ede0b1f29fc538158c645ffa1fef8286d71861e9381f7f2e588769758759d57",
+   "timestamp": "20201029224347"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20201218035943id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1351804,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "2cf499e391ab7a56178c3d3c4dae4bb66e53feeec5a23cc8a42e24df23b27fdf",
+   "timestamp": "20201218035943"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20210108004342id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1484021,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "00bb635fa2ce0b773c10d812dcf0c468033803bc08632c36ce164348d2b7a984",
+   "timestamp": "20210108004342"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20210318181959id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1490306,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "35a321259360ec0f0da58837d0df63c17b3bf5b968e111d2e259b8c59db22bc8",
+   "timestamp": "20210318181959"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20210410211155id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1613558,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "695984daf63624144b5dd89d4a11d185dfa2e6763038ae8f6d897ee427d44003",
+   "timestamp": "20210410211155"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20210419224309id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1048576,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "3329affa380ae74a354cebd79afa97f66012284d1006bc0fcd1def95b0b83364",
+   "timestamp": "20210419224309"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20210422164002id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1048576,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "3329affa380ae74a354cebd79afa97f66012284d1006bc0fcd1def95b0b83364",
+   "timestamp": "20210422164002"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20210428152956id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1630310,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "3aa3b7d346db3dda024db71af54e70b73e8d76a4907025e1408dae5ac310f889",
+   "timestamp": "20210428152956"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20210506154207id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "bytes": 1048576,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "sha256": "3329affa380ae74a354cebd79afa97f66012284d1006bc0fcd1def95b0b83364",
+   "timestamp": "20210506154207"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20210529044529id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1630310,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "3aa3b7d346db3dda024db71af54e70b73e8d76a4907025e1408dae5ac310f889",
+   "timestamp": "20210529044529"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20211026142723id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1048576,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "3329affa380ae74a354cebd79afa97f66012284d1006bc0fcd1def95b0b83364",
+   "timestamp": "20211026142723"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20211104024737id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1628326,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "bf9b11f86e64db423e443cb10fa41dbdd850351cf298f2c1790b656ff7e858c0",
+   "timestamp": "20211104024737"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20211121083202id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "bytes": 1655150,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "sha256": "50232703d62a34c77e1bb4dfa180e78682f4d83c72045a856c14424f59c303bc",
+   "timestamp": "20211121083202"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20211130142410id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "bytes": 1048576,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "sha256": "925b94a1aae8b2fbe16a2bec9e5c4fee48fb82de5cd9def6746ffd34b1c33bd8",
+   "timestamp": "20211130142410"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20211202184154id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1655150,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "50232703d62a34c77e1bb4dfa180e78682f4d83c72045a856c14424f59c303bc",
+   "timestamp": "20211202184154"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20220107111149id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1693682,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "efd0ee29b5f86de8851676f6a852d52d99f90688fc482a4b537c80a6f11e2562",
+   "timestamp": "20220107111149"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20220218073854id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1623884,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "8e08d231e87ca7c1a3c93f3a02f8ee7fcd898c6a0b92883e0dbdc1121231fa45",
+   "timestamp": "20220218073854"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20220225205444id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1623553,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "30971a709440411aab6c051faffb8b513368a72ab875226494ee0c04ac1eb53f",
+   "timestamp": "20220225205444"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20220310154720id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1595441,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "103f1cd73b7b91cf65bc2567435fd55bd47beb00918b4259f6c0418b1872de84",
+   "timestamp": "20220310154720"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20220324060005id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "bytes": 1625825,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "sha256": "d84ba788fa6e2e339f6cff5b94f6e44adafbbf9ecb83d10ff2614411bc1da323",
+   "timestamp": "20220324060005"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20220526095350id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1627861,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "94ca9993abde6892dc82a90021da68ae3ab14aae9aecc9988bca11f5ce040944",
+   "timestamp": "20220526095350"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20220616014529id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1670798,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "b3b111e75d7447eae0712e0c87e46065f8d3f3bd08fbf9bc20a80383d6aeed8b",
+   "timestamp": "20220616014529"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20220702020730id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "bytes": 1048576,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "sha256": "5d444fb4fdb3275f836e9a361d35a895d9e550a977bdf69d9abf2b31e6c4e4cb",
+   "timestamp": "20220702020730"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20220808235241id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "bytes": 1667048,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "sha256": "2ea2387e8748b9182ee6578caa290dc6d7ac41bf9b65fd68e3a56390f67586d2",
+   "timestamp": "20220808235241"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20221126131917id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1048576,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "94834b1e3c1c0a7d3ee7dda4b2c643ad84e46b26bf6ebbb691cff64ba5b11766",
+   "timestamp": "20221126131917"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20221205054817id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1667048,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "2ea2387e8748b9182ee6578caa290dc6d7ac41bf9b65fd68e3a56390f67586d2",
+   "timestamp": "20221205054817"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20221210102207id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.PDF",
+   "bytes": 1667048,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.PDF",
+   "sha256": "2ea2387e8748b9182ee6578caa290dc6d7ac41bf9b65fd68e3a56390f67586d2",
+   "timestamp": "20221210102207"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20221213090651id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1621465,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "31e57649e091302986f28470fc2bbba3ba375b3d4cc6f5dad2c246d9077c7f79",
+   "timestamp": "20221213090651"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20230109151419id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "bytes": 1654324,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "sha256": "ae640ec72124d7ca3e97cf734cb0273296f3ff89d6324b51406f2816064f9e47",
+   "timestamp": "20230109151419"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20230306090623id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1695520,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "9de590efd8996dc4285b4f4b8acec13b719fef707783bf7eb8125a41aaa1ff1e",
+   "timestamp": "20230306090623"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20230324214328id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1048576,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "6c2f7b35d4f02ec0ff2234a57a490ae169b304dee3fd01348093ac5b1da94055",
+   "timestamp": "20230324214328"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20230327155922id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.PDF",
+   "bytes": 1695520,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.PDF",
+   "sha256": "9de590efd8996dc4285b4f4b8acec13b719fef707783bf7eb8125a41aaa1ff1e",
+   "timestamp": "20230327155922"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20230330072835id_/https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/bp102c15.pdf",
+   "bytes": 1048576,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/bp102c15.pdf",
+   "sha256": "6c2f7b35d4f02ec0ff2234a57a490ae169b304dee3fd01348093ac5b1da94055",
+   "timestamp": "20230330072835"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20230601234220id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "bytes": 1048576,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "sha256": "6c2f7b35d4f02ec0ff2234a57a490ae169b304dee3fd01348093ac5b1da94055",
+   "timestamp": "20230601234220"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20230922114847id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1048576,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "5f1c7537f16da47946d9409c50e1f53abfb2db72249112c5fc4f13f419d6a3a6",
+   "timestamp": "20230922114847"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20230924091657id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1612969,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "d308b93f342dfd126aa9608519cb29cbb7f183d4fcf744ca139bc65cf0564fa4",
+   "timestamp": "20230924091657"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20231204053643id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "bytes": 1048576,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "sha256": "38443447ab12b93c9237c2241fb8211b9cbb9852be2a8a42520d269188bcbcf4",
+   "timestamp": "20231204053643"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20240104212133id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "bytes": 1597697,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "sha256": "1584a7f0504fae3b1b4ae65355c7baf35545d8acb751a6559bd41162421e5d73",
+   "timestamp": "20240104212133"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20240225084442id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "bytes": 1648569,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "sha256": "ba4acdb69108522118df7a3319558867d99dcfb1fb170689eb38f6b0402823f3",
+   "timestamp": "20240225084442"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20240225195251id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1048576,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "811d38d0caaa7eebb48a08942f65682bc635b9501efd637676076df124adea95",
+   "timestamp": "20240225195251"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20240307164237id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1648569,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "ba4acdb69108522118df7a3319558867d99dcfb1fb170689eb38f6b0402823f3",
+   "timestamp": "20240307164237"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20240405010712id_/https://www.cms.gov/regulations-and-guidance/guidance/Manuals/downloads/bp102c15.pdf",
+   "bytes": 1620837,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/regulations-and-guidance/guidance/Manuals/downloads/bp102c15.pdf",
+   "sha256": "b756458f7944a7042b9b99c461ed3f1fbab53e8078f1408e882fa8d37f539f54",
+   "timestamp": "20240405010712"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20240514191721id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads//bp102c15.pdf",
+   "bytes": 1656425,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads//bp102c15.pdf",
+   "sha256": "ea35ba23c5b29acec86fe80db5ac7d16fe6f416e53d6dcd70e41ff4ea5ce2aa1",
+   "timestamp": "20240514191721"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20240519090836id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "bytes": 1048576,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "sha256": "7249a1e4bb85d89c5e93f93e6618fe2c4253e84ebc7a1259a41aed52b6194de3",
+   "timestamp": "20240519090836"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20240606162946id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1656425,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "ea35ba23c5b29acec86fe80db5ac7d16fe6f416e53d6dcd70e41ff4ea5ce2aa1",
+   "timestamp": "20240606162946"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20240613065131id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "bytes": 1048576,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "sha256": "7249a1e4bb85d89c5e93f93e6618fe2c4253e84ebc7a1259a41aed52b6194de3",
+   "timestamp": "20240613065131"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20240616042030id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1656425,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "ea35ba23c5b29acec86fe80db5ac7d16fe6f416e53d6dcd70e41ff4ea5ce2aa1",
+   "timestamp": "20240616042030"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20240714074239id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1048576,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "7249a1e4bb85d89c5e93f93e6618fe2c4253e84ebc7a1259a41aed52b6194de3",
+   "timestamp": "20240714074239"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20240730035134id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "bytes": 1670261,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "sha256": "dc633a3cd5e5cf07a723cdb7ac7fb5078c4604ba2dc6c3a4cd8ea4f7ab4175ea",
+   "timestamp": "20240730035134"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20240813144648id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1048576,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "d02b80d25fa536cbb6cee80bb40e05ce140319e454bd2c1be2af099206e66026",
+   "timestamp": "20240813144648"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20240822171457id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1670261,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "dc633a3cd5e5cf07a723cdb7ac7fb5078c4604ba2dc6c3a4cd8ea4f7ab4175ea",
+   "timestamp": "20240822171457"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20241006154318id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "bytes": 1048576,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "sha256": "d02b80d25fa536cbb6cee80bb40e05ce140319e454bd2c1be2af099206e66026",
+   "timestamp": "20241006154318"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20241105202636id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1682958,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "e7ee4dd2cc67a36ec4e29e8a3e4cae5958409d317fc399c310ff46d80faa34a4",
+   "timestamp": "20241105202636"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20241106082441id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1048576,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "da303057a23a098c266f711319a73e4f1d3f2351d5a769126f65bdabb9646239",
+   "timestamp": "20241106082441"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20241120035809id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "bytes": 1682958,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "sha256": "e7ee4dd2cc67a36ec4e29e8a3e4cae5958409d317fc399c310ff46d80faa34a4",
+   "timestamp": "20241120035809"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20241203092045id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "bytes": 1048576,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "sha256": "da303057a23a098c266f711319a73e4f1d3f2351d5a769126f65bdabb9646239",
+   "timestamp": "20241203092045"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20241205042331id_/https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/bp102c15.pdf",
+   "bytes": 1682958,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/bp102c15.pdf",
+   "sha256": "e7ee4dd2cc67a36ec4e29e8a3e4cae5958409d317fc399c310ff46d80faa34a4",
+   "timestamp": "20241205042331"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20250212051329id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "bytes": 1048576,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "sha256": "da303057a23a098c266f711319a73e4f1d3f2351d5a769126f65bdabb9646239",
+   "timestamp": "20250212051329"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20250215214918id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.PDF",
+   "bytes": 1682958,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.PDF",
+   "sha256": "e7ee4dd2cc67a36ec4e29e8a3e4cae5958409d317fc399c310ff46d80faa34a4",
+   "timestamp": "20250215214918"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20250516035434id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "bytes": 1704339,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "sha256": "a6421b830425bc07b6de6a1a6eda51677fc942ed2f623911d8c8e6ba3bd3b895",
+   "timestamp": "20250516035434"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20250803161805id_/https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/bp102c15.pdf",
+   "bytes": 1726764,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/bp102c15.pdf",
+   "sha256": "2870b2faffcd90faa4b053328230f3e4233b3a8a8c6376d9576f81fc10685094",
+   "timestamp": "20250803161805"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20260302181418id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "bytes": 1706513,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+   "sha256": "20b80eb38fef9f1e283f5a11612bdae045d6f26c2fa64d77a502d137901ef252",
+   "timestamp": "20260302181418"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20260511163657id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "bytes": 1713648,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "sha256": "49a9407e6339df379cefe4ccce6eebeafd01962619c00548cecc3e829f5aae2a",
+   "timestamp": "20260511163657"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20260519090949id_/https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/bp102c15.pdf",
+   "bytes": 1735104,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/bp102c15.pdf",
+   "sha256": "890cb6c2d649522ede9497dc8561e931ff239144e1acf0eccc2192b1e936ad7d",
+   "timestamp": "20260519090949"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20260905165810id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "bytes": 1748363,
+   "chapter": "15",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf",
+   "sha256": "b34540f5453915a2a97d058f16266ce769b73c0a16f888ca3431ec14b7a80a49",
+   "timestamp": "20260905165810"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20160305205328id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c16.pdf",
+   "bytes": 193707,
+   "chapter": "16",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c16.pdf",
+   "sha256": "b677ac7773698ee7625319366f2d6c9cff4fcaeab81883de0285205b559633b8",
+   "timestamp": "20160305205328"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20170315221421id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c16.pdf",
+   "bytes": 444717,
+   "chapter": "16",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c16.pdf",
+   "sha256": "fea147cea91ad17072f3f1e04ed3902f6a9f90f5833be27e5d1e40c5cfbf1446",
+   "timestamp": "20170315221421"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20200708083410id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c16.pdf",
+   "bytes": 453020,
+   "chapter": "16",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c16.pdf",
+   "sha256": "b15e96dd1f6440dcafb0c18e6cfb1a4541f7547f84a5fe90f6031d66efdd64a5",
+   "timestamp": "20200708083410"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20210912205943id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c16.pdf",
+   "bytes": 252534,
+   "chapter": "16",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c16.pdf",
+   "sha256": "82883a046c46d857ef370941ae977436b7bcc565f6340a548aaafe97b3192c52",
+   "timestamp": "20210912205943"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20250613180535id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c16.pdf",
+   "bytes": 358637,
+   "chapter": "16",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c16.pdf",
+   "sha256": "d11509f63365255255b7e9bd9ce0ae3ff71b54a3fa0d1b6414f2878469d8a485",
+   "timestamp": "20250613180535"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20251001180054id_/https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/bp102c16.pdf",
+   "bytes": 361863,
+   "chapter": "16",
+   "cms_url": "https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/bp102c16.pdf",
+   "sha256": "f84d525b388a873fb7aa8cb81defbf0dec45b96e8fbd6b4fb149144433c8c529",
+   "timestamp": "20251001180054"
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20260827233113id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c16.pdf",
+   "bytes": 364593,
+   "chapter": "16",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c16.pdf",
+   "sha256": "5371c3cbbfcefb08fcc3be50b897eacbe567e99c376fae0218af87e32ae419d4",
+   "timestamp": "20260827233113"
+  }
+ ],
+ "since": "2016",
+ "source": "Internet Archive captures of CMS IOM Pub. 100-02 chapter PDFs"
+}

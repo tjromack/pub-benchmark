@@ -20,16 +20,21 @@ retrieval, refusal of harmful requests, advice-giving, or what a model knows wit
 ## 2. Items and documents
 
 - **One document per item.** A *document* is one version of one public source: for finance, one SEC filing (a 10-K or
-  10-Q, by accession number); for the second domain, one dated version of one source text `[TKTK: PB-DEC 012]`.
-- **The context is named on the item.** It is one or more *parts* of that document (for finance, the parsed narrative
-  sections: Item 1A, Item 7, 10-Q Part I Item 2, Part II Item 1A). The model sees exactly those parts, in full, never
+  10-Q, by accession number); for Medicare, one revision of one chapter of the CMS Medicare Benefit Policy Manual
+  (Pub. 100-02), identified by the revision number on its table of contents (PB-DEC 030). Earlier revisions come from
+  the Internet Archive's captures of the CMS URLs, and each document cites both the CMS URL and the capture.
+- **The context is named on the item.** It is one or more *parts* of that document: for finance, the parsed narrative
+  sections (Item 1A, Item 7, 10-Q Part I Item 2, Part II Item 1A); for Medicare, the chapter body, from its first
+  section to its transmittal history, extracted from the PDF with a logged outcome per capture
+  (`docs/medicare-extraction.md`). The model sees exactly those parts, in full, never
   truncated. Each part is pinned by the sha256 of its canonical text, and every span offset indexes that text.
 - **"Unanswerable" means unanswerable from the parts shown.** Not "unknowable", not "absent from every page of the
   filing". Each item's question is worded about the document it is asked of.
-- **Context length is recorded per item.** Finance sections run long: a median Item 1A is about 67k characters and a
-  median Item 7 about 108k, with a maximum of 436k (filing-delta's corpus, measured 2026-10-22). A length cap, if one
-  is needed, is set at M1 from the measured distribution and stated here; an item over the cap is excluded, never
-  cut.
+- **Context length is recorded per item, and capped at 450,000 characters** (about 110k tokens), all parts together.
+  Finance sections run long: a median Item 1A is about 67k characters and a median Item 7 about 108k, with a maximum
+  of 436k (filing-delta's corpus, measured 2026-10-22). Medicare chapter bodies run 11k–263k, except Chapter 15
+  (785k). An item over the cap is excluded, never cut: three Build 3 items whose JPMorgan Item 1A plus Item 7 run
+  513k–563k, and every revision of Chapter 15 (PB-DEC 033).
 - **Item states:** `candidate` → `scored`, `dev`, `contested` or `excluded`, each with a reason. Only `scored` items
   contribute to published numbers. Every exclusion is counted and published (PB-DEC 021).
 
@@ -42,7 +47,7 @@ Summary. The rules are in `docs/labeling-guide.md`.
 | Method | What makes the label | What it can prove | Note author |
 |---|---|---|---|
 | **Construction** | Code: a passage the document's previous version contained is absent from this version, checked by its anchor terms | That the anchors are absent from the parts shown | `construction` |
-| **Jury** | `[TKTK: PB-DEC 013]` models from at least two providers, unanimous, each blind to the others | Agreement among models, nothing more | `jury` (model-written) |
+| **Jury** | `claude-opus-5-5` and `gemini-3.5-flash` (PB-DEC 034), unanimous, each blind to the other. It labels Build 3's items, every construction sibling, and the Medicare drafted sets (PB-DEC 035) | Agreement among models, nothing more | `jury` (model-written) |
 | **Human-adjudicated** | A person deciding a split, seeing the jurors' labels | One person's judgment, anchored | `human` |
 
 The schema keeps `human_adjudicated` for imported records, but this build doesn't adjudicate splits (they become
@@ -201,10 +206,13 @@ Drafted now, before any result exists. Updated with measured values as they arri
    reading as much as abstention, and a model whose window can't hold an item isn't scored on it (shown as such).
 8. **Two domains, English, U.S. public documents,** with coverage stated per domain `[TKTK]`. Nothing here speaks to
    other domains, languages or document types.
-9. **Contamination.** Once published, the items can enter training data. The canary and the release-date note
+9. **Medicare text is PDF extraction, and older revisions are archive captures.** The canonical text is what PyMuPDF
+   (pinned) extracts, with tables flattened to lines. A revision the archive never captured is missing, so
+   "consecutive revisions" means consecutive *captured* revisions, and one removal may span several CMS revisions.
+10. **Contamination.** Once published, the items can enter training data. The canary and the release-date note
    mitigate that, but they can't prevent it.
-10. **Costs are list prices on the run date** and change.
-11. **Not advice.** Items ask what a document says. Nothing here says what it means for a security, a patient's care,
+11. **Costs are list prices on the run date** and change.
+12. **Not advice.** Items ask what a document says. Nothing here says what it means for a security, a patient's care,
     a claim or a case.
 
 ## 11. What this document waits on

@@ -20,8 +20,10 @@ confidence interval:
 The unanswerable half is the contribution: a confident answer to a question the document doesn't answer counts as a
 failure, however good the answer sounds.
 
-**Domains:** finance (SEC 10-K and 10-Q narrative sections, from
-[filing-delta](https://github.com/tjromack/filing-delta)) and a second regulated domain `[TKTK]`.
+**Domains:**
+- finance: SEC 10-K and 10-Q narrative sections, from [filing-delta](https://github.com/tjromack/filing-delta);
+- Medicare: chapters of the CMS Medicare Benefit Policy Manual (Pub. 100-02), revisions from 2003 to 2026, with
+  earlier revisions from the Internet Archive.
 
 ## How the labels are made
 

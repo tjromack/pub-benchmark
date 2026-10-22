@@ -1,0 +1,1213 @@
+{
+ "context_cap": 450000,
+ "documents": [
+  {
+   "archive_url": "https://web.archive.org/web/20160810224633id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c01.pdf",
+   "capture": "20160810224633",
+   "chapter": "01",
+   "chapter_title": "Inpatient Hospital Services Covered Under Part A",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c01.pdf",
+   "issued": "2014-06-27",
+   "key": "100-02-c01-r189",
+   "parts": {
+    "body": {
+     "chars": 109605,
+     "sha256": "311a9935dadb4713d4206c522761ded466a2eb6453e7b5b7ed56c417450756f0"
+    }
+   },
+   "pdf_sha256": "e45286efb88d9d664e0e971de6a01919e1c14fbf31dfa782a5c283b050963a0a",
+   "revision": 189
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20170104222113id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c01.pdf",
+   "capture": "20170104222113",
+   "chapter": "01",
+   "chapter_title": "Inpatient Hospital Services Covered Under Part A",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c01.pdf",
+   "issued": "2016-12-22",
+   "key": "100-02-c01-r232",
+   "parts": {
+    "body": {
+     "chars": 109793,
+     "sha256": "554b3871eb0a677b16c550fae27dab81e54c72912fece8519d16cfc220d8311e"
+    }
+   },
+   "pdf_sha256": "1cb1014721bb9bc68244fb2238b4196bf283ed288dea76cbfa751515b474773a",
+   "revision": 232
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20170611071221id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c01.pdf",
+   "capture": "20170611071221",
+   "chapter": "01",
+   "chapter_title": "Inpatient Hospital Services Covered Under Part A",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c01.pdf",
+   "issued": "2017-03-10",
+   "key": "100-02-c01-r234",
+   "parts": {
+    "body": {
+     "chars": 130783,
+     "sha256": "66e8c698dce06cc8933c2040281ec7f2edfe9152cd728ad8a29929ddb02db0ae"
+    }
+   },
+   "pdf_sha256": "b83dd1f118463b1a95e9da9c92751d4a2e86ddb457e774b9a8bc9950b15927b9",
+   "revision": 234
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20211104214443id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c01.pdf",
+   "capture": "20211104214443",
+   "chapter": "01",
+   "chapter_title": "Inpatient Hospital Services Covered Under Part A",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c01.pdf",
+   "issued": "2021-08-06",
+   "key": "100-02-c01-r10892",
+   "parts": {
+    "body": {
+     "chars": 136839,
+     "sha256": "1599d413438bc5008ea4a972685f367c6e5036aea307c02eb92a3e89439de14b"
+    }
+   },
+   "pdf_sha256": "39d4eb5926ade5c153e4db7a0451bdfab0f9dc1bb8f070172c22aee9fbcdce6a",
+   "revision": 10892
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20160825013452id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c02.pdf",
+   "capture": "20160825013452",
+   "chapter": "02",
+   "chapter_title": "Inpatient Psychiatric Hospital Services",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c02.pdf",
+   "issued": "2016-05-13",
+   "key": "100-02-c02-r223",
+   "parts": {
+    "body": {
+     "chars": 31797,
+     "sha256": "fa79b882bcb74cf5e26731ccafc8b80d63c0c84ad2a7e052ca9c40e1e129a919"
+    }
+   },
+   "pdf_sha256": "9b91cf65b58c73de463aad032828cc69d781cd12915272bac2c8854814044868",
+   "revision": 223
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20190117082331id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c02.pdf",
+   "capture": "20190117082331",
+   "chapter": "02",
+   "chapter_title": "Inpatient Psychiatric Hospital Services",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c02.pdf",
+   "issued": "2018-12-14",
+   "key": "100-02-c02-r253",
+   "parts": {
+    "body": {
+     "chars": 38035,
+     "sha256": "0cb78c89cdc8fb3c4594f22141b42fb9ba91c1e68e2a067e348eae680ed0a783"
+    }
+   },
+   "pdf_sha256": "29e980bb9bafaa0d28bb338cb059544b9f24bc2a22b1edcf2d6d3179a7173490",
+   "revision": 253
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20170202195243id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c03.pdf",
+   "capture": "20170202195243",
+   "chapter": "03",
+   "chapter_title": "Duration of Covered Inpatient Services",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c03.pdf",
+   "issued": "2003-10-01",
+   "key": "100-02-c03-r1",
+   "parts": {
+    "body": {
+     "chars": 8892,
+     "sha256": "625187ad356ebd83de55afd44acf636879584f436c72e4a0522742e76e56fe92"
+    }
+   },
+   "pdf_sha256": "9791b5d71e52f3b30819bbc58927e5f3c200b78c257f5f8d72f23194b109e6db",
+   "revision": 1
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20191107082547id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c03.pdf",
+   "capture": "20191107082547",
+   "chapter": "03",
+   "chapter_title": "Duration of Covered Inpatient Services",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c03.pdf",
+   "issued": "2019-10-04",
+   "key": "100-02-c03-r261",
+   "parts": {
+    "body": {
+     "chars": 9052,
+     "sha256": "ef2d00a8510ed2b2df391bcf63677665ba42d3702f4de58cdc6af0e0d8e7d10d"
+    }
+   },
+   "pdf_sha256": "2988696fde0879df19801c820fe1b9ac78b7ff27c7d9725e9b579119f443dc1d",
+   "revision": 261
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20170201233755id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c04.pdf",
+   "capture": "20170201233755",
+   "chapter": "04",
+   "chapter_title": "Inpatient Psychiatric Benefit Days Reduction and Lifetime Limitation",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c04.pdf",
+   "issued": "2003-10-01",
+   "key": "100-02-c04-r1",
+   "parts": {
+    "body": {
+     "chars": 11015,
+     "sha256": "7fe3dad07a050b90d60c0dd760819536f40011786773dd93870c24bff92cc582"
+    }
+   },
+   "pdf_sha256": "f62594f3fda38c75fa6969e67f742d8915bfdcbca9db1582372a83dfdb5c1b3a",
+   "revision": 1
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20170119014452id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c05.pdf",
+   "capture": "20170119014452",
+   "chapter": "05",
+   "chapter_title": "Lifetime Reserve Days",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c05.pdf",
+   "issued": "2003-10-01",
+   "key": "100-02-c05-r1",
+   "parts": {
+    "body": {
+     "chars": 30113,
+     "sha256": "f6db1d9181d9ca2e47cd67c4c55a62f986f444068217bab250b14dad981f9fa5"
+    }
+   },
+   "pdf_sha256": "b0e38ae28931e81e93f360cf48e12f11f56c9be6888950ff612eeb44a502a1eb",
+   "revision": 1
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20190404032430id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c05.pdf",
+   "capture": "20190404032430",
+   "chapter": "05",
+   "chapter_title": "Lifetime Reserve Days",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c05.pdf",
+   "issued": "2019-03-01",
+   "key": "100-02-c05-r257",
+   "parts": {
+    "body": {
+     "chars": 31203,
+     "sha256": "b4682c4a209d7265c6df400e5af4aa8c9a48736c505c886fa5831f03a1ef7a4b"
+    }
+   },
+   "pdf_sha256": "0ab0d19aeb28d61bed9e3cc2e6445a32bfc6f32426d0a0a231587ad681b7712c",
+   "revision": 257
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20160106020358id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c06.pdf",
+   "capture": "20160106020358",
+   "chapter": "06",
+   "chapter_title": "Hospital Services Covered Under Part B",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c06.pdf",
+   "issued": "2015-12-18",
+   "key": "100-02-c06-r215",
+   "parts": {
+    "body": {
+     "chars": 90317,
+     "sha256": "da60dfffdab04aa57d54834170d17cfddbfac0f8ce9ff5181fee8b1edae47f72"
+    }
+   },
+   "pdf_sha256": "8e83c0da5d1c5f0e51b0e880c46b7e230faf54f21311050ad7594199538c3bbb",
+   "revision": 215
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20200302104135id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c06.pdf",
+   "capture": "20200302104135",
+   "chapter": "06",
+   "chapter_title": "Hospital Services Covered Under Part B",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c06.pdf",
+   "issued": "2020-02-04",
+   "key": "100-02-c06-r267",
+   "parts": {
+    "body": {
+     "chars": 92311,
+     "sha256": "7d951661b7ccccff9c2a8869dcf394da1dede15f49ece19fe90ca6d69a84da59"
+    }
+   },
+   "pdf_sha256": "673c5c6c478782822f13d4f1fd7349c0b17cc15f797c3e0d19f661bf0a33a5f6",
+   "revision": 267
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20210308005348id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c06.pdf",
+   "capture": "20210308005348",
+   "chapter": "06",
+   "chapter_title": "Hospital Services Covered Under Part B",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c06.pdf",
+   "issued": "2020-12-31",
+   "key": "100-02-c06-r10541",
+   "parts": {
+    "body": {
+     "chars": 92496,
+     "sha256": "46755079bbc40e2f7b119f2c2bb107e9dd35fd09f0b2044b99c9d66a124265e7"
+    }
+   },
+   "pdf_sha256": "fb72b3330e22bd744edac86950663ef01c923a30566d6057296e42ab8cd18b1e",
+   "revision": 10541
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20240114181920id_/https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/bp102c06.pdf",
+   "capture": "20240114181920",
+   "chapter": "06",
+   "chapter_title": "Hospital Services Covered Under Part B",
+   "cms_url": "https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/bp102c06.pdf",
+   "issued": "2023-12-21",
+   "key": "100-02-c06-r12425",
+   "parts": {
+    "body": {
+     "chars": 108212,
+     "sha256": "a5d01aebae2d07cd4b97170172c88bdde025c4f4e0664d53529926c5d5f6c832"
+    }
+   },
+   "pdf_sha256": "32501cdb7c6ed39a2ac82ca1e1512e47af3792fd5933a7643e71646780881c4f",
+   "revision": 12425
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20160119051804id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c07.pdf",
+   "capture": "20160119051804",
+   "chapter": "07",
+   "chapter_title": "Home Health Services",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c07.pdf",
+   "issued": "2015-05-11",
+   "key": "100-02-c07-r208",
+   "parts": {
+    "body": {
+     "chars": 237754,
+     "sha256": "b16852a26822ebe432d65f61ff2e9456b0222ea2cd02d9404d8d8f1c20390343"
+    }
+   },
+   "pdf_sha256": "0ff536e0fdb950ed7876556aadf6661e2ed5f45f3ace5c9218140ffdf2ffc1fc",
+   "revision": 208
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20170412223823id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c07.pdf",
+   "capture": "20170412223823",
+   "chapter": "07",
+   "chapter_title": "Home Health Services",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c07.pdf",
+   "issued": "2017-02-24",
+   "key": "100-02-c07-r233",
+   "parts": {
+    "body": {
+     "chars": 246880,
+     "sha256": "4d676d602e0fcac0a7d96f1ba6dc0c2d694289cd7a127421782bc165fa51226b"
+    }
+   },
+   "pdf_sha256": "46b42eb5210d4b6232db677213c7fc113883d4c3248766274f86845437c254b2",
+   "revision": 233
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20190425034343id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c07.pdf",
+   "capture": "20190425034343",
+   "chapter": "07",
+   "chapter_title": "Home Health Services",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c07.pdf",
+   "issued": "2019-03-22",
+   "key": "100-02-c07-r258",
+   "parts": {
+    "body": {
+     "chars": 247009,
+     "sha256": "73b08d0d20bb305ba857ff4aded026353b33af8897a38b7a509cee4f70ee97f3"
+    }
+   },
+   "pdf_sha256": "3e5b8e34d21e559df3624f6f7464d419bd6580d6030fef9a0454d8ba81bdfd74",
+   "revision": 258
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20200511212341id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c07.pdf",
+   "capture": "20200511212341",
+   "chapter": "07",
+   "chapter_title": "Home Health Services",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c07.pdf",
+   "issued": "2020-01-10",
+   "key": "100-02-c07-r265",
+   "parts": {
+    "body": {
+     "chars": 252916,
+     "sha256": "4505ab1a1099e3da863c80576b27148b80d671cec2062f562762ad861c351c3c"
+    }
+   },
+   "pdf_sha256": "54d6f3fbd7805c7232524d9e8013f57ab13c98f81818c8b7798dc73b767ea565",
+   "revision": 265
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20210204122133id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c07.pdf",
+   "capture": "20210204122133",
+   "chapter": "07",
+   "chapter_title": "Home Health Services",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c07.pdf",
+   "issued": "2020-11-06",
+   "key": "100-02-c07-r10438",
+   "parts": {
+    "body": {
+     "chars": 258705,
+     "sha256": "bc600215b685d8bcd0a24005704e1d78e7fc9466d89f013348cce2aecb53c383"
+    }
+   },
+   "pdf_sha256": "0c3990e38591b50441dc20bf2c19b2196b325e720f212a9270e3e9e5a0dcc2a9",
+   "revision": 10438
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20210812081315id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c07.pdf",
+   "capture": "20210812081315",
+   "chapter": "07",
+   "chapter_title": "Home Health Services",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c07.pdf",
+   "issued": "2021-05-07",
+   "key": "100-02-c07-r10738",
+   "parts": {
+    "body": {
+     "chars": 259042,
+     "sha256": "73e33c7dc07f790663c02c74a3bb0c605f43134aecb6110059e853d566f0fcf2"
+    }
+   },
+   "pdf_sha256": "17f9c2a280717495c7f9cc225bc82c315ff2ba7956a1cec4b78d04b1b131c61b",
+   "revision": 10738
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20220605130935id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c07.pdf",
+   "capture": "20220605130935",
+   "chapter": "07",
+   "chapter_title": "Home Health Services",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c07.pdf",
+   "issued": "2022-04-27",
+   "key": "100-02-c07-r11386",
+   "parts": {
+    "body": {
+     "chars": 260115,
+     "sha256": "336a61d6d13e2ce913d9e13a0d42c585db2ab8037bde7d9fcbbaff478999edf3"
+    }
+   },
+   "pdf_sha256": "366d3c93cf0e52d63180fd93a9d0e8aec2be683bc7b9db5ec7b3f6e5a95784ed",
+   "revision": 11386
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20220831233719id_/http://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c07.pdf",
+   "capture": "20220831233719",
+   "chapter": "07",
+   "chapter_title": "Home Health Services",
+   "cms_url": "http://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c07.pdf",
+   "issued": "2022-06-06",
+   "key": "100-02-c07-r11447",
+   "parts": {
+    "body": {
+     "chars": 260118,
+     "sha256": "dda52e4d6619cfe52574a2b843e58bfb1cf2cf1193c20d2504f8d9bc905ec6f4"
+    }
+   },
+   "pdf_sha256": "473d6deae6018230965f565ead268d4735db79915b400766e72e7b58ce9e3c3f",
+   "revision": 11447
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20240119094554id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c07.pdf",
+   "capture": "20240119094554",
+   "chapter": "07",
+   "chapter_title": "Home Health Services",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c07.pdf",
+   "issued": "2023-12-21",
+   "key": "100-02-c07-r12425",
+   "parts": {
+    "body": {
+     "chars": 262559,
+     "sha256": "b36b5eee3c6ff143f4041ff5fad6d5f4dadd937e008bbb553e9d9b7adc576849"
+    }
+   },
+   "pdf_sha256": "a0777bd2428a9a1140b89ae3c2264260696dd07fa38c1a3f8c514d3a7297177f",
+   "revision": 12425
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20160808155011id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c08.pdf",
+   "capture": "20160808155011",
+   "chapter": "08",
+   "chapter_title": "Coverage of Extended Care (SNF) Services Under Hospital Insurance",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c08.pdf",
+   "issued": "2015-10-16",
+   "key": "100-02-c08-r211",
+   "parts": {
+    "body": {
+     "chars": 130415,
+     "sha256": "557d83da3fcc8b49dd46e74b187962ee0bfd40479f2b8993ed37999e48027aea"
+    }
+   },
+   "pdf_sha256": "54057ade4588cddb54699e735ea9fea4310bd0133d734fe6c766615823186a20",
+   "revision": 211
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20161019223144id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c08.pdf",
+   "capture": "20161019223144",
+   "chapter": "08",
+   "chapter_title": "Coverage of Extended Care (SNF) Services Under Hospital Insurance",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c08.pdf",
+   "issued": "2016-10-13",
+   "key": "100-02-c08-r228",
+   "parts": {
+    "body": {
+     "chars": 134238,
+     "sha256": "a396d1661c885de3eb1718c260880cc2b504c33ecfd373352551f881fa09808a"
+    }
+   },
+   "pdf_sha256": "9168e63ac120076499228abb6fa893ae954e829df13f1e4544b75ef6d2a1f992",
+   "revision": 228
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20180621025325id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c08.pdf",
+   "capture": "20180621025325",
+   "chapter": "08",
+   "chapter_title": "Coverage of Extended Care (SNF) Services Under Hospital Insurance",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c08.pdf",
+   "issued": "2018-03-16",
+   "key": "100-02-c08-r242",
+   "parts": {
+    "body": {
+     "chars": 134062,
+     "sha256": "baf555c784ce7b54196af9df454a2847b50b22f3e495ad3593043035bd291204"
+    }
+   },
+   "pdf_sha256": "4e449090b9280b3d9cbe8dfab8afca74fcfff6eb14b496204d2967026e2c2cbd",
+   "revision": 242
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20181129043411id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c08.pdf",
+   "capture": "20181129043411",
+   "chapter": "08",
+   "chapter_title": "Coverage of Extended Care (SNF) Services Under Hospital Insurance",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c08.pdf",
+   "issued": "2018-11-02",
+   "key": "100-02-c08-r249",
+   "parts": {
+    "body": {
+     "chars": 134616,
+     "sha256": "eec5143373a59aade0eb2219126603e41f014f61e4dee1ed07d8d9a58c3d0d08"
+    }
+   },
+   "pdf_sha256": "ba3265aa210b359c716ad4962a2339205938fa5e47a3d00c1c0b7822f537f490",
+   "revision": 249
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20191107082645id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c08.pdf",
+   "capture": "20191107082645",
+   "chapter": "08",
+   "chapter_title": "Coverage of Extended Care (SNF) Services Under Hospital Insurance",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c08.pdf",
+   "issued": "2019-10-04",
+   "key": "100-02-c08-r261",
+   "parts": {
+    "body": {
+     "chars": 137275,
+     "sha256": "8a72e2513a1a0f584994491e3f8121d4c69e8710fdbd8cac9d0d75fae984c7d2"
+    }
+   },
+   "pdf_sha256": "6a2d5451ba05185f2327dd52320626fe0091c4b5f57997a2573b7487105ece66",
+   "revision": 261
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20211106042235id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c08pdf.pdf",
+   "capture": "20211106042235",
+   "chapter": "08",
+   "chapter_title": "Coverage of Extended Care (SNF) Services Under Hospital Insurance",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c08pdf.pdf",
+   "issued": "2021-08-06",
+   "key": "100-02-c08-r10880",
+   "parts": {
+    "body": {
+     "chars": 137841,
+     "sha256": "db93c4aa08cf68b417045e53b77a7cb6aee455cb747e97811652bcc29abff3c6"
+    }
+   },
+   "pdf_sha256": "3b3be617f4a88b339936038eff4f948e030aca72d9ab34ad32db09d075960700",
+   "revision": 10880
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20240529001349id_/https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/bp102c08pdf.pdf",
+   "capture": "20240529001349",
+   "chapter": "08",
+   "chapter_title": "Coverage of Extended Care (SNF) Services Under Hospital Insurance",
+   "cms_url": "https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/bp102c08pdf.pdf",
+   "issued": "2023-10-05",
+   "key": "100-02-c08-r12283",
+   "parts": {
+    "body": {
+     "chars": 137914,
+     "sha256": "605a922db400c8b4cc803a93b5b5415815fb6673496f8d96e23b79d83f38f907"
+    }
+   },
+   "pdf_sha256": "9e6bd59dfad61dcce32921c6fb5f1981840f1eaa8a7ebe5c2b533e97c9e0974f",
+   "revision": 12283
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20160304062123id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c09.pdf",
+   "capture": "20160304062123",
+   "chapter": "09",
+   "chapter_title": "Coverage of Hospice Services Under Hospital Insurance",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c09.pdf",
+   "issued": "2015-05-08",
+   "key": "100-02-c09-r209",
+   "parts": {
+    "body": {
+     "chars": 139108,
+     "sha256": "28b02b9db40b8e77643f7d80b6065378df8677b423fb4ae0e5537cd1edcd323e"
+    }
+   },
+   "pdf_sha256": "89036bce5e7a514f4bedfcf6b09190753d6ce1114a74549556da3129bdc01b0d",
+   "revision": 209
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20190116135404id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c09.pdf",
+   "capture": "20190116135404",
+   "chapter": "09",
+   "chapter_title": "Coverage of Hospice Services Under Hospital Insurance",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c09.pdf",
+   "issued": "2018-09-14",
+   "key": "100-02-c09-r246",
+   "parts": {
+    "body": {
+     "chars": 136496,
+     "sha256": "b35c4c6180ac92d6174530518244f609be285a2f70dde516c854fd7de18bf539"
+    }
+   },
+   "pdf_sha256": "c327e22f3996ff942e07e27ab51fe86a6b83d2f1585359c11983a5043a0bdced",
+   "revision": 246
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20201218050011id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c09.pdf",
+   "capture": "20201218050011",
+   "chapter": "09",
+   "chapter_title": "Coverage of Hospice Services Under Hospital Insurance",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c09.pdf",
+   "issued": "2020-11-06",
+   "key": "100-02-c09-r10437",
+   "parts": {
+    "body": {
+     "chars": 148917,
+     "sha256": "fabe9ee3eefbdff347de78953bc4f5ded3f17562175ddb48838e8f15c0879369"
+    }
+   },
+   "pdf_sha256": "bcfe1065ce25d39e363e9d6ec5afe44ceceae5d4de9b1fba12a939c1bf9b6b93",
+   "revision": 10437
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20211216014615id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c09.pdf",
+   "capture": "20211216014615",
+   "chapter": "09",
+   "chapter_title": "Coverage of Hospice Services Under Hospital Insurance",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c09.pdf",
+   "issued": "2021-10-21",
+   "key": "100-02-c09-r11056",
+   "parts": {
+    "body": {
+     "chars": 150086,
+     "sha256": "3d98e5006593e1be7cfafbcfc956800e6b986335409be72666378e4b41b9271a"
+    }
+   },
+   "pdf_sha256": "08a7827e447fbd6a49a9514bd5af8293926d4fbb178ea79b411114dfab93b2b0",
+   "revision": 11056
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20240302034141id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c09.pdf",
+   "capture": "20240302034141",
+   "chapter": "09",
+   "chapter_title": "Coverage of Hospice Services Under Hospital Insurance",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c09.pdf",
+   "issued": "2023-11-30",
+   "key": "100-02-c09-r12385",
+   "parts": {
+    "body": {
+     "chars": 150075,
+     "sha256": "e384c7c42717dab5774ba60981e07d6d809f27ef0be8f98186127167aeb7ec7e"
+    }
+   },
+   "pdf_sha256": "d76f2cf40d24b7f145cbe62aac20e242a6b926196342ee0aae769342b2ac0879",
+   "revision": 12385
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20240408165706id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c09.pdf",
+   "capture": "20240408165706",
+   "chapter": "09",
+   "chapter_title": "Coverage of Hospice Services Under Hospital Insurance",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c09.pdf",
+   "issued": "2024-02-22",
+   "key": "100-02-c09-r12516",
+   "parts": {
+    "body": {
+     "chars": 150920,
+     "sha256": "e13e4ea66731ad4f502963a7331167a7718ba9fe1e5538d881e09a396add568c"
+    }
+   },
+   "pdf_sha256": "58a8c0b7ff5f0cfe49f4386cb219988a704f4a5196883d2debd326b7ccd2aeaf",
+   "revision": 12516
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20240530081342id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c09.pdf",
+   "capture": "20240530081342",
+   "chapter": "09",
+   "chapter_title": "Coverage of Hospice Services Under Hospital Insurance",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c09.pdf",
+   "issued": "2024-04-19",
+   "key": "100-02-c09-r12589",
+   "parts": {
+    "body": {
+     "chars": 150922,
+     "sha256": "22c4f014b5cdbcab7248f1cf58436cb0eb10a4df05ea6bdd222ee6371201b683"
+    }
+   },
+   "pdf_sha256": "b41c73ba16a9d9b9e72a57afe2ea05f1d093bb62f5be42f9d9a2414385af2e5a",
+   "revision": 12589
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20240922145100id_/https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/bp102c09.pdf",
+   "capture": "20240922145100",
+   "chapter": "09",
+   "chapter_title": "Coverage of Hospice Services Under Hospital Insurance",
+   "cms_url": "https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/bp102c09.pdf",
+   "issued": "2024-06-25",
+   "key": "100-02-c09-r12696",
+   "parts": {
+    "body": {
+     "chars": 150971,
+     "sha256": "9ac71b0983012a7e018044c80513b6177ae1054573f6f0647c828ab0630c944c"
+    }
+   },
+   "pdf_sha256": "95b0e57e440cdaca98f07b4b17ed900622d18346f478778366485050fe7a71f2",
+   "revision": 12696
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20250626070612id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c09.pdf",
+   "capture": "20250626070612",
+   "chapter": "09",
+   "chapter_title": "Coverage of Hospice Services Under Hospital Insurance",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c09.pdf",
+   "issued": "2025-03-20",
+   "key": "100-02-c09-r13133",
+   "parts": {
+    "body": {
+     "chars": 150733,
+     "sha256": "e913ff0c72d69b483d023e8ae8aed3bdc9f1ee2ee597d594d483cf56e7cb4138"
+    }
+   },
+   "pdf_sha256": "c7dbe14962729e73a869282def1a8de47701b3b5dc5e25740796fe3abe55e1b0",
+   "revision": 13133
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20260626052256id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c09.pdf",
+   "capture": "20260626052256",
+   "chapter": "09",
+   "chapter_title": "Coverage of Hospice Services Under Hospital Insurance",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c09.pdf",
+   "issued": "2026-03-05",
+   "key": "100-02-c09-r13664",
+   "parts": {
+    "body": {
+     "chars": 151705,
+     "sha256": "be69063d67de86aa2aebad5dd24e05959a1b17268b8122263341e0074af2a054"
+    }
+   },
+   "pdf_sha256": "29df9d8b4a51ef5245dc701450797b47d611abcda8e5a2edc97f67a095ce8ce6",
+   "revision": 13664
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20161207132209id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c10.pdf",
+   "capture": "20161207132209",
+   "chapter": "10",
+   "chapter_title": "Ambulance Services",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c10.pdf",
+   "issued": "2016-09-09",
+   "key": "100-02-c10-r225",
+   "parts": {
+    "body": {
+     "chars": 69749,
+     "sha256": "f364dfb8357861668a1e34e8f339fc16b8a5543b6d029d63b9b9f95a773c68ab"
+    }
+   },
+   "pdf_sha256": "febc779c7b33efbfe3de15d23df2707477b2d263476d69486f18a7cc559af05f",
+   "revision": 225
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20170920135826id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c10.pdf",
+   "capture": "20170920135826",
+   "chapter": "10",
+   "chapter_title": "Ambulance Services",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c10.pdf",
+   "issued": "2017-06-16",
+   "key": "100-02-c10-r236",
+   "parts": {
+    "body": {
+     "chars": 70004,
+     "sha256": "4856aa58df23551a24a374b1ddc294799a2440c73edf0626c9d34c9a76671499"
+    }
+   },
+   "pdf_sha256": "2017cb98d6980764819e12a0a0e58f98b381147bbd7e5ed3613e304891e8b6fa",
+   "revision": 236
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20180718135716id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c10.pdf",
+   "capture": "20180718135716",
+   "chapter": "10",
+   "chapter_title": "Ambulance Services",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c10.pdf",
+   "issued": "2018-04-13",
+   "key": "100-02-c10-r243",
+   "parts": {
+    "body": {
+     "chars": 70827,
+     "sha256": "6daf64923f8802929449bd0912556f4fc401a38408d4eb5f6f890a6cd16f8986"
+    }
+   },
+   "pdf_sha256": "fc0e1b444109917edb1c68203e9e898098fdc19efeb5e78b45d9e7622a72c55b",
+   "revision": 243
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20251009093352id_/https://www.cms.gov/Regulations-and-guidance/Guidance/Manuals/downloads/bp102c10.pdf",
+   "capture": "20251009093352",
+   "chapter": "10",
+   "chapter_title": "Ambulance Services",
+   "cms_url": "https://www.cms.gov/Regulations-and-guidance/Guidance/Manuals/downloads/bp102c10.pdf",
+   "issued": "2025-04-17",
+   "key": "100-02-c10-r13169",
+   "parts": {
+    "body": {
+     "chars": 59895,
+     "sha256": "d2cb931be25eda2dc0614bf7dd37fd4f70b731aa63a458ff9fd58d1a38e3803f"
+    }
+   },
+   "pdf_sha256": "aee3034f7df7aca2690d39005bc06e6ed4570ced7d87c772c4f81fb16a5b65d4",
+   "revision": 13169
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20251216175101id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c10.pdf",
+   "capture": "20251216175101",
+   "chapter": "10",
+   "chapter_title": "Ambulance Services",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c10.pdf",
+   "issued": "2025-11-26",
+   "key": "100-02-c10-r13459",
+   "parts": {
+    "body": {
+     "chars": 70551,
+     "sha256": "9790339293f5db0b2fe8de799d2024ca63373d1d6f38bd55285eac2db8f2a778"
+    }
+   },
+   "pdf_sha256": "ef81a3a2975cafcfbc1d5a81116c4bff74977049cee44d1506e5312e1f6c7dbe",
+   "revision": 13459
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20160120023743id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c11.pdf",
+   "capture": "20160120023743",
+   "chapter": "11",
+   "chapter_title": "End Stage Renal Disease (ESRD)",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c11.pdf",
+   "issued": "2016-01-13",
+   "key": "100-02-c11-r219",
+   "parts": {
+    "body": {
+     "chars": 179203,
+     "sha256": "bb762244a024111efb4bedf9a39367467f8bb831287ac5f6a726eb66e697114d"
+    }
+   },
+   "pdf_sha256": "e83cefa546b57b59c6eeb6ec3c2604b4ce449fa7d1e5613798fbad0805fad6a2",
+   "revision": 219
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20160907223825id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c11.pdf",
+   "capture": "20160907223825",
+   "chapter": "11",
+   "chapter_title": "End Stage Renal Disease (ESRD)",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c11.pdf",
+   "issued": "2016-06-03",
+   "key": "100-02-c11-r224",
+   "parts": {
+    "body": {
+     "chars": 184862,
+     "sha256": "6d9252dc13d98358e50f196a03f8460f9b7102c8a7f9b3b9c1525eb70cd7ef0e"
+    }
+   },
+   "pdf_sha256": "73e1f790dbb9e97fd9bb111aea295898af6acf59a8fcc30f976324c43f4740e8",
+   "revision": 224
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20180215003940id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c11.pdf",
+   "capture": "20180215003940",
+   "chapter": "11",
+   "chapter_title": "End Stage Renal Disease (ESRD)",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c11.pdf",
+   "issued": "2018-01-19",
+   "key": "100-02-c11-r240",
+   "parts": {
+    "body": {
+     "chars": 194657,
+     "sha256": "d713e9a732743554300f05a85f78ce41a0942b9a807866d54442297eb623010c"
+    }
+   },
+   "pdf_sha256": "2eb4524763a12bfe429ca963329a14d97ad8cf07b3919e330a09d9b55fe2c3f4",
+   "revision": 240
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20181025041754id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c11.pdf",
+   "capture": "20181025041754",
+   "chapter": "11",
+   "chapter_title": "End Stage Renal Disease (ESRD)",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c11.pdf",
+   "issued": "2018-07-20",
+   "key": "100-02-c11-r244",
+   "parts": {
+    "body": {
+     "chars": 194584,
+     "sha256": "027d76962001be322abe0c3e761987d6c80b9a7014b33c60daf8eaad12f9e65b"
+    }
+   },
+   "pdf_sha256": "8453466bf8e3298b7cbc9bdb10d26be65e625c9bc11b693073dc8a9b30ac68d6",
+   "revision": 244
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20190110045859id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c11.pdf",
+   "capture": "20190110045859",
+   "chapter": "11",
+   "chapter_title": "End Stage Renal Disease (ESRD)",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c11.pdf",
+   "issued": "2018-12-13",
+   "key": "100-02-c11-r254",
+   "parts": {
+    "body": {
+     "chars": 193824,
+     "sha256": "814ad00725cdcf9ab728388b55326f3320cdfeb8fc75a8503b2e49c00537386c"
+    }
+   },
+   "pdf_sha256": "078d4fdc4935569c6d6804fff4e8c11e255ecd17b69e235f6bba87f18aacfe4d",
+   "revision": 254
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20190404032443id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c11.pdf",
+   "capture": "20190404032443",
+   "chapter": "11",
+   "chapter_title": "End Stage Renal Disease (ESRD)",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c11.pdf",
+   "issued": "2019-03-01",
+   "key": "100-02-c11-r257",
+   "parts": {
+    "body": {
+     "chars": 194183,
+     "sha256": "a338d8cb3c9d6247122d9cd78090a836180cfe74cfcb3009dd307b2561d89c37"
+    }
+   },
+   "pdf_sha256": "72a3276dfbec7a00ebc19dcff0205ee1d812642b822dcc5dfd5bfb28cc554245",
+   "revision": 257
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20260908012453id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c11.pdf",
+   "capture": "20260908012453",
+   "chapter": "11",
+   "chapter_title": "End Stage Renal Disease (ESRD) and Acute Kidney Injury (AKI)",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c11.pdf",
+   "issued": "2026-01-30",
+   "key": "100-02-c11-r13599",
+   "parts": {
+    "body": {
+     "chars": 232626,
+     "sha256": "1926e7411f3dc6fbd4ff8e58a8f3892076be8a8d32e0511ba19e5f40462a5644"
+    }
+   },
+   "pdf_sha256": "d38319c87e3315966bf19c969a33829f7749989e147726199123ec70c0751699",
+   "revision": 13599
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20170202195343id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c12.pdf",
+   "capture": "20170202195343",
+   "chapter": "12",
+   "chapter_title": "Comprehensive Outpatient Rehabilitation Facility (CORF) Coverage",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c12.pdf",
+   "issued": "2012-12-21",
+   "key": "100-02-c12-r165",
+   "parts": {
+    "body": {
+     "chars": 42948,
+     "sha256": "93d021966c1403da2370f7e5568d457bc4388d634f6c13031063f96e368b1897"
+    }
+   },
+   "pdf_sha256": "4adafaa950f1db3d6da4d3f80136806e07ec5c9259e88713fbd1d3b2b85937f0",
+   "revision": 165
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20190227152457id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c12.pdf",
+   "capture": "20190227152457",
+   "chapter": "12",
+   "chapter_title": "Comprehensive Outpatient Rehabilitation Facility (CORF) Coverage",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c12.pdf",
+   "issued": "2019-01-25",
+   "key": "100-02-c12-r255",
+   "parts": {
+    "body": {
+     "chars": 45165,
+     "sha256": "c5940f23ecc6b39325daab0bc253dacb5e906296108cf1dcb2fb53f078268729"
+    }
+   },
+   "pdf_sha256": "3da91d2ac15d1bbc1191c81c820f5c2d50344219b86e8fdbb85db7f021453970",
+   "revision": 255
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20160202183601id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "capture": "20160202183601",
+   "chapter": "13",
+   "chapter_title": "Rural Health Clinic (RHC) and Federally Qualified Health Center (FQHC) Services",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "issued": "2016-01-15",
+   "key": "100-02-c13-r220",
+   "parts": {
+    "body": {
+     "chars": 108009,
+     "sha256": "c699d8ce1a0535bd27801b795fb88671d24f071e9eb7cad1ca4ba67bbdbc7ef9"
+    }
+   },
+   "pdf_sha256": "e6074bd4328c2ff767f6fd679b3e9795c99b2e6f6ffd6ba386f623966acc4237",
+   "revision": 220
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20170308133312id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "capture": "20170308133312",
+   "chapter": "13",
+   "chapter_title": "Rural Health Clinic (RHC) and Federally Qualified Health Center (FQHC) Services",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "issued": "2016-12-09",
+   "key": "100-02-c13-r230",
+   "parts": {
+    "body": {
+     "chars": 104195,
+     "sha256": "746937c452977897a8367d70ed1673aa277fbb365f709420c75840ecedada20a"
+    }
+   },
+   "pdf_sha256": "a00fa66d0b6de7f2e35924ce2dba532ddbf08a746870fb3623b985030432d651",
+   "revision": 230
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20180131200137id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "capture": "20180131200137",
+   "chapter": "13",
+   "chapter_title": "Rural Health Clinic (RHC) and Federally Qualified Health Center (FQHC) Services",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "issued": "2018-01-09",
+   "key": "100-02-c13-r239",
+   "parts": {
+    "body": {
+     "chars": 115300,
+     "sha256": "cc16b3452b85479dc12ea4c27da21701fcb93e53e341413437d6f002c744d978"
+    }
+   },
+   "pdf_sha256": "b6a2536a33217e4721ee14f6c76952b353e8598aa052949e6c8613da6f170032",
+   "revision": 239
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20190104153807id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "capture": "20190104153807",
+   "chapter": "13",
+   "chapter_title": "Rural Health Clinic (RHC) and Federally Qualified Health Center (FQHC) Services",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "issued": "2018-12-07",
+   "key": "100-02-c13-r252",
+   "parts": {
+    "body": {
+     "chars": 121194,
+     "sha256": "6d1841f026cdc0cf70964486af093839814809f16c73475e70cbbf4780466091"
+    }
+   },
+   "pdf_sha256": "94c901452ea28a40105bd43591b1e1ad99ab7b8f53d65e894f795ca6a7dbbfa7",
+   "revision": 252
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20200124051032id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "capture": "20200124051032",
+   "chapter": "13",
+   "chapter_title": "Rural Health Clinic (RHC) and Federally Qualified Health Center (FQHC) Services",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "issued": "2019-12-20",
+   "key": "100-02-c13-r263",
+   "parts": {
+    "body": {
+     "chars": 120977,
+     "sha256": "fc2c3eb9ed34065dde8b0c06d32209f9cac1667ad9386c3f33a1e8c6c37b163b"
+    }
+   },
+   "pdf_sha256": "8549dc9d6e970e6f807413c72072acb14b5fd32c25bcd7cb73ccfd58b2b7bf9e",
+   "revision": 263
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20210529054439id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "capture": "20210529054439",
+   "chapter": "13",
+   "chapter_title": "Rural Health Clinic (RHC) and Federally Qualified Health Center (FQHC) Services",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "issued": "2021-04-26",
+   "key": "100-02-c13-r10729",
+   "parts": {
+    "body": {
+     "chars": 122579,
+     "sha256": "1c8474fe7ab215a52ed9fa0e755cdf64591803dc241c4f890e912eb9f46220ef"
+    }
+   },
+   "pdf_sha256": "0a1f4834f44a12cd6cc422e8f60e5fafeee8106d127222a59c77fb531334c2cd",
+   "revision": 10729
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20230513212548id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "capture": "20230513212548",
+   "chapter": "13",
+   "chapter_title": "Rural Health Clinic (RHC) and Federally Qualified Health Center (FQHC) Services",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "issued": "2023-01-26",
+   "key": "100-02-c13-r11803",
+   "parts": {
+    "body": {
+     "chars": 137632,
+     "sha256": "1f0211c04bc9611a0532b921088833b598441645178a42fb57168db59e6fcb0b"
+    }
+   },
+   "pdf_sha256": "4b1497d29db7f96c865259353db3c4f285ba0e78cf03f9e8aed668dbb4885da8",
+   "revision": 11803
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20241120193110id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "capture": "20241120193110",
+   "chapter": "13",
+   "chapter_title": "Rural Health Clinic (RHC) and Federally Qualified Health Center (FQHC) Services",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "issued": "2024-09-12",
+   "key": "100-02-c13-r12832",
+   "parts": {
+    "body": {
+     "chars": 145135,
+     "sha256": "4e2456e8a18240eaa4f4556cee99f76b37f32767a0bb34123424d41b2c071cae"
+    }
+   },
+   "pdf_sha256": "bbee45967735c8284b7971dd57e8c86f0df34d62d5370a7762655aab026c5024",
+   "revision": 12832
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20250617001631id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "capture": "20250617001631",
+   "chapter": "13",
+   "chapter_title": "Rural Health Clinic (RHC) and Federally Qualified Health Center (FQHC) Services",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "issued": "2025-03-20",
+   "key": "100-02-c13-r13133",
+   "parts": {
+    "body": {
+     "chars": 150986,
+     "sha256": "b3aa334b6b29c5047fadb8974cb7bc740ce2d9eb2751553aaef2a64323ad856d"
+    }
+   },
+   "pdf_sha256": "00d811f0a7b989ce5d40a03f447c281b9a5580c1c1a6fae4c2fec2c0cff50572",
+   "revision": 13133
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20260129092950id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "capture": "20260129092950",
+   "chapter": "13",
+   "chapter_title": "Rural Health Clinic (RHC) and Federally Qualified Health Center (FQHC) Services",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "issued": "2025-12-18",
+   "key": "100-02-c13-r13547",
+   "parts": {
+    "body": {
+     "chars": 153572,
+     "sha256": "dda2e1016804f3b10439e1f7615c6ca31190741ecb176724309c58bcd219eab9"
+    }
+   },
+   "pdf_sha256": "4725605010d71343e8fed5e6c3d2f2c95ed28c2114aa8bb59e65a37fb20e9551",
+   "revision": 13547
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20260427041504id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "capture": "20260427041504",
+   "chapter": "13",
+   "chapter_title": "Rural Health Clinic (RHC) and Federally Qualified Health Center (FQHC) Services",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c13.pdf",
+   "issued": "2026-02-20",
+   "key": "100-02-c13-r13600",
+   "parts": {
+    "body": {
+     "chars": 158429,
+     "sha256": "d1a0d5eee09381988d5cd883809038de284c0e0cd86cdf6380b8c82e374c6854"
+    }
+   },
+   "pdf_sha256": "ea551aee86fc84723926331c9f5fcb94284b26c5f94f89c507ac205c1d68cb06",
+   "revision": 13600
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20170202013843id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c14.pdf",
+   "capture": "20170202013843",
+   "chapter": "14",
+   "chapter_title": "Medical Devices",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/bp102c14.pdf",
+   "issued": "2014-11-06",
+   "key": "100-02-c14-r198",
+   "parts": {
+    "body": {
+     "chars": 15021,
+     "sha256": "535174874f074398625aba64714dfd66e6bf453921d927d5336f8bd484782047"
+    }
+   },
+   "pdf_sha256": "7a5a98496bad9f527b8009a884f51d8182859a7e422d692fb24ba6de7bbacbb9",
+   "revision": 198
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20160305205328id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c16.pdf",
+   "capture": "20160305205328",
+   "chapter": "16",
+   "chapter_title": "General Exclusions From Coverage",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c16.pdf",
+   "issued": "2014-11-06",
+   "key": "100-02-c16-r198",
+   "parts": {
+    "body": {
+     "chars": 82492,
+     "sha256": "5e1f2c70caae3cee434118981f479d51112e4d762c59d99a7629061ab338f2c9"
+    }
+   },
+   "pdf_sha256": "b677ac7773698ee7625319366f2d6c9cff4fcaeab81883de0285205b559633b8",
+   "revision": 198
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20250613180535id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c16.pdf",
+   "capture": "20250613180535",
+   "chapter": "16",
+   "chapter_title": "General Exclusions From Coverage",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c16.pdf",
+   "issued": "2024-12-20",
+   "key": "100-02-c16-r13011",
+   "parts": {
+    "body": {
+     "chars": 84968,
+     "sha256": "2a26359089759e5d242d6cb11da318436d3185abdcab62fb523df9bcf93e80cc"
+    }
+   },
+   "pdf_sha256": "d11509f63365255255b7e9bd9ce0ae3ff71b54a3fa0d1b6414f2878469d8a485",
+   "revision": 13011
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20251001180054id_/https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/bp102c16.pdf",
+   "capture": "20251001180054",
+   "chapter": "16",
+   "chapter_title": "General Exclusions From Coverage",
+   "cms_url": "https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/bp102c16.pdf",
+   "issued": "2025-06-18",
+   "key": "100-02-c16-r13272",
+   "parts": {
+    "body": {
+     "chars": 84961,
+     "sha256": "1106e74d7429d43d792f294bdb209f44e536eaacbb2eb3828b53cb1d2a83a030"
+    }
+   },
+   "pdf_sha256": "f84d525b388a873fb7aa8cb81defbf0dec45b96e8fbd6b4fb149144433c8c529",
+   "revision": 13272
+  },
+  {
+   "archive_url": "https://web.archive.org/web/20260827233113id_/https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c16.pdf",
+   "capture": "20260827233113",
+   "chapter": "16",
+   "chapter_title": "General Exclusions From Coverage",
+   "cms_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c16.pdf",
+   "issued": "2026-01-26",
+   "key": "100-02-c16-r13593",
+   "parts": {
+    "body": {
+     "chars": 85027,
+     "sha256": "42ca34f8f2a89c119cef89744515e6db08d0431a5ea219517ec945759a50366c"
+    }
+   },
+   "pdf_sha256": "5371c3cbbfcefb08fcc3be50b897eacbe567e99c376fae0218af87e32ae419d4",
+   "revision": 13593
+  }
+ ],
+ "text_release": "pub-benchmark medicare-text (PyMuPDF 1.26.5, extractor a8b0e908d684)"
+}

@@ -31,6 +31,10 @@ MUTANTS = [
      'if False and it["question"]["text"].replace(a.phrase, "{doc}") != sib'),
     ("span text not compared", "pub_benchmark/validate.py",
      'if text[s:e] != span["text"]:', "if False:"),
+    ("heading lookahead runs past other headings", "pub_benchmark/medicare/extract.py",
+     "        if HEAD.match(n):\n            return False\n", ""),
+    ("rewording counted as removal", "pub_benchmark/medicare/diff.py",
+     "if best < KEEP:", "if True:"),
 ]
 
 

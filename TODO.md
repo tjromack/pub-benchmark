@@ -67,11 +67,23 @@ Decisions already settled: `DECISIONS.md` PB-DEC 001–011. OPEN: 012–014.
 - [x] **Gate:** every candidate validates; every span re-read (148 origin spans in the imported items); every
       construction label re-checked by code. **← stop**
 
-## M2 — second-domain corpus + construction (needs PB-DEC 012)
-- [ ] Lock the corpus: documents, versions, dates; text extraction with a logged, counted failure outcome per document
-- [ ] Construction candidates, as in M1
-- [ ] **Gate:** corpus locked with coverage stated; extraction failures logged and counted; construction labels
-      re-checked by code. **← stop**
+## M2 — second-domain corpus + construction — awaiting approval
+- [x] PB-DEC 012–014 resolved under Trevor's delegation (030–032); jury revised for available credits (034)
+- [x] Corpus: 179 Internet Archive captures of Pub. 100-02 chapters since 2016 (`tools/fetch_cms.py`) → 154 ok,
+      2 partial, 23 failed (empty chapter 15 PDFs), each with reasons (`docs/medicare-extraction.md`) → **71 chapter
+      revisions, 15 chapters, issued 2003–2026**; chapter 15 over the 450k context cap (PB-DEC 033)
+- [x] Construction: 56 revision pairs → 110 removed paragraphs → **12 pairs** (97 refused by the check: CMS mostly
+      rewords)
+- [x] Drafted sets: 15 chapters × 8 → **120 items**, labels pending, drafter intent kept off the items (PB-DEC 035)
+- [x] Corpus, builder and validator made domain-agnostic; folding rejoins line-broken hyphens (finance rebuilt,
+      unchanged); 3 over-cap finance items excluded
+- [x] **Tests (89):** extraction against the contents-list trap, revision-line variants, furniture, empty PDFs, a
+      missing contents revision; diff against rewording and moves; drafted-set quote verification. Mutation-checked:
+      9/9 killed
+- [x] `dataset/medicare.jsonl` (144 items) and reports; offline rebuild of both domains byte-identical, 0 calls
+- [x] Cost plan and budget caps proposed (PB-DEC 036): measured $7.26 spent so far
+- [x] **Gate:** corpus locked with coverage stated; extraction failures logged and counted; construction labels
+      re-checked by code. **← stop: needs Trevor's OK on the M3 budget**
 
 ## M3 — the jury (needs PB-DEC 013)
 - [ ] Provider adapters behind the recorder; juror model ids from env

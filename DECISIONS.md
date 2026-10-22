@@ -400,3 +400,167 @@ reported here.
   "drafted by an unrecorded Claude model".
 - **QA43's document is its evidence's filing.** Its question names two years, so Build 3 scoped it to two filings.
   Its evidence, and the question ("according to Weyco's 2023 10-K"), are in one filing.
+
+> **M1 approved 2026-10-22.** Trevor delegated the open decisions: "go with your recommended best suggestions". So
+> PB-DEC 030–032 below resolve 012–014 on Claude's recommendation, and Trevor can reverse any of them.
+
+## PB-DEC 030 — The second domain: CMS Medicare Benefit Policy Manual (Pub. 100-02) (2026-10-22)
+**Status:** Decided under Trevor's delegation. Resolves PB-DEC 012.
+
+- **Decision:** the second domain is the CMS Internet-Only Manual Pub. 100-02, the Medicare Benefit Policy Manual.
+  A document is one revision of one chapter, identified by the chapter's revision number (the "Rev." on its table
+  of contents). It is shown whole, as one part: the chapter body, from its first section to its transmittal
+  history.
+- **Versions:** CMS serves only the current PDF. Earlier revisions come from the Internet Archive's captures of the
+  same CMS URLs, which hold 10–17 distinct captures per chapter since 2012 (checked 2026-10-22). Each document cites
+  both the CMS URL and the archive capture. Captures are deduplicated by revision number.
+- **Why this manual:** it states coverage rules (what Medicare covers, under what conditions), which is what people
+  ask about. Its chapters run 12k–280k characters, close to the finance sections. Each section carries its own
+  revision stamp. And its revision history gives construction the dated versions it needs.
+- **Alternatives rejected:**
+  - Claims Processing (100-04): billing mechanics, and long tables that extract badly.
+  - State insurance codes: 50 formats, and version history varies by state.
+  - Clinical guidelines: questions there drift toward medical advice (pin 12).
+- **The no-advice pin here:** items ask what the manual says Medicare covers or requires, never whether a person
+  should get a service or what a claim will pay.
+- **Open risk:** text comes from PDF extraction. Every revision gets an extraction outcome with reasons, and the
+  failures are logged and counted, as filing-delta's parser did.
+
+## PB-DEC 031 — Jurors and the leaderboard (2026-10-22)
+**Status:** Decided under Trevor's delegation, except the exact non-Anthropic ids, which are chosen at M3 from each
+provider's live model list. Resolves PB-DEC 013.
+
+- **Jury: three models from three providers.** `claude-opus-5-5`, plus one strong model each from OpenAI and Google.
+- **Jurors are kept off the leaderboard**, the clean option PB-DEC 004 allows.
+- **Choose OpenAI and Google jurors that aren't the flagships.** Under the unanimity rule (PB-DEC 019), a weaker
+  juror mostly costs yield (more contested items), not accuracy, because it can't outvote the others. Keeping each
+  provider's flagship off the jury keeps the flagship scoreable cleanly.
+- **Why Opus 5.5 on the jury:** it drafted all 56 construction items and judged the 35 Build 3 items, so it is
+  compromised as a leaderboard entry anyway.
+- **Leaderboard:**
+  - Anthropic: `claude-fable-5-1`, `claude-sonnet-5-5`, `claude-haiku-5-5`;
+  - OpenAI and Google: their flagship and a smaller model each.
+
+  All ids come from `PB_LEADERBOARD_MODELS`. Fable 5.1 judged Build 3's labels, so it is flagged on the 35 imported
+  candidates (PB-DEC 004).
+- **Keys:** `OPENAI_API_KEY` and `GOOGLE_API_KEY` (Gemini API) are needed at M3. Trevor adds them.
+- **Alternative rejected:** jurors on the leaderboard with per-item flags. Every jury-labeled item would be flagged
+  for them, so their scores would mean little.
+
+## PB-DEC 032 — Item count and audit size (2026-10-22)
+**Status:** Decided under Trevor's delegation. Resolves PB-DEC 014.
+
+- **Target:** about 200 scored items, about 100 per domain, at least 40% unanswerable in each.
+- **Audit:** n = 50, simple random from the scored key. At 90% agreement the 95% interval is about 0.79–0.96.
+- **Timing:** the first 5 audit items are timed. If the projection for 50 exceeds 4 hours, Trevor may cut n to 40
+  before labeling any further. That choice is made on time alone, before any agreement is visible, and is recorded.
+- **Alternative rejected:** a larger audit. 60 items narrows the interval by about 2 points at about 20% more
+  labeling time.
+
+## PB-DEC 033 — The Medicare corpus: captures, extraction, revision diff, context cap (2026-10-22)
+**Status:** Decided at M2.
+
+- **Captures** (`tools/fetch_cms.py`):
+  - Every distinct Internet Archive capture since 2016 of the 16 chapter PDFs, under both URL spellings CMS has
+    used (chapters 3 and 8 moved to `…pdf.pdf`).
+  - Listed through the archive's CDX index (status 200, PDF, one per content digest), at 1.5 s between requests,
+    with a User-Agent naming the project.
+  - **179 captures, 114 MB**, cached by sha256 (gitignored). `corpus/cms-captures.json` is committed.
+- **Extraction** (`pub_benchmark/medicare/extract.py`, PyMuPDF 1.26.5, pinned):
+  - The chapter's revision and title come from the contents header: the non-blank lines before the first numbered
+    heading.
+  - The body runs from the first heading whose own revision line follows it (never past another heading, which is
+    what the contents list is) to the "Transmittals Issued for this Chapter" table.
+  - Running headers and page-number lines are removed and counted.
+  - Every capture ends in exactly one outcome, `ok` / `partial` / `failed`, with reasons
+    (`docs/medicare-extraction.md`). **154 ok, 2 partial, 23 failed.** All 23 failures are empty chapter 15 PDFs
+    (0 pages). The 2 partials are 2017 captures of chapters 3 and 5 whose contents page carries no revision: theirs
+    is taken from the highest section revision.
+- **Documents:** one per (chapter, revision), from its earliest usable capture. That gives **71 documents across 15
+  chapters**, issued 2003 to 2026. Chapter 15 (785k characters) is over the context cap at every revision, so it
+  isn't in the benchmark.
+- **The diff** (`pub_benchmark/medicare/diff.py`): a paragraph of revision *t* is kept if its folded text is in *t+1*
+  verbatim, or if some paragraph of *t+1* holds at least 60% of its content words. Otherwise it is "removed". This
+  only proposes; the anchor check decides.
+- **Context cap: 450,000 characters per item** (about 110k tokens), all parts together. It covers every finance part
+  (the maximum is 436k) and every Medicare chapter but 15. Over-cap items are excluded, never cut, including three
+  Build 3 JPMorgan items whose Item 1A plus Item 7 run 513k–563k.
+- **Text folding now rejoins a hyphen split by a line break** ("bed-\nconfinement"). Without that, PDF line breaks
+  would hide an anchor and fake an absence. The check code's hash changed, so every finance construction item was
+  rebuilt; outcomes were unchanged at 28 pairs.
+- **Alternatives rejected:** CMS's transmittals as the version source (they show new text, not deleted text);
+  filing-delta's aligner (built for filer HTML paragraphs, and nothing downstream trusts the diff alone).
+- **Found and not fixed:** nothing. The `�` characters on screen were the console. The text holds real `§`, `–`, `’`
+  and `•` (checked with `ascii()`, 0 U+FFFD in 2.4M characters). Banked in CLAUDE.md.
+
+## PB-DEC 034 — The jury, revised for the credits available: Opus 5.5 + Gemini 3.5 Flash (2026-10-22)
+**Status:** Decided under Trevor's delegation, after he reported that OpenAI and Google have keys but no paid
+credits; Anthropic is paid from his own credits. Revises PB-DEC 031.
+
+- **Checked, not assumed** (2026-10-22, one minimal request each):
+  - OpenAI returns 429 `credit_balance_exhausted`.
+  - Google's free tier serves `gemini-3.5-flash`, while `gemini-3.1-pro-preview` returns 429 `RESOURCE_EXHAUSTED`
+    (no free quota).
+- **Jury: `claude-opus-5-5` + `gemini-3.5-flash`**, two providers and unanimous (PB-DEC 019). It's the same shape as
+  Build 3's two-juror key, and the audit measures it either way.
+- **Leaderboard, for now:** `claude-fable-5-1`, `claude-sonnet-5-5`, `claude-haiku-5-5`, plus any Google free-tier
+  model other than the juror that serves the long contexts (checked at M4). OpenAI models join when there are
+  credits. The leaderboard says which providers are missing and why. It doesn't present an Anthropic-only table as
+  the field.
+- **Known weaknesses, disclosed:**
+  - Opus 5.5 drafted every construction and drafted-set question *and* sits on the jury, so it may agree with its
+    own drafts. That is why a second-provider juror is required and why the audit samples drafted items too.
+  - Google's free tier may use prompts to improve its products. Every prompt here is public documents and our own
+    questions, so nothing private is exposed, but it is recorded.
+  - Free-tier rate limits make the Gemini half slow. The recorder caches every response, so the jury can run across
+    days.
+- **Alternatives rejected:**
+  - An Anthropic-only jury (Opus + Fable). That is one family's blind spots, against PB-DEC 019's two-provider
+    rule.
+  - Paying for OpenAI or Google. That's Trevor's call, not a default.
+
+## PB-DEC 035 — Drafted question sets for Medicare, labeled by the jury (2026-10-22)
+**Status:** Decided at M2 (within PB-DEC 003: "everything else is labeled by a multi-model jury").
+
+- **Why:** construction yields little in this manual. 110 removed paragraphs gave 12 pairs. Of the 97 refused by the
+  check, the ones read by hand were rewordings with the topic still present (the 190-day psychiatric lifetime
+  limit, the hospice cap's "streamlined" and "proportional" methods). CMS revises; it rarely deletes. The check is
+  right to refuse them.
+- **Decision:** `claude-opus-5-5` reads each chapter's latest revision whole (15 chapters) and proposes 4 answerable
+  and 4 unanswerable questions (`set-v1`).
+  - Answerable proposals must quote their answering sentences. A quote not in the chapter drops the proposal (none
+    did: 60/60 verified).
+  - Unanswerable proposals must be of kind `undisclosed_detail` (44) or `adjacent_topic` (16), with the P2 reason
+    stated.
+  - Every item starts with its label pending, and the jury labels it.
+- **The drafter's intent stays off the item and out of the committed report.** It would hint at the label during
+  the blind audit. It lives only in the recorded response, and is used at M3 to measure drafter–jury agreement.
+- **Leak check on the drafts:** the drafter mirrored the question forms exactly on both sides (14 / 15 / 31 by
+  template). The unanswerable questions run a little longer (median 20 words against 18). The question-only
+  baseline measures whether that is enough to predict the label.
+- **Alternatives rejected:** Medicare as construction only (24 items, all of kind `removed`), and Trevor writing the
+  questions (PB-DEC 003 sends his time to the audit).
+
+## PB-DEC 036 — Cost plan: Batches API, document-first caching, and a budget per milestone (2026-10-22)
+**Status:** *Proposed*. The budgets need Trevor's approval, because Anthropic spend comes from his credits.
+
+- **Measured so far:** $7.26 of Opus 5.5 in all, for drafting (both finance prompt versions, 110 Medicare
+  paragraphs, 15 chapter sets). These documents run **about 2.9 characters per token** (measured on the chapter
+  calls), not the usual 4, so estimates use 2.9.
+- **How runs are made cheap without changing the results:**
+  - The **Batches API** at half price, for the jury and every scored run, as Build 3 did (FD-DEC 023). Latency comes
+    from a small, separate timed run (FD-DEC 034), never from batch timings.
+  - **Document-first prompts with prompt caching.** The document comes before the question, so the 8 drafted items
+    on each Medicare chapter reuse one cached document, billed at the cache-read rate (about a tenth of the input
+    price).
+- **Estimates** (Anthropic list prices from the API reference cached 2026-10-06; ±30%):
+
+  | Milestone | What | Standard rates | With Batches |
+  |---|---|---|---|
+  | M3 jury | Opus 5.5 labels 238 items (Gemini 3.5 Flash is free) | about $29 | about $15 |
+  | M4–M5 shake-out | dev slice, 3 leaderboard models | under $5 | under $5 |
+  | M8 scored run | Fable 5.1 + Sonnet 5.5 + Haiku 5.5 on about 200 items, a 20% repeat, the question-only baseline, a timed latency sample | about $100 | about $55 |
+
+  Each later re-run on a new model release costs roughly $10–40 per model.
+- **Proposed budget caps:** M3 $30; M8 $70. A run that would cross its cap stops and asks. The recorder makes a
+  stopped run resumable at no extra cost.

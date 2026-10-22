@@ -1,8 +1,8 @@
 """Item validation: the JSON Schema, then every check a schema can't express (PB-DEC 021, 025).
 
 - Ids are unique; every pair is reciprocal, and its two questions are the same once each names its own document.
-- The document is in the corpus, and every field naming it (locator, title, url, parts' hashes and lengths) agrees
-  with the committed catalog. Part texts are re-hashed on read.
+- The document is in its domain's corpus, and every field naming it (locator, title, url, parts' hashes, lengths and
+  headings) agrees with the committed catalog. Part texts are re-hashed on read.
 - Every span is re-read: gold evidence, jury quotes, a construction's source unit, and an imported item's original
   evidence. Each must be the exact slice of its part's canonical text.
 - Every construction label is re-checked by running the check again, with the code that made it.
@@ -19,7 +19,7 @@ from pathlib import Path
 from jsonschema import Draft202012Validator, FormatChecker
 
 from .construct import absence
-from .corpus import PART_HEADING, CorpusError, FinanceCorpus
+from .corpus import CorpusError
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -30,9 +30,9 @@ def _schema_validator() -> Draft202012Validator:
     return Draft202012Validator(schema, format_checker=FormatChecker())
 
 
-def _span(corpus: FinanceCorpus, accession: str, span: dict, where: str) -> list[str]:
+def _span(corpus, key: str, span: dict, where: str) -> list[str]:
     try:
-        text = corpus.text(accession, span["part_id"])
+        text = corpus.text(key, span["part_id"])
     except CorpusError as e:
         return [f"{where}: {e}"]
     s, e = span["char_start"], span["char_end"]
@@ -43,13 +43,13 @@ def _span(corpus: FinanceCorpus, accession: str, span: dict, where: str) -> list
     return []
 
 
-def _document(corpus: FinanceCorpus, doc: dict) -> list[str]:
+def _document(corpus, doc: dict) -> list[str]:
     try:
         f = corpus.by_doc_id(doc["doc_id"])
     except CorpusError as e:
         return [f"document: {e}"]
     out = []
-    expect = {"title": f.title, "url": f.url, "version": f.accession, "version_date": f.period_end,
+    expect = {"title": f.title, "url": f.url, "version": f.version, "version_date": f.version_date,
               "locator": f.locator(), "text_release": corpus.text_release}
     out += [f"document.{k}: {doc[k]!r} does not match the catalog ({v!r})" for k, v in expect.items() if doc[k] != v]
     seen = set()
@@ -60,35 +60,35 @@ def _document(corpus: FinanceCorpus, doc: dict) -> list[str]:
         seen.add(pid)
         meta = f.parts.get(pid)
         if meta is None:
-            out.append(f"document.parts: {pid} is not a parsed part of {f.accession}")
+            out.append(f"document.parts: {pid} is not a part of {f.doc_id}")
             continue
         if p["text_sha256"] != meta["sha256"] or p["chars"] != meta["chars"]:
             out.append(f"document.parts: {pid} hash or length does not match the catalog")
-        if p["heading"] != PART_HEADING[pid]:
+        if p["heading"] != f.heading(pid):
             out.append(f"document.parts: {pid} heading is not the standard heading")
         try:
-            corpus.text(f.accession, pid)
+            corpus.text(f.key, pid)
         except CorpusError as e:
             out.append(f"document.parts: {e}")
     return out
 
 
-def _construction(corpus: FinanceCorpus, item: dict) -> list[str]:
+def _construction(corpus, item: dict) -> list[str]:
     c = item["provenance"]["construction"]
     out = []
     if c["code_sha"] != absence.code_sha():
         out.append(f"construction: made by check code {c['code_sha']}, current code is {absence.code_sha()}; rebuild")
     try:
-        src_doc = corpus.by_doc_id(c["source_unit"]["doc_id"])
+        src = corpus.by_doc_id(c["source_unit"]["doc_id"])
     except CorpusError as e:
         return out + [f"construction.source_unit: {e}"]
-    out += _span(corpus, src_doc.accession, c["source_unit"]["span"], "construction.source_unit")
+    out += _span(corpus, src.key, c["source_unit"]["span"], "construction.source_unit")
     if out:
         return out
     doc = corpus.by_doc_id(item["document"]["doc_id"])
-    if (src_doc.cik, src_doc.form) != (doc.cik, doc.form) or src_doc.period_end >= doc.period_end:
-        out.append("construction: the source unit is not from an earlier version of the same filer's document")
-    parts = {p["part_id"]: corpus.text(doc.accession, p["part_id"]) for p in item["document"]["parts"]}
+    if src.series != doc.series or src.version_date >= doc.version_date:
+        out.append("construction: the source unit is not from an earlier version of the same document")
+    parts = {p["part_id"]: corpus.text(doc.key, p["part_id"]) for p in item["document"]["parts"]}
     anchors = [absence.Anchor(a["term"], tuple(a["variants"])) for a in c["anchors"]]
     r = absence.check(anchors, c["source_unit"]["span"]["text"], parts)
     if not r.present_in_source:
@@ -98,35 +98,35 @@ def _construction(corpus: FinanceCorpus, item: dict) -> list[str]:
     return out
 
 
-def validate_item(item: dict, corpus: FinanceCorpus) -> list[str]:
+def validate_item(item: dict, corpora: dict) -> list[str]:
     errs = [f"schema: {e.json_path}: {e.message[:160]}" for e in _schema_validator().iter_errors(item)]
     if errs:
         return errs
-    out = []
-    out += _document(corpus, item["document"])
+    corpus = corpora.get(item["domain"])
+    if corpus is None:
+        return [f"domain: no corpus for {item['domain']!r}"]
+    out = _document(corpus, item["document"])
     if out:
         return out
-    acc = item["document"]["locator"]["accession"]
+    key = corpus.by_doc_id(item["document"]["doc_id"]).key
     shown = {p["part_id"] for p in item["document"]["parts"]}
-    q = item["question"]["text"]
-    if "{doc}" in q:
+    if "{doc}" in item["question"]["text"]:
         out.append("question: an unfilled {doc} placeholder")
     label = item["label"] or {}
     for i, s in enumerate(label.get("evidence", [])):
         if s["part_id"] not in shown:
             out.append(f"label.evidence[{i}]: {s['part_id']} is not a part shown")
-        out += _span(corpus, acc, s, f"label.evidence[{i}]")
-    jury = item["provenance"]["jury"]
-    for v in (jury or {}).get("verdicts", []):
+        out += _span(corpus, key, s, f"label.evidence[{i}]")
+    for v in (item["provenance"]["jury"] or {}).get("verdicts", []):
         for i, s in enumerate(v["quotes"]):
             if s["part_id"] not in shown:
                 out.append(f"jury {v['model_id']} quote {i}: {s['part_id']} is not a part shown")
-            out += _span(corpus, acc, s, f"jury {v['model_id']} quote {i}")
+            out += _span(corpus, key, s, f"jury {v['model_id']} quote {i}")
     if item["provenance"]["construction"] is not None:
         out += _construction(corpus, item)
     origin = item["provenance"]["origin"]
     for i, e in enumerate((origin or {}).get("original_item", {}).get("evidence", [])):
-        meta = corpus.filings.get(e["accession"], None)
+        meta = corpus.documents.get(e["accession"])
         if meta is None or meta.parts.get(e["section"], {}).get("sha256") != e["section_sha256"]:
             out.append(f"origin evidence[{i}]: its section hash does not match the corpus")
             continue
@@ -135,14 +135,17 @@ def validate_item(item: dict, corpus: FinanceCorpus) -> list[str]:
     return out
 
 
-def validate(items: list[dict], corpus: FinanceCorpus) -> list[str]:
-    """Problems across a whole dataset file, each prefixed with the item id."""
+def validate(items: list[dict], corpora) -> list[str]:
+    """Problems across a whole dataset, each prefixed with the item id. `corpora` is {domain: corpus}, or one
+    corpus."""
+    if not isinstance(corpora, dict):
+        corpora = {corpora.domain: corpora}
     out = []
     ids = Counter(it.get("id") for it in items)
     out += [f"{i}: id used {n} times" for i, n in ids.items() if n > 1]
     by_id = {it.get("id"): it for it in items}
     for it in items:
-        out += [f"{it.get('id')}: {p}" for p in validate_item(it, corpus)]
+        out += [f"{it.get('id')}: {p}" for p in validate_item(it, corpora)]
     for it in items:
         pair = it.get("pair")
         if not pair:
@@ -155,10 +158,10 @@ def validate(items: list[dict], corpus: FinanceCorpus) -> list[str]:
             out.append(f"{it['id']}: pair with {sib['id']} is not reciprocal")
             continue
         try:
-            a, b = (corpus.by_doc_id(x["document"]["doc_id"]) for x in (it, sib))
-        except CorpusError:
+            a, b = (corpora[x["domain"]].by_doc_id(x["document"]["doc_id"]) for x in (it, sib))
+        except (CorpusError, KeyError):
             continue   # reported per item
-        if a.accession == b.accession:
+        if a.doc_id == b.doc_id:
             out.append(f"{it['id']}: pair siblings ask the same document")
         if a.phrase not in it["question"]["text"]:
             out.append(f"{it['id']}: a paired question must name its document as {a.phrase!r}")

@@ -73,7 +73,9 @@ multi-model jury elsewhere, and the key's error rate is measured by one blind hu
 - **The Read tool can't render PDFs on this machine** (no `pdftoppm`). `pdftotext -layout` (in Git Bash's mingw64)
   works; read the text from the scratchpad.
 - **The Windows console is cp1252.** Python printing non-ASCII to it crashes with `UnicodeEncodeError`. Set
-  `PYTHONIOENCODING=utf-8`, or write to a file. A `�` on screen is the console, not the data (Build 3, M0).
+  `PYTHONIOENCODING=utf-8`, or write to a file. A `�` on screen is the console, not the data (Build 3, M0). Even with
+  `PYTHONIOENCODING=utf-8`, the tool output here shows `–`, `§` and `•` as `�`. Before calling text broken, print
+  `ascii()` of it or count `�` (M2: a repair was nearly built for CMS text that was fine).
 - **Labeling happens in a local page, never the claude.ai artifact viewer.** Labeling there failed in Build 3 (M6).
 - **JSON Schema `if` on a null value passes vacuously.** `{"properties": {"author": {"const": "human"}}}` is true for
   `null`, so its `then` fires. Put `"type": "object"` inside any `if` that tests a nullable object (M1).
