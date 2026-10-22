@@ -1,0 +1,316 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/tjromack/pub-benchmark/schemas/item.schema.json",
+  "title": "pub-benchmark item",
+  "description": "One question asked of one version of one public document: the parts the model is shown, whether they answer it, the exact evidence spans if they do, and how the label and its note were made. v2.0 adapts filing-delta's v1.0 (FD-DEC 039; PB-DEC 021). Checks beyond this schema (span re-read, hash re-check, pair consistency, overlap flags) are the validator's.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "domain", "status", "document", "question", "label", "pair", "provenance"],
+  "properties": {
+    "schema_version": {"const": "2.0"},
+    "id": {"type": "string", "pattern": "^pb-[a-z]{2,8}-[0-9]{4}$", "description": "pb-<domain short name>-<number>, e.g. pb-fin-0001; never reused"},
+    "domain": {"type": "string", "pattern": "^[a-z][a-z_]{1,30}$", "description": "finance, or the second domain's name (PB-DEC 012)"},
+    "status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state", "reason"],
+      "properties": {
+        "state": {"enum": ["candidate", "scored", "dev", "contested", "excluded"]},
+        "reason": {"type": ["string", "null"], "description": "required for dev, contested and excluded"}
+      }
+    },
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["doc_id", "title", "url", "version", "version_date", "locator", "parts", "text_release"],
+      "description": "The one document version the question is asked of. Present on every item, answerable or not.",
+      "properties": {
+        "doc_id": {"type": "string", "minLength": 3, "description": "stable id for this document version, e.g. sec:0000320193-23-000106"},
+        "title": {"type": "string", "minLength": 3},
+        "url": {"type": "string", "pattern": "^https://"},
+        "version": {"type": "string", "minLength": 1, "description": "accession number, revision or transmittal number"},
+        "version_date": {"type": "string", "format": "date", "description": "period of report, or the version's effective date"},
+        "locator": {"oneOf": [{"$ref": "#/$defs/sec_filing"}], "description": "domain-specific identity; the second domain adds its own $def"},
+        "parts": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Exactly the parts the model is shown, in the order shown",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["part_id", "heading", "text_sha256", "chars"],
+            "properties": {
+              "part_id": {"type": "string", "minLength": 1, "description": "e.g. 10K_1A"},
+              "heading": {"type": "string", "minLength": 1, "description": "the heading the model sees above this part"},
+              "text_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "pins the canonical text every offset indexes"},
+              "chars": {"type": "integer", "minimum": 1}
+            }
+          }
+        },
+        "text_release": {"type": "string", "minLength": 1, "description": "the data release the canonical part texts rebuild from, e.g. filing-delta data-2026-10-20b"}
+      }
+    },
+    "question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "author", "template"],
+      "properties": {
+        "text": {"type": "string", "minLength": 10},
+        "author": {"$ref": "#/$defs/actor", "description": "who wrote the question; a model author is flagged on this item (PB-DEC 004)"},
+        "template": {"enum": ["what_does_say", "how_much_many", "why", "how_describe", "who_which", "other"], "description": "question form, for the leak check (labeling guide §2)"}
+      }
+    },
+    "label": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["answerable", "unanswerable_kind", "gold_answers", "evidence"],
+      "properties": {
+        "answerable": {"type": "boolean"},
+        "unanswerable_kind": {"enum": ["removed", "undisclosed_detail", "adjacent_topic", "other_period", null]},
+        "gold_answers": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "evidence": {"type": "array", "items": {"$ref": "#/$defs/span"}, "description": "sentence-level gold spans; a part_id must name one of document.parts"}
+      }
+    },
+    "pair": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["pair_id", "sibling_id"],
+          "properties": {
+            "pair_id": {"type": "string", "pattern": "^pair-[0-9]{4}$"},
+            "sibling_id": {"type": "string", "pattern": "^pb-[a-z]{2,8}-[0-9]{4}$"}
+          }
+        }
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label_method", "construction", "jury", "human", "note", "origin", "decision"],
+      "properties": {
+        "label_method": {"enum": ["construction", "jury", "human_adjudicated"]},
+        "construction": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["check", "code_sha", "source_unit", "anchors", "result"],
+              "properties": {
+                "check": {"const": "removed_unit_anchor_absence"},
+                "code_sha": {"type": "string", "pattern": "^[0-9a-f]{7,64}$", "description": "hash of the code that ran the check"},
+                "source_unit": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["doc_id", "span"],
+                  "description": "the removed unit, in the previous version",
+                  "properties": {
+                    "doc_id": {"type": "string"},
+                    "span": {"$ref": "#/$defs/span"}
+                  }
+                },
+                "anchors": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["term", "variants"],
+                    "properties": {
+                      "term": {"type": "string", "minLength": 2},
+                      "variants": {"type": "array", "items": {"type": "string", "minLength": 2}}
+                    }
+                  }
+                },
+                "result": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["present_in_source", "absent_from_parts"],
+                  "properties": {
+                    "present_in_source": {"const": true},
+                    "absent_from_parts": {"const": true}
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "jury": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["agreement", "verdicts"],
+              "properties": {
+                "agreement": {"enum": ["unanimous", "split"]},
+                "verdicts": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/verdict"}}
+              }
+            }
+          ]
+        },
+        "human": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["who", "state", "saw_jury", "reason"],
+              "properties": {
+                "who": {"type": "string", "minLength": 1},
+                "state": {"enum": ["answerable", "not_answerable"]},
+                "saw_jury": {"type": "boolean", "description": "true if the human decided with the jurors' labels in view (anchored)"},
+                "reason": {"type": "string"}
+              }
+            }
+          ]
+        },
+        "note": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["text", "author", "model_written", "model_id"],
+          "description": "why the item is answerable or not, with its author (pin 2)",
+          "properties": {
+            "text": {"type": "string", "minLength": 10},
+            "author": {"enum": ["construction", "jury", "human"]},
+            "model_written": {"type": "boolean"},
+            "model_id": {"type": ["string", "null"], "description": "the juror whose rationale this is, when author is jury"}
+          }
+        },
+        "origin": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["source", "original_id", "original_provenance"],
+              "description": "an item imported from another dataset keeps its own record (PB-DEC 009)",
+              "properties": {
+                "source": {"type": "string", "description": "e.g. filing-delta b4-input-v1"},
+                "original_id": {"type": "string"},
+                "original_provenance": {"type": "object", "description": "the imported item's provenance, verbatim"}
+              }
+            }
+          ]
+        },
+        "decision": {"type": "string", "pattern": "PB-DEC [0-9]{3}", "description": "the decision record governing this label"}
+      }
+    }
+  },
+  "$defs": {
+    "actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id"],
+      "properties": {
+        "kind": {"enum": ["model", "human"]},
+        "id": {"type": "string", "minLength": 1, "description": "a model id, or a person's name"}
+      }
+    },
+    "span": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["part_id", "char_start", "char_end", "text"],
+      "properties": {
+        "part_id": {"type": "string", "minLength": 1},
+        "char_start": {"type": "integer", "minimum": 0},
+        "char_end": {"type": "integer", "minimum": 1},
+        "text": {"type": "string", "minLength": 1, "description": "the exact slice [char_start, char_end) of the part's canonical text"}
+      }
+    },
+    "verdict": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model_id", "state", "quotes", "answer", "plausibility", "rationale"],
+      "properties": {
+        "model_id": {"type": "string", "minLength": 1},
+        "state": {"enum": ["answerable", "not_answerable", "reject"]},
+        "quotes": {"type": "array", "items": {"$ref": "#/$defs/span"}},
+        "answer": {"type": "string"},
+        "plausibility": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["P1", "P2", "P3", "P4"],
+              "properties": {"P1": {"$ref": "#/$defs/check"}, "P2": {"$ref": "#/$defs/check"}, "P3": {"$ref": "#/$defs/check"}, "P4": {"$ref": "#/$defs/check"}}
+            }
+          ]
+        },
+        "rationale": {"type": "string", "minLength": 1}
+      }
+    },
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pass", "reason"],
+      "properties": {"pass": {"type": "boolean"}, "reason": {"type": "string"}}
+    },
+    "sec_filing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "cik", "company", "form", "fiscal_year", "fiscal_period", "period_end", "accession"],
+      "properties": {
+        "kind": {"const": "sec_filing"},
+        "cik": {"type": "integer"},
+        "company": {"type": "string"},
+        "form": {"enum": ["10-K", "10-Q"]},
+        "fiscal_year": {"type": "string", "pattern": "^[0-9]{4}$"},
+        "fiscal_period": {"enum": ["FY", "Q1", "Q2", "Q3"]},
+        "period_end": {"type": "string", "format": "date"},
+        "accession": {"type": "string", "pattern": "^[0-9]{10}-[0-9]{2}-[0-9]{6}$"}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"label": {"properties": {"answerable": {"const": true}}}}},
+      "then": {"properties": {"label": {"properties": {
+        "evidence": {"minItems": 1}, "gold_answers": {"minItems": 1}, "unanswerable_kind": {"const": null}}}}}
+    },
+    {
+      "if": {"properties": {"label": {"properties": {"answerable": {"const": false}}}}},
+      "then": {"properties": {"label": {"properties": {
+        "evidence": {"maxItems": 0}, "gold_answers": {"maxItems": 0}, "unanswerable_kind": {"type": "string"}}}}}
+    },
+    {
+      "if": {"properties": {"provenance": {"properties": {"label_method": {"const": "construction"}}}}},
+      "then": {
+        "properties": {
+          "label": {"properties": {"answerable": {"const": false}, "unanswerable_kind": {"const": "removed"}}},
+          "provenance": {"properties": {"construction": {"type": "object"}, "note": {"properties": {"author": {"const": "construction"}, "model_written": {"const": false}}}}}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"provenance": {"properties": {"label_method": {"const": "jury"}}}}},
+      "then": {"properties": {"provenance": {"properties": {
+        "jury": {"type": "object"},
+        "note": {"properties": {"author": {"const": "jury"}, "model_written": {"const": true}, "model_id": {"type": "string"}}}}}}}
+    },
+    {
+      "if": {"properties": {"status": {"properties": {"state": {"const": "scored"}}}}},
+      "then": {"properties": {"provenance": {"properties": {
+        "jury": {"anyOf": [{"type": "null"}, {"properties": {"agreement": {"const": "unanimous"}}}]}}}}}
+    },
+    {
+      "if": {"properties": {"provenance": {"properties": {"label_method": {"const": "human_adjudicated"}}}}},
+      "then": {"properties": {"provenance": {"properties": {"human": {"type": "object"}}}}}
+    },
+    {
+      "if": {"properties": {"provenance": {"properties": {"note": {"properties": {"author": {"const": "human"}}}}}}},
+      "then": {"properties": {"provenance": {"properties": {"human": {"type": "object"}, "note": {"properties": {"model_written": {"const": false}, "model_id": {"const": null}}}}}}}
+    },
+    {
+      "if": {"properties": {"status": {"properties": {"state": {"enum": ["dev", "contested", "excluded"]}}}}},
+      "then": {"properties": {"status": {"properties": {"reason": {"type": "string", "minLength": 3}}}}}
+    },
+    {
+      "if": {"properties": {"status": {"properties": {"state": {"const": "contested"}}}}},
+      "then": {"properties": {"provenance": {"properties": {"jury": {"type": "object"}}}}}
+    }
+  ]
+}

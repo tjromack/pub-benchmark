@@ -23,35 +23,34 @@ Decisions already settled: `DECISIONS.md` PB-DEC 001–011. OPEN: 012–014.
 - [x] `DECISIONS.md` — PB-DEC 001–011, OPEN 012–014
 - [x] `docs/BUILD-LOG.md` — the journal, first entry
 - [x] `.env.example`; `.gitignore` keeps `private/`
-- [x] First commit, local only. **← stop for approval**
+- [x] First commit, local only (`e2e1b48`). Approved 2026-10-22.
 
-## M0 — methodology, labeling guide, item schema (design only, no code)
-- [ ] `docs/methodology.md`, written first:
-  - [ ] The task: what the model is shown per item (which document or sections), the prompt contract, and the output
-        contract (`Answer` with exact-substring citations, or `Abstain`)
-  - [ ] Metrics, each reported separately: abstention on unanswerable items, over-abstention on answerable ones,
-        answer correctness, citation validity (`spancheck`), cost and latency. CI method for each
-  - [ ] Splits: a dev slice for prompt shake-out, excluded from every scored number
-  - [ ] Versioning: dataset version, key version, results version, and what a re-run creates
-  - [ ] Jurors vs. leaderboard: the overlap flag, computed per item (PB-DEC 004)
-  - [ ] The audit protocol: sample frame (the frozen key), seed committed before labeling, blind page, CI method,
-        stratified or simple random (PB-DEC 014), and how audit disagreements change the key
-  - [ ] **Limitations**, drafted now, before any result exists
-- [ ] `docs/labeling-guide.md`:
-  - [ ] What "answerable from this document" means, and the "no, but" boundary (Build 3, FD-DEC 033)
-  - [ ] Unanswerable kinds that are in scope, and the **plausibility test**; how to write a plausible unanswerable
-        question rather than adversarial nonsense, with worked good and bad examples
-  - [ ] Decide what happens to the 13 Build 3 unanswerable items that were labeled with **no document shown**
-        (advice 4, not in corpus 3, outside coverage 4, Trevor's 2): pose each against a named document, or drop it
-  - [ ] Construction rules: which constructions are allowed and the code check each must pass
-  - [ ] Jury protocol: what jurors see, the agreement rule, and what happens on a split (drop, or a separate state)
-- [ ] `schemas/item.schema.json` v2 (adapting Build 3's v1.0):
-  - [ ] A **source document on every item**, answerable or not (Build 3's unanswerable items carry none)
-  - [ ] Domain-agnostic document reference (an EDGAR accession and section, or a manual chapter and revision)
-  - [ ] `label_method` (`construction` / `jury` / `human_adjudicated`) and `note_author`
-  - [ ] Question author (model id or human), for the PB-DEC 004 flag
-  - [ ] Pair links: an answerable item and its unanswerable sibling built from the same passage
-- [ ] **Gate:** the three documents approved by Trevor. **← stop**
+## M0 — methodology, labeling guide, item schema (design only, no code) — awaiting approval
+- [x] `docs/methodology.md`, written first:
+  - [x] The task: one document version per item, named parts shown in full; the output contract (`answer` with exact
+        quotes, or `abstain`); the model's own decision is scored, INVALID is its own class (PB-DEC 015)
+  - [x] Metrics M1–M7, each separate; cluster-bootstrap CIs; comparisons only on request (PB-DEC 016)
+  - [x] Splits: a dev slice for prompt shake-out, never scored
+  - [x] Versioning, publication order, baselines (question-only leak check, 20% repeat run), canary (PB-DEC 023)
+  - [x] Jurors vs. leaderboard: the overlap flag, per item (PB-DEC 004)
+  - [x] The audit protocol: frame, seed from the key's hash, simple random, blind page, Wilson CI, v1.0 → v1.1
+        (PB-DEC 020)
+  - [x] **Limitations**, drafted before any result exists (§10)
+- [x] `docs/labeling-guide.md`:
+  - [x] What "answerable" means; "no, but" is now an abstention (narrower than FD-DEC 033; PB-DEC 017)
+  - [x] Question form (content, not existence; no leak); the P1–P4 **plausibility test**; four unanswerable kinds;
+        worked good and bad examples
+  - [x] The 13 no-document Build 3 items: excluded; 12 more to dev; 35 candidates (PB-DEC 022)
+  - [x] Construction: removed unit + anchor absence; the answerable sibling labeled by the jury (PB-DEC 018)
+  - [x] Jury: unanimous or contested, never adjudicated; jury screens construction items (PB-DEC 019)
+- [x] `schemas/item.schema.json` v2.0 (PB-DEC 021):
+  - [x] A **source document on every item**, with the parts shown pinned by sha256
+  - [x] Domain-agnostic `locator` (SEC filing defined; second domain adds its own)
+  - [x] `label_method`, and a `note` with `author` and `model_written`
+  - [x] Question author (model id or human) and template
+  - [x] Pair links; construction record; jury verdicts with P1–P4; `origin` for imported items
+  - [x] Meta-schema valid; 4 good samples pass, 9 broken ones caught (scratchpad check; M1 commits the real tests)
+- [ ] **Gate:** the three documents approved by Trevor, with PB-DEC 015–023 decided. **← stop**
 
 ## M1 — finance candidates: Build 3 import + construction
 - [ ] Copy the pieces needed from filing-delta (each a DECISIONS entry); schema validator and span re-reader

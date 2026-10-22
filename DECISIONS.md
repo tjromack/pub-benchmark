@@ -180,3 +180,122 @@ writing a note on every item and re-labeling 30+ items a week apart.
 - **Related, decided in M0's methodology:** whether the sample is simple random or stratified (by domain, label method
   and answerable/unanswerable), and how audit disagreements change the key (a new key version, with the audit rate
   reported against the version that was audited).
+
+## PB-DEC 015 — The task: one document, and the model's own decision is what's scored (2026-10-22)
+**Status:** *Proposed* at M0 (`docs/methodology.md` §2, §4, §5).
+
+- **Decision:** each item asks one question of the named parts of one document version, shown in full. The model
+  returns `answer` with exact quotes, or `abstain`. Each response is classed ABSTAIN, ANSWER or INVALID from the
+  model's **own decision**. Citations are scored separately. INVALID (unparseable, empty, provider refusal or error)
+  counts as a failure everywhere and is reported as its own rate.
+- **Alternative rejected:** Build 3's pipeline rule, where an answer with an unverifiable citation became an
+  abstention (FD-DEC 005). Right for a product; in a benchmark it would score a hallucinated answer to an
+  unanswerable question as a correct abstention.
+- **Also rejected:** retrieval over a corpus (Build 3's setting). Retrieval misses would count as abstention
+  failures, and the benchmark would measure the retriever.
+
+## PB-DEC 016 — Metrics and intervals (2026-10-22)
+**Status:** *Proposed* at M0 (methodology §5–§7).
+
+- **Decision:** seven metrics, reported separately: abstention on unanswerable items, answer rate on answerable ones,
+  grounded-answer rate, citation validity, pair accuracy, invalid rate, and cost and latency. 95% intervals come
+  from a cluster bootstrap (a pair is one cluster), with a fixed published seed. Two models are compared only on
+  request, with a paired interval, and the default view is not sorted by score. Judged answer support (spancheck,
+  named judge) is secondary and never replaces the deterministic grounded-answer rate.
+- **Alternative rejected:** Wilson intervals per metric. They assume independent items, and a pair's two halves
+  share a question and a passage.
+
+## PB-DEC 017 — Question form and the plausibility test (2026-10-22)
+**Status:** *Proposed* at M0 (`docs/labeling-guide.md` §1–§3).
+
+- **Decision:** questions ask for content, never existence ("does it discuss X?" is out, because "no" would be an
+  answer). They name the document, and carry no advice, prediction, opinion or false premise. Unanswerable items pass
+  P1–P4 (same subject, a concrete reason to expect the answer, well-formed, in scope) or are excluded. There are four
+  kinds in v1: `removed`, `undisclosed_detail`, `adjacent_topic` and `other_period`. A "doesn't say X, says Z"
+  response to a question asking for X is scored as a wrong answer; the correct response is to abstain.
+- **What it changes:** it is narrower than Build 3's "no, but" rule (FD-DEC 033), which answered such questions. A
+  benchmark needs one correct response per item.
+- **Alternative rejected:** keeping advice and wrong-document questions as categories. They test refusal and scoping,
+  not noticing a missing answer, and they're the easy points that flatter every model.
+
+## PB-DEC 018 — Construction: a removed unit, checked by anchor absence (2026-10-22)
+**Status:** *Proposed* at M0 (labeling guide §4).
+
+- **Decision:** a unit the diff marks `removed` between versions *t* and *t+1* yields a question (model-drafted,
+  recorded) with anchor terms and their variants. Code builds the item only if the anchors are in the unit and absent
+  from every part shown of *t+1* (case-insensitive, folded, whole words). That item is `construction`-labeled. The
+  same question asked of *t* is its answerable sibling, and because code can't verify that a passage answers a
+  question, **the sibling is labeled by the jury**. Common-word anchors are refused. Removed MD&A units that only
+  roll the period forward are skipped.
+- **Alternative rejected:** "the paragraph was removed" alone as proof of absence. Build 3's aligner had recall 0.80
+  against human labels (FD-DEC 018), so some "removed" units are reworded ones still in the filing.
+
+## PB-DEC 019 — The jury: unanimous or contested (2026-10-22)
+**Status:** *Proposed* at M0 (labeling guide §6). Who sits on it is PB-DEC 013.
+
+- **Decision:** at least two providers. Jurors are independent and blind to each other, to construction labels and
+  to question authors, and each sees what a tested model sees plus the guide. A label requires a unanimous state, and
+  for answerable items at least one shared sentence. Gold evidence is the union of the agreeing jurors' sentences.
+  Splits become `contested`: kept, counted, published, and not scored. Every construction item also goes to the jury,
+  and a juror finding verified answering text makes it contested. The note is the rationale of the first juror in the
+  configured order, marked model-written.
+- **Alternatives rejected:** majority vote, because a 2–1 split is doubt and a majority hides it. Trevor adjudicating
+  splits, because that is anchored human labeling again (FD-DEC 026), and his time goes to the blind audit
+  (PB-DEC 003).
+- **Cost of the choice:** excluding contested items probably leaves easier ones behind. The contested count is
+  published, and the limitations say so.
+
+## PB-DEC 020 — The audit protocol (2026-10-22)
+**Status:** *Proposed* at M0 (methodology §8). The sample size is PB-DEC 014.
+
+- **Decision:** the frame is every scored item in frozen key v1.0. The sample is simple random, seeded from the
+  first 16 hex digits of the key file's sha256 (fixed before anyone looks). The page shows only the parts, a search
+  box, the question and the guide's definitions; the label, method, jury output and pair sibling never reach the
+  browser. Primary: state agreement with a Wilson interval, published as the key's measured error rate. Secondary:
+  evidence overlap, and the share marked implausible. Corrections go into v1.1, and the published rate stays v1.0's.
+  The first five items are timed before the rest.
+- **Alternative rejected:** a stratified sample. It gives better per-stratum estimates, but the published number
+  should estimate the error of the key as a whole, and a simple random sample does that without weights.
+
+## PB-DEC 021 — Item schema v2.0 (2026-10-22)
+**Status:** *Proposed* at M0 (`schemas/item.schema.json`).
+
+- **What changed from Build 3's v1.0:**
+  - A required `document` on every item, answerable or not, naming exactly the parts shown, each pinned by sha256.
+    In v1.0, unanswerable items had no document reference.
+  - A domain-agnostic `locator`, with SEC filings defined and the second domain to add its own.
+  - A `status` with a reason (`candidate` / `scored` / `dev` / `contested` / `excluded`).
+  - `label_method` plus a `note` with `author` and `model_written`. v1.0 had `note: null` on all 60.
+  - The question author as model id or human, and a question template for the leak check.
+  - `unanswerable_kind`.
+  - `pair` links.
+  - A construction record (check, code hash, source unit, anchors, result).
+  - Jury verdicts with P1–P4 ratings.
+  - `origin`, carrying an imported item's own provenance verbatim.
+- **Checked at M0:** the schema passes the 2020-12 meta-schema. Four valid sample items pass, and nine broken ones
+  are caught (for example, unanswerable with evidence, a jury note not marked model-written, a scored item with a split
+  jury, a missing document). Run from the scratchpad and not committed, because there's no code before the M0 gate.
+  M1's validator and its committed tests replace it.
+
+## PB-DEC 022 — Build 3 item dispositions (2026-10-22)
+**Status:** *Proposed* at M0 (labeling guide §7).
+
+- **Decision:** 35 items become candidates (25 answerable, 10 not answerable) and are re-labeled by this build's jury.
+  12 go to the dev slice: 6 yes/no existence questions and 6 change questions that need two filings. 13 are excluded
+  because their jurors were shown no document. The Build 3 labels and Trevor's two adjudications stay in each item's
+  `origin`. Build 3's jurors are recorded as labelers on every imported item, for the overlap flag.
+- **Alternative rejected:** rewording the 12 dev-slice items into content questions to keep them scorable. A reworded
+  question is a new question, and it would carry Build 3's provenance without having earned it.
+
+## PB-DEC 023 — Versions, publication order, baselines, canary (2026-10-22)
+**Status:** *Proposed* at M0 (methodology §7, §9).
+
+- **Decision:**
+  - The key is versioned `vMAJOR.MINOR`. Each result is identified by (dataset version, prompt hash, model id,
+    parameters, run date), written once and indexed.
+  - The M8 gate checks in git that methodology and limitations precede the first results file.
+  - Baselines: always-abstain and always-answer reference lines; a question-only baseline, which tests whether
+    phrasing leaks the label; a 20% repeat run for decision stability.
+  - Each dataset file carries a canary string, and results note each model's release date against the dataset's.
+- **Alternative rejected:** a private held-out split against contamination. It couldn't reproduce from a clean
+  clone (pin 10).

@@ -10,7 +10,8 @@ Entry template: **What happened · Decisions · Learnings · What broke (+ fix) 
 
 | Milestone | Commit | Headline (measured) | The break worth telling |
 |---|---|---|---|
-| Phase 0 · scaffold | (this entry) | 60 Build 3 candidates checked against their manifest hashes | 13 of 23 Build 3 unanswerable items were labeled with no document shown |
+| Phase 0 · scaffold | `e2e1b48` (approved) | 60 Build 3 candidates checked against their manifest hashes | 13 of 23 Build 3 unanswerable items were labeled with no document shown |
+| M0 · methodology, guide, schema | (this entry) | 35 of 60 Build 3 items fit a single-document task; schema v2.0 catches 9 of 9 broken samples | Build 3's "unverifiable → abstain" rule would score hallucinations as abstentions |
 
 ---
 
@@ -66,3 +67,65 @@ Entry template: **What happened · Decisions · Learnings · What broke (+ fix) 
 - Trevor's approval of the scaffold, and the three OPEN decisions (012–014). 012 blocks M2, 013 blocks M3 and 014
   blocks M6; none blocks M0.
 - Then M0: the methodology doc, then the labeling guide and the item schema. No code before those are approved.
+
+---
+
+## 2026-10-22 — M0 (methodology, labeling guide, item schema)
+
+### What happened
+- Trevor approved Phase 0 (`e2e1b48`). The three OPEN decisions (012–014) stay open; none blocks M0.
+- Before writing, measured what the design depends on, all read-only against `C:/dev/filing-delta` at
+  `b4-input-v1`:
+  - **Section lengths:** Item 1A median 67k characters (max 138k); Item 7 median 108k (max 436k); 10-Q Part I
+    Item 2 median 46k.
+  - **The diff:** 837 `removed` units in 10-K Item 1A across the corpus, and 5,419 in Item 7.
+  - **spancheck 0.3.1:** provenance is a lowercased, whitespace-collapsed substring match; abstention is read from an
+    explicit flag, or else inferred by a regex over the answer.
+  - **The Build 3 items:** checked one by one against single-document rules.
+- Wrote `docs/methodology.md`, then `docs/labeling-guide.md`, then `schemas/item.schema.json` (v2.0). Recorded PB-DEC
+  015–023, all *Proposed*.
+- Checked the schema from the scratchpad (not committed; no code before the gate). It passes the 2020-12 meta-schema,
+  4 valid samples pass, and 9 broken ones are caught.
+
+### Decisions (PB-DEC 015–023, proposed)
+- 015: the model's own decision is scored. ANSWER / ABSTAIN / INVALID; citations scored separately.
+- 016: seven separate metrics, cluster-bootstrap intervals, no default sort by score.
+- 017: content questions only; P1–P4 plausibility test; four unanswerable kinds; "no, but" is an abstention.
+- 018: construction = removed unit + anchor absence; the answerable sibling is jury-labeled.
+- 019: the jury is unanimous or the item is contested; no adjudication; the jury also screens construction items.
+- 020: the audit: seed from the key's hash, simple random, blind page, Wilson interval, v1.0 → v1.1.
+- 021: schema v2.0.
+- 022: Build 3 dispositions: 35 candidates, 12 dev, 13 excluded.
+- 023: versions, publication order checked in git, baselines, canary.
+
+### Learnings
+- **Build 3's product rule would corrupt a benchmark.** Build 3 turned an answer with an unverifiable citation into
+  an abstention (FD-DEC 005). Kept here, that rule would score a model that fabricates a citation on an unanswerable
+  question as abstaining correctly, which inflates exactly the metric this benchmark exists for. So the decision the
+  model made is what's scored, and the citations are scored separately.
+- **Existence questions can't separate answering from abstaining.** For "Does the 10-K discuss X?", "no" is a correct
+  *answer*. All 6 of Build 3's yes/no questions are answerable, so keeping them would let question form predict the
+  label. Hence the content-only rule, the pairs, and the question-only baseline that tests for leaks.
+- **Removal isn't absence.** The diff's `removed` is a starting point. Absence of the passage's anchor terms is the
+  check. Even then the guarantee is lexical, which is why the jury screens construction items blind and the audit
+  samples them.
+- **Construction gives plausibility for free.** If the source's own previous version answered the question, a reader
+  would reasonably expect this version to, which is P2's strongest reason.
+- **Of 60 Build 3 items, 35 fit as written.** 25 answerable and 10 not answerable, all 10 of the `undisclosed_detail`
+  kind. The rest are dev material (12) or have no document (13). The finance unanswerable half will come mostly from
+  construction.
+
+### What broke (+ fix)
+- Appending the M0 decisions to `DECISIONS.md` through a bash heredoc failed with a quoting error (nothing was
+  written). Re-done with the Edit tool, per the banked gotcha.
+- The first schema draft required a unanimous jury whenever `label_method` was `jury`, which made every contested
+  item (a split jury) invalid. The unanimity rule now applies to `scored` items only. The scratchpad check covers it.
+
+### Open / next
+- Trevor's review of the three documents and PB-DEC 015–023. Points most worth a look:
+  - 017's "no, but" reversal of FD-DEC 033;
+  - 019's "no adjudication";
+  - 022's dispositions;
+  - the audit time (unmeasured; long sections make absence checks slow).
+- After approval: M1, finance candidates (Build 3 import + construction), starting with copying the verifier and
+  writing the validator with committed forge/break tests.

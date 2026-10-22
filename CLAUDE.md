@@ -1,8 +1,9 @@
 # CLAUDE.md — Operating Contract
 
 Working agreement for building **pub-benchmark** with Claude Code. Read it before each session. The decisions this
-contract assumes are recorded in `DECISIONS.md` (PB-DEC 001–011). Read those first and do not re-open them. The
-entries marked **OPEN** are Trevor's to decide.
+contract assumes are recorded in `DECISIONS.md` (PB-DEC 001–011, and M0's 015–023 once approved). Read those first
+and do not re-open them. The entries marked **OPEN** are Trevor's to decide. The methodology is `docs/methodology.md`;
+the labeling rules are `docs/labeling-guide.md`; the item contract is `schemas/item.schema.json`.
 
 ## Purpose
 
