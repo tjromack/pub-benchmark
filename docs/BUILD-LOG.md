@@ -14,6 +14,8 @@ Entry template: **What happened · Decisions · Learnings · What broke (+ fix) 
 | M0 · methodology, guide, schema | `3233f73` (approved) | 35 of 60 Build 3 items fit a single-document task; schema v2.0 catches 9 of 9 broken samples | Build 3's "unverifiable → abstain" rule would score hallucinations as abstentions |
 | M1 · finance candidates | `36f73e2` (approved) | 97 items: 35 Build 3 candidates + 28 construction pairs + 6 dev; all validate; 68 tests, 7/7 mutants | the first drafting prompt built 3 pairs from 76: anchors were the filer's everyday words |
 | M2 · Medicare corpus + candidates | `28a89f6` (approved) | 71 chapter revisions from 179 captures (154 ok / 2 partial / 23 failed, logged); 144 Medicare items (12 construction pairs + 120 drafted); 89 tests, 9/9 mutants | the extractor started chapter 10's body inside its table of contents; CMS rewords instead of deleting, so construction yielded 12 of 110 |
+| M3 · the jury (in progress) | `f619bc2` + daily runs | Opus half: 238/238 for $18.87; Gemini free tier 20/day: 11 of 238 keyed by Oct 23 | the free tier allows 20 requests a day, and retries count against them; Opus agreed with its own drafts 120/120 |
+| M4 · runner | `77badb2` | 8 dev items × 3 models: 0 invalid, $3.67, p50 2.5–4.6 s; replays byte for byte | the first abstention failure was a "doesn't say X, but…" answer from Fable 5.1 |
 
 ---
 
