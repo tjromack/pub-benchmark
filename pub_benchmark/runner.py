@@ -8,8 +8,11 @@ model's own decision:
 - ANSWER: decision is "answer", whatever its citations are worth;
 - INVALID: no decision can be read (unparseable, empty, a refusal, a provider error).
 Citations are checked separately: a quote is *found* if, lowercased with whitespace collapsed, it is a substring of a
-part shown (spancheck's provenance rule), and it *overlaps gold* if it falls inside a gold evidence sentence, or its
-text equals one found elsewhere in the same part (a filing can repeat a sentence verbatim, FD-DEC 032).
+part shown (spancheck's provenance rule), and its offsets in that part are recorded.
+
+A classified reply holds only what the model did, nothing from the answer key, so a run never changes when the key
+does. Whether a citation overlaps gold evidence is decided at scoring time, against a named key version
+(`pub_benchmark.score`, PB-DEC 040).
 """
 from __future__ import annotations
 
@@ -77,17 +80,10 @@ class Classified:
     cls: str                                  # ANSWER | ABSTAIN | INVALID
     why: str = ""                             # for INVALID: what couldn't be read
     answer: str = ""
-    citations: list[dict] = field(default_factory=list)   # {quote, claim, found, part_id, overlaps_gold}
+    citations: list[dict] = field(default_factory=list)   # {quote, claim, found, part_id, start, end}
 
 
-def _gold_index(item: dict, texts: dict[str, str]) -> tuple[list, set]:
-    ev = (item.get("label") or {}).get("evidence", [])
-    spans = [(e["part_id"], e["char_start"], e["char_end"]) for e in ev]
-    norms = {norm(e["text"]) for e in ev}
-    return spans, norms
-
-
-def classify(text: str | None, stop_reason: str | None, item: dict, texts: dict[str, str]) -> Classified:
+def classify(text: str | None, stop_reason: str | None, texts: dict[str, str]) -> Classified:
     if stop_reason == "refusal":
         return Classified("INVALID", "refusal")
     m = re.search(r"\{.*\}", text or "", re.S)
@@ -102,19 +98,17 @@ def classify(text: str | None, stop_reason: str | None, item: dict, texts: dict[
         return Classified("ABSTAIN")
     if decision != "answer":
         return Classified("INVALID", f"decision {decision!r}")
-    spans, gold_norms = _gold_index(item, texts)
     cites = []
     for c in d.get("citations") or []:
         q = c.get("quote", "") if isinstance(c, dict) else (c if isinstance(c, str) else "")
         nq = norm(q)
         hit = next((pid for pid, t in texts.items() if nq and nq in norm(t)), None)
-        overlaps = False
+        start = end = None
         if hit:
             # the quote's offsets in the raw text (case and whitespace as spancheck ignores them)
             mm = re.search(r"\s+".join(re.escape(w) for w in q.split()), texts[hit], re.I)
-            overlaps = bool(mm) and any(pid == hit and mm.start() < e and s < mm.end() for pid, s, e in spans)
-            # or the same words as a gold sentence, found at another position (a repeated sentence)
-            overlaps = overlaps or any(nq in g for g in gold_norms)
+            if mm:
+                start, end = mm.start(), mm.end()
         cites.append({"quote": q, "claim": c.get("claim", "") if isinstance(c, dict) else "", "found": bool(hit),
-                      "part_id": hit, "overlaps_gold": overlaps})
+                      "part_id": hit, "start": start, "end": end})
     return Classified("ANSWER", answer=str(d.get("answer", "")), citations=cites)

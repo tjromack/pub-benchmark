@@ -61,6 +61,32 @@ def design_effect(p: float, n: int, draws: list[float]) -> float:
     return max(1.0, boot / binom)
 
 
+def _norm(s: str) -> str:
+    import re
+
+    return re.sub(r"\s+", " ", s or "").strip().lower()
+
+
+def join(rows: list[dict], items: dict[str, dict]) -> list[dict]:
+    """A run's rows joined with a key: each row gains the item's label (None while pending), and each citation
+    whether it overlaps gold evidence, decided here, at scoring time (PB-DEC 040). A citation overlaps gold if its
+    offsets intersect a gold sentence in the same part, or its words fall inside a gold sentence's text (a filing can
+    repeat a sentence verbatim at another position, FD-DEC 032)."""
+    out = []
+    for r in rows:
+        label = items[r["item_id"]].get("label")
+        ev = (label or {}).get("evidence", [])
+        cites = []
+        for c in r["citations"]:
+            hit = c["found"] and c.get("start") is not None and any(
+                e["part_id"] == c["part_id"] and c["start"] < e["char_end"] and e["char_start"] < c["end"] for e in ev)
+            same_words = c["found"] and bool(_norm(c["quote"])) and any(_norm(c["quote"]) in _norm(e["text"])
+                                                                         for e in ev)
+            cites.append({**c, "overlaps_gold": bool(hit or same_words)})
+        out.append({**r, "answerable": None if label is None else label["answerable"], "citations": cites})
+    return out
+
+
 def grounded(row: dict) -> bool:
     c = row["citations"]
     return row["class"] == "ANSWER" and bool(c) and all(x["found"] for x in c) and any(x["overlaps_gold"] for x in c)

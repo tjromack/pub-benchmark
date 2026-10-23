@@ -1,0 +1,42 @@
+# Clean-clone reproduction (M10 gate, PB-DEC 041): a fresh runner with no API key downloads the data release,
+# rebuilds everything, replays every recorded model response, and fails if any committed artifact differs by a byte.
+# Adapted from filing-delta's workflow at b4-input-v1. Dormant until the repository is pushed (Trevor's call).
+name: clean-clone
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: clean-clone-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install (from the lock file)
+        run: uv sync --frozen --extra dev
+
+      - name: Download and verify the data release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: uv run --frozen python tools/fetch_release.py
+
+      - name: Reproduce every published number (no API key)
+        env:
+          ANTHROPIC_API_KEY: ""
+          GOOGLE_API_KEY: ""
+          OPENAI_API_KEY: ""
+        run: uv run --frozen python tools/reproduce.py

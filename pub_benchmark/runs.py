@@ -28,10 +28,13 @@ def provider_of(model: str) -> str:
     raise ValueError(f"no provider for {model}")
 
 
-def dataset_sha(paths: list[Path]) -> str:
+def inputs_sha(items: list[dict]) -> str:
+    """Hash of exactly what the model saw: each item's id, document, part hashes and question, in run order. Labels
+    are not in it, so a run's identity doesn't change when the key does (PB-DEC 040)."""
     h = hashlib.sha256()
-    for p in paths:
-        h.update(p.read_bytes())
+    for i in items:
+        parts = ",".join(f"{p['part_id']}:{p['text_sha256']}" for p in i["document"]["parts"])
+        h.update(f"{i['id']}\t{i['document']['doc_id']}\t{parts}\t{i['question']['text']}\n".encode("utf-8"))
     return h.hexdigest()[:12]
 
 
@@ -43,16 +46,15 @@ def request_for(item: dict, texts: dict, model: str, params: dict) -> tuple[str,
 
 
 def response_row(item: dict, texts: dict, model: str, resp: dict | None, error: str | None, batch: bool) -> dict:
+    """What the model did, and nothing from the answer key (PB-DEC 040): a run never changes when the key does."""
     if resp is None:
         c = runner.Classified("INVALID", f"provider error: {error}")
         usage, served, latency = {}, None, None
     else:
-        c = runner.classify(resp.get("text"), resp.get("stop_reason"), item, texts)
+        c = runner.classify(resp.get("text"), resp.get("stop_reason"), texts)
         usage, served, latency = resp.get("usage", {}), resp.get("model"), resp.get("latency_ms")
-    label = item.get("label")
     return {
-        "item_id": item["id"], "domain": item["domain"], "status": item["status"]["state"],
-        "answerable": None if label is None else label["answerable"],
+        "item_id": item["id"], "domain": item["domain"],
         "model": model, "served_model": served, "class": c.cls, "invalid_why": c.why, "answer": c.answer,
         "citations": c.citations, "usage": usage,
         "cost_usd": round(cost(model, usage, batch), 6) if resp else 0.0,

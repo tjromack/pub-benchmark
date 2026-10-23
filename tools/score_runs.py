@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT))
 from pub_benchmark import baseline, runner  # noqa: E402
 from pub_benchmark.corpus import load_corpora  # noqa: E402
 from pub_benchmark.record import Recorder, load_env, model_from_env  # noqa: E402
-from pub_benchmark.score import RESAMPLES, SEED, score, spancheck_check  # noqa: E402
+from pub_benchmark.score import RESAMPLES, SEED, join, score, spancheck_check  # noqa: E402
 from pub_benchmark.spend import cost  # noqa: E402
 from pub_benchmark.validate import load  # noqa: E402
 
@@ -58,7 +58,8 @@ def main() -> int:
     runs = sorted(p for p in root.glob("*/run.json"))
     for rp in runs:
         meta = json.loads(rp.read_text(encoding="utf-8"))
-        rows = [json.loads(l) for l in (rp.parent / "responses.jsonl").read_text(encoding="utf-8").splitlines()]
+        rows = join([json.loads(l) for l in (rp.parent / "responses.jsonl").read_text(encoding="utf-8").splitlines()],
+                    items)
         texts = {}
         for r in rows:
             i = items[r["item_id"]]

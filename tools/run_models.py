@@ -52,14 +52,26 @@ def main() -> int:
     ap.add_argument("--budget", type=float, default=5.0, help="USD cap on this prompt's runs (PB-DEC 036)")
     ap.add_argument("--run-date", default=date.today().isoformat(), help="part of the run id; replay with the "
                     "original date")
+    ap.add_argument("--replay", default="", help="a run directory: rerun exactly its items, model, split, mode and "
+                    "date, offline; its files must come out byte for byte (M10 reproduction)")
     a = ap.parse_args()
     load_env()
+    paths = [ROOT / "dataset" / f"{d}.jsonl" for d in DOMAINS]
+    all_items = {i["id"]: i for p in paths for i in load(p)}
+    if a.replay:
+        rd = Path(a.replay)
+        meta = json.loads((rd / "run.json").read_text(encoding="utf-8"))
+        ids = [json.loads(l)["item_id"] for l in (rd / "responses.jsonl").read_text(encoding="utf-8").splitlines()]
+        a.split, a.labeled_only, a.models, a.run_date = meta["split"], meta["labeled_only"], meta["model"], \
+            meta["run_date"]
+        a.batch, a.offline = meta["mode"] == "batch", True
+        items = [all_items[i] for i in ids]
+    else:
+        items = [i for i in all_items.values() if i["status"]["state"] == a.split]
+        if a.labeled_only:
+            items = [i for i in items if i["label"] is not None]
     models = [m.strip() for m in (a.models or model_from_env("PB_LEADERBOARD_MODELS")).split(",") if m.strip()]
     corpora = load_corpora(ROOT)
-    paths = [ROOT / "dataset" / f"{d}.jsonl" for d in DOMAINS]
-    items = [i for p in paths for i in load(p) if i["status"]["state"] == a.split]
-    if a.labeled_only:
-        items = [i for i in items if i["label"] is not None]
     texts = {}
     for i in items:
         c = corpora[i["domain"]]
@@ -82,7 +94,7 @@ def main() -> int:
     if est and not a.offline and spent + est > a.budget:
         sys.exit("over budget: stopping before any call")
 
-    ds = runs.dataset_sha(paths)
+    ds = runs.inputs_sha(items)
     out_root = (ROOT / "data" / "runs" / a.split) if a.split == "dev" else (ROOT / "results" / "runs")
     for m in models:
         if a.batch and not a.offline and runs.provider_of(m) == "anthropic":
@@ -100,7 +112,7 @@ def main() -> int:
             rows.append(runs.response_row(i, texts[i["id"]], m, resp, err, a.batch))
         meta = {"run_date": a.run_date, "split": a.split, "labeled_only": a.labeled_only, "model": m,
                 "params": PARAMS, "mode": "batch" if a.batch else "direct", "prompt": runner.PROMPT_VERSION,
-                "prompt_hash": runner.prompt_hash(), "dataset_sha": ds, "items": len(rows)}
+                "prompt_hash": runner.prompt_hash(), "inputs_sha": ds, "items": len(rows)}
         run_id = f"{a.run_date}_{a.split}_{m}_{runner.prompt_hash()[:6]}_{'batch' if a.batch else 'direct'}"
         state = runs.write_once(out_root / run_id, meta, rows)
         cls = {k: sum(1 for r in rows if r["class"] == k) for k in ("ANSWER", "ABSTAIN", "INVALID")}
