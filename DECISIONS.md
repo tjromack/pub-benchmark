@@ -695,3 +695,34 @@ code: $3.67 spent.
   repository is pushed (Trevor's call).
 - **Not in the release:** the filing-delta checkout. `corpus/finance.json` and the copied texts stand in for it, and
   `tools/extract_filing_delta.py` is documented as the one step a clean clone can't rerun.
+
+## PB-DEC 042 — The viewer: a static Next.js export that renders exported files and computes nothing (2026-10-23)
+**Status:** Decided at M9. Trevor approved M9.
+
+- **Data path:**
+  - `tools/export_site.py` writes `site/data/`: `items.json`, `results.json`, `summary.json`, and the methodology,
+    limitations and labeling guide as Markdown. Every score arrives as a formatted string with its interval.
+  - The site reads those files through one module (`site/lib/data.ts`) and does no arithmetic on results.
+  - `tests/test_site.py` enforces that no other site file touches the filesystem or the network.
+  - `site/data/` is committed and byte-checked by `reproduce.py`.
+- **Pages:**
+  - the leaderboard: one table per metric, models in a fixed order, never sorted by score; juror and drafter
+    overlaps flagged beside the score; a "who isn't here, and why" list;
+  - the item browser: filters, and one static page per item (241) with its document, label, how it was made,
+    evidence, the note with its author marked, each juror's verdict and rationale, and the construction record;
+  - methodology, limitations, labeling guide.
+- **No published results yet:** the leaderboard says so plainly.
+- **Dev runs:** shown only by a local build from `export_site.py --dev`, which writes the gitignored
+  `site/data-dev/` and is read only with `SITE_DATA=data-dev`, under a banner saying they aren't results. A published
+  export can't contain them (tested).
+- **Stack:** Next.js 15.5.28, React 19.1.1, TypeScript 5.9.3 and `marked` 16.4.1, all pinned exactly. Static export:
+  plain HTML, CSS and JSON, no server, no external fonts or scripts. Light and dark color schemes; tables scroll
+  horizontally at phone width.
+- **Accepted risk, to revisit before publishing:** `npm audit` reports two PostCSS advisories (via Next). Both need
+  attacker-controlled CSS or source maps. The site builds only this repo's own stylesheet, so they don't apply to
+  this build. The fix is Next 16, a major upgrade; take it before the site goes public rather than mid-milestone.
+- **The audit's blindness:** the item pages show the jury's labels and rationales publicly. Trevor must not open
+  the site, or `items.json`, before the M7 audit. The audit page is local and separate (pin 6).
+- **Alternatives rejected:**
+  - a site that computes scores in TypeScript (two implementations of every metric, and the site's could drift);
+  - a server-rendered app (a server to keep alive, for content that changes only when a run does).

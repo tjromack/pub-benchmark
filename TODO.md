@@ -135,9 +135,13 @@ Decisions already settled: `DECISIONS.md` PB-DEC 001–011. OPEN: 012–014.
 - [ ] **Gate:** results committed after methodology and limitations (git order checked); per-metric CIs; overlap
       flags present. **← stop**
 
-## M9 — the viewer
-- [ ] Next.js + TypeScript leaderboard reading the versioned result files; methodology and limitations pages; item
-      browser with source, span, label and note author
+## M9 — the viewer — awaiting approval (built early, while the jury fills in)
+- [x] Next.js 15 + TypeScript static export reading only `site/data/` (exported by `tools/export_site.py`): the
+      leaderboard (per metric, fixed order, flags, missing providers), methodology, limitations, labeling guide, and
+      an item browser with one page per item (241): source, evidence spans, label and how it was made, note author
+      (PB-DEC 042)
+- [x] Dev runs only in a local `--dev` build under a banner; a published export can't carry them (tested)
+- [x] `site/data` byte-checked by `reproduce.py`; site build added to the clean-clone workflow; 116 tests
 - [ ] **Gate:** the site builds from a clean clone and shows nothing it didn't read from the dataset files. **← stop**
 
 ## M10 — release, clean clone, scheduled re-run — tooling done early (2026-10-23); the rest after M8

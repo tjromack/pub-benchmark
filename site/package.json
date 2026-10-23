@@ -1,0 +1,22 @@
+{
+  "name": "pub-benchmark-site",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Static viewer for the pub-benchmark dataset and results. It renders site/data/ and computes nothing (pin 1).",
+  "scripts": {
+    "build": "next build",
+    "dev": "next dev",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "marked": "16.4.1",
+    "next": "15.5.28",
+    "react": "19.1.1",
+    "react-dom": "19.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.18.6",
+    "@types/react": "19.1.12",
+    "typescript": "5.9.3"
+  }
+}

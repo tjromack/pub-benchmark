@@ -23,7 +23,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from build_release import MANIFEST, tree_digest  # noqa: E402
 
 PY = sys.executable
-CHECKED = ["corpus", "dataset", "docs", "schemas", "tests"]
+CHECKED = ["corpus", "dataset", "docs", "schemas", "tests", "site/data"]
 
 
 def steps() -> list[tuple[str, list[str]]]:
@@ -38,6 +38,7 @@ def steps() -> list[tuple[str, list[str]]]:
         out.append((f"run {run.parent.name[:44]}", [PY, "tools/run_models.py", "--split", "dev", "--replay",
                                                     str(run.parent)]))
     out += [("dev scoring + baseline", [PY, "tools/score_runs.py", "--split", "dev", "--baseline", "--offline"]),
+            ("site data", [PY, "tools/export_site.py"]),
             ("tests", [PY, "-m", "pytest", "-q", "-p", "no:cacheprovider"])]
     return out
 

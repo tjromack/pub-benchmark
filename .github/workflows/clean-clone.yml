@@ -40,3 +40,13 @@ jobs:
           GOOGLE_API_KEY: ""
           OPENAI_API_KEY: ""
         run: uv run --frozen python tools/reproduce.py
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build the site from the reproduced data (static export)
+        working-directory: site
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: npm ci && npm run typecheck && npm run build
