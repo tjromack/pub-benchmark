@@ -85,8 +85,19 @@ class GoogleProvider:
     never part of the recorded request. The free tier rate-limits (PB-DEC 034): calls are spaced, and a 429 is waited
     out and retried, up to a limit."""
 
-    GAP_S = 4.0
-    MAX_429 = 12
+    # Every attempt counts toward the free tier's 20 requests a day, failed ones included, so retries are expensive.
+    # Requests are spaced so the per-minute token limit is never hit (prompts run 10k-60k tokens), and each attempt
+    # is logged with its status and quota id (data/logs/gemini-attempts.jsonl) so the spend of the daily 20 can be
+    # read back (PB-DEC 038).
+    GAP_S = 15.0
+    MAX_429 = 3
+    ATTEMPTS = Path(__file__).resolve().parents[1] / "data" / "logs" / "gemini-attempts.jsonl"
+
+    def _log(self, model: str, status: int, quota: str = "", delay: int = 0) -> None:
+        self.ATTEMPTS.parent.mkdir(parents=True, exist_ok=True)
+        with self.ATTEMPTS.open("a", encoding="utf-8") as f:
+            f.write(json.dumps({"t": time.strftime("%Y-%m-%dT%H:%M:%S"), "model": model, "status": status,
+                                "quota": quota, "retry_delay_s": delay}) + "\n")
 
     def __init__(self) -> None:
         import truststore  # TLS-inspecting proxy on this machine (CLAUDE.md gotcha)
@@ -112,12 +123,15 @@ class GoogleProvider:
                 with urllib.request.urlopen(req, timeout=600) as r:
                     d = json.loads(r.read())
                 self._last = time.monotonic()
+                self._log(request["model"], 200)
                 break
             except urllib.error.HTTPError as e:
                 self._last = time.monotonic()
                 body = e.read().decode("utf-8", "replace")
                 m = re.search(r'"retryDelay":\s*"(\d+)', body)
-                delay = int(m.group(1)) + 2 if m else 30 * (attempt + 1)
+                delay = int(m.group(1)) + 2 if m else 60 * (attempt + 1)
+                q = re.search(r'"quotaId":\s*"([^"]+)', body)
+                self._log(request["model"], e.code, q.group(1) if q else "", delay)
                 if e.code == 429 and delay > 600:
                     # a per-day quota (the free tier allows 20 requests per model per day): waiting is hours, so stop
                     raise QuotaExhausted(f"Gemini daily quota exhausted; resets in about {delay // 3600} h") from None
