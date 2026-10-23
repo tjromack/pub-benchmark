@@ -17,7 +17,8 @@ Entry template: **What happened · Decisions · Learnings · What broke (+ fix) 
 | M3 · the jury (in progress) | `f619bc2` + daily runs | Opus half: 238/238 for $18.87; Gemini free tier 20/day: 11 of 238 keyed by Oct 23 | the free tier allows 20 requests a day, and retries count against them; Opus agreed with its own drafts 120/120 |
 | M4 · runner | `77badb2` (approved) | 8 dev items × 3 models: 0 invalid, $3.67, p50 2.5–4.6 s; replays byte for byte | the first abstention failure was a "doesn't say X, but…" answer from Fable 5.1 |
 | M5 · scoring | `bbea6bf` (approved) | spancheck agrees on 24/24 dev replies; baseline at chance (0.38–0.50 vs 0.50); Wilson floor | the bootstrap printed 4/4 as [1.00, 1.00] |
-| M10 · tooling (early) | (this entry) | fresh clone, no `.env`, keys blank: every artifact reproduced byte for byte in 4 m 16 s; release 124 MB | runs depended on the key; the jury report depended on the run that wrote it |
+| M10 · tooling (early) | `c85a64b` (approved) | fresh clone, no `.env`, keys blank: every artifact reproduced byte for byte in 4 m 16 s; release 124 MB | runs depended on the key; the jury report depended on the run that wrote it |
+| M9 · viewer | (this entry) | static Next.js export: leaderboard, 241 item pages, methodology; fresh clone reproduces and builds it | nothing broke; a public item browser and a blind audit pull against each other |
 
 ---
 
@@ -461,3 +462,45 @@ Entry template: **What happened · Decisions · Learnings · What broke (+ fix) 
 ### Open / next
 - **Trevor:** approve; next is M9 (the viewer) while the jury fills in. Publishing the release and running the
   Action on a real fresh runner wait for the push, which is his call.
+
+---
+
+## 2026-10-23 — M9 (the viewer)
+
+### What happened
+- Trevor approved. Built the viewer ahead of M6–M8 (PB-DEC 042):
+  - `tools/export_site.py` writes `site/data/`, and every score arrives formatted;
+  - a Next.js 15 static export, with pages for the leaderboard, items (one page per item, 241), methodology,
+    limitations and the guide.
+- **Checked the rendered HTML, not just the build:**
+  - the leaderboard says no results are published yet and lists who's missing and why;
+  - an item page (pb-fin-1043) shows the label, "by construction: code proved the anchor terms absent", the note
+    marked as written by the check, the removed passage and its anchors.
+- A local `--dev` build shows the three shake-out runs under a banner (Fable's M1 3/4 [0.25, 1.00]). The default build
+  has none, tested.
+- **Gate rehearsal from a fresh clone:** reproduction byte for byte (now with the site-data step), then `npm ci`,
+  typecheck, build. Passed.
+
+### Decisions
+- PB-DEC 042: the static viewer, its data path, dev runs kept out of published builds, the accepted PostCSS risk.
+
+### Learnings
+- **The cheapest way to keep a site honest is to give it nothing to compute.** Every value is a preformatted string in
+  `results.json`. The only logic in the TypeScript is filtering a list. The leaderboard's fixed order, the flags and
+  the intervals are decided in Python, where they're tested.
+- **A public item browser and a blind audit pull against each other.** Item pages show the jury's labels and
+  rationales. Trevor must not browse them before M7. Recorded in PB-DEC 042 and in the summary to him.
+
+### What broke (+ fix)
+- Nothing broke. `npm audit` flagged two PostCSS advisories through Next. They don't apply (own CSS only), the fix is
+  Next 16, and they're recorded to fix before publishing.
+
+### Open / next
+- **Trevor:** approve M9. Everything not blocked by the jury is now built (M4, M5, M9 and M10's tooling). What's
+  left waits for the Gemini half:
+  - M3's gate (the first ~50 keyed, about 2 more days);
+  - M6 (the key frozen at the target size);
+  - M7 (the audit page and Trevor's 50 items);
+  - M8 (the scored run, about $55).
+- Meanwhile, with no spend: the M7 audit page can be built now (it needs only the frozen key's sample frame to *run*,
+  not to be built). That's the next unblocked piece.

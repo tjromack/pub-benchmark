@@ -142,7 +142,9 @@ Decisions already settled: `DECISIONS.md` PB-DEC 001–011. OPEN: 012–014.
       (PB-DEC 042)
 - [x] Dev runs only in a local `--dev` build under a banner; a published export can't carry them (tested)
 - [x] `site/data` byte-checked by `reproduce.py`; site build added to the clean-clone workflow; 116 tests
-- [ ] **Gate:** the site builds from a clean clone and shows nothing it didn't read from the dataset files. **← stop**
+- [x] **Gate:** the site builds from a clean clone and shows nothing it didn't read from the dataset files.
+      Rehearsed from a fresh local clone: `reproduce.py` byte for byte (248 s, with the site-data step), then
+      `npm ci`, typecheck and build: 241 item pages, no dev banner in the published build. **← stop**
 
 ## M10 — release, clean clone, scheduled re-run — tooling done early (2026-10-23); the rest after M8
 - [x] Data release tooling: deterministic archive + `release/manifest.json` (`data-2026-10-23`, 124 MB); verified
