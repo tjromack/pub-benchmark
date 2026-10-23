@@ -81,6 +81,9 @@ multi-model jury elsewhere, and the key's error rate is measured by one blind hu
   `null`, so its `then` fires. Put `"type": "object"` inside any `if` that tests a nullable object (M1).
 - **A test that asserts only "not ok" can pass for the wrong reason.** Assert why the check failed; run
   `tools/mutation_check.py` after changing a check or its tests (M1: two mutants survived until the tests did).
+- **A mutation check needs a baseline.** If the unmutated suite fails in the scratch copy (a test reads a file that
+  wasn't copied), every mutant looks killed. `tools/mutation_check.py` now refuses to report unless the baseline
+  passes (M7: a site test added at M9 had silently voided part of a "13/13").
 - **Appending long markdown to a file through a bash heredoc failed** with a quoting error (M0). Use the Edit tool.
 - **Gemini's free tier is 20 requests per model per day,** and its 429 carries a `retryDelay` of hours. Read the
   quota details in the 429 body before tuning any retry loop (M3: the first loop would have slept 11 hours).

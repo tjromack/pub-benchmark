@@ -726,3 +726,35 @@ code: $3.67 spent.
 - **Alternatives rejected:**
   - a site that computes scores in TypeScript (two implementations of every metric, and the site's could drift);
   - a server-rendered app (a server to keep alive, for content that changes only when a run does).
+
+> **M9 approved 2026-10-23.**
+
+## PB-DEC 043 — The audit page: an allow-list, hidden ids, and a guide without its examples (2026-10-23)
+**Status:** Decided while building M7's page (built early; it runs once M6 freezes the key).
+
+- **Built:**
+  - `pub_benchmark/audit.py`: the sample from the key's hash; `blind_view`; `assert_blind`; label checking;
+    agreement with a Wilson interval.
+  - `tools/audit_server.py` (adapted from filing-delta's labeling server; local only, port 8766) and
+    `tools/audit_page.html` (new; self-contained, system fonts, no external requests).
+  - `tools/score_audit.py`.
+- **What the browser may receive is an allow-list:** an audit position, the document's title, its parts' headings,
+  text and sentence boundaries, and the question. Everything else is refused: the label, its method, the note, the
+  jury, the pair, the construction record. Every payload passes `assert_blind` before it's sent. Labels are saved
+  after each item to `audit/<key>/labels.json` (committed: the human record) and never served back.
+- **Three leaks found while building it, each closed and tested:**
+  1. **Item ids give labels away.** Construction pairs number their unanswerable half odd and their answerable half
+     even, so the page sees positions 1–50 and the server keeps the mapping.
+  2. **The question's author hints at the label.** Build 3's human-written questions skew answerable, so the author
+     isn't sent.
+  3. **The guide's worked examples quote real items with their labels** (QA02 Netflix India, QA50 iPhones). The page
+     shows only §1, §2 and the P1–P4 table.
+- **Labeling:** click the sentences that answer (they are real spans, checked server-side); A / N / I / M for the
+  four states; an optional note, recorded as Trevor's; a per-item timer. `score_audit.py` reports the first-five
+  projection while in progress (PB-DEC 032's 4-hour rule), and no rate until all 50 are saved.
+- **A label against the wrong key is refused:** every saved label carries the key's sha256, and scoring checks it.
+- **Rehearsal mode** (`--rehearsal`) is for testing the page only, writing to the gitignored `data/`. **Trevor
+  shouldn't use it.** Seeing items in a rehearsal could anchor his real audit on the same items.
+- **Alternatives rejected:**
+  - reusing Build 3's page (Google Fonts; built for the claude.ai viewer where labeling failed);
+  - a ban-list of fields (an allow-list fails safe when a new field is added to items).

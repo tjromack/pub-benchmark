@@ -18,7 +18,8 @@ Entry template: **What happened · Decisions · Learnings · What broke (+ fix) 
 | M4 · runner | `77badb2` (approved) | 8 dev items × 3 models: 0 invalid, $3.67, p50 2.5–4.6 s; replays byte for byte | the first abstention failure was a "doesn't say X, but…" answer from Fable 5.1 |
 | M5 · scoring | `bbea6bf` (approved) | spancheck agrees on 24/24 dev replies; baseline at chance (0.38–0.50 vs 0.50); Wilson floor | the bootstrap printed 4/4 as [1.00, 1.00] |
 | M10 · tooling (early) | `c85a64b` (approved) | fresh clone, no `.env`, keys blank: every artifact reproduced byte for byte in 4 m 16 s; release 124 MB | runs depended on the key; the jury report depended on the run that wrote it |
-| M9 · viewer | (this entry) | static Next.js export: leaderboard, 241 item pages, methodology; fresh clone reproduces and builds it | nothing broke; a public item browser and a blind audit pull against each other |
+| M9 · viewer | `173a527` (approved) | static Next.js export: leaderboard, 241 item pages, methodology; fresh clone reproduces and builds it | nothing broke; a public item browser and a blind audit pull against each other |
+| M7 · audit page (early) | (this entry) | allow-list payloads; live server scanned for all 241 ids; 15/15 mutants with a baseline | three blindness leaks through structure: ids, question author, the guide's own examples |
 
 ---
 
@@ -504,3 +505,42 @@ Entry template: **What happened · Decisions · Learnings · What broke (+ fix) 
   - M8 (the scored run, about $55).
 - Meanwhile, with no spend: the M7 audit page can be built now (it needs only the frozen key's sample frame to *run*,
   not to be built). That's the next unblocked piece.
+
+---
+
+## 2026-10-23 — M7's audit page, built early
+
+### What happened
+- Trevor approved M9.
+- **Built the blind audit:** `pub_benchmark/audit.py`, `tools/audit_server.py` (local, 127.0.0.1:8766),
+  `tools/audit_page.html` and `tools/score_audit.py` (PB-DEC 043). It runs as soon as M6 writes `key/v1.0/`.
+- **Tested the blindness end to end:** a live server in rehearsal mode, with every payload (state, all 50 items) and
+  the page scanned for every item id in the dataset and for any forbidden key; a label saved and checked; labels
+  never served back. 13 audit tests; 129 tests in all.
+
+### Decisions
+- PB-DEC 043: an allow-list; positions instead of ids; no question author; the guide without its worked examples.
+
+### Learnings
+- **Blindness leaks through structure, not just fields.** None of the three leaks found was a "label" field:
+  - item ids encode the label through the pair numbering (odd = unanswerable);
+  - the question's author correlates with it (Build 3's human questions skew answerable);
+  - the guide's own examples quote real items with their labels.
+
+  An allow-list caught the first two by construction. The third needed reading the guide as the auditor would.
+- **Anchors aren't secret.** My first `assert_blind` banned construction anchors as values and would have refused
+  every construction question, because a construction question names its anchors by design.
+- **A mutation check without a baseline proves nothing.** Adding the audit's mutants exposed that the scratch copy
+  didn't contain `site/`, so the M9 site test failed there and could have "killed" any mutant the earlier tests
+  missed. The check now runs the unmutated suite first. With it, all 15 mutants are killed, re-verified. Banked.
+
+### What broke (+ fix)
+- The anchor over-ban; my own test's false positive on the page's `id="note"`; the mutation copy missing files. All
+  three were caught by tests or by the new baseline before anything was committed.
+
+### Open / next
+- **Trevor:** approve. Everything buildable without the full key is now built. What's left is gated on the Gemini
+  half: M3's gate in about 2 days, then M6 (freeze the key), M7 (Trevor's 50 items, timed), M8 (the scored run,
+  about $55, to approve).
+- Before anything is public: Next 16 (the PostCSS advisories), publishing the release, running the Action on a real
+  runner, and the scheduled re-run job.

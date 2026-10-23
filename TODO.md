@@ -124,8 +124,12 @@ Decisions already settled: `DECISIONS.md` PB-DEC 001–011. OPEN: 012–014.
 - [ ] Construction + jury to the target count, both domains
 - [ ] **Gate:** key v1.0 frozen at a hash; every item validates; label-method mix and jury agreement published. **← stop**
 
-## M7 — the blind audit
-- [ ] Local labeling page (adapted from filing-delta's); jury answer never sent to the browser
+## M7 — the blind audit — page built early (2026-10-23); runs after M6 freezes the key
+- [x] Local labeling page (`tools/audit_server.py` + `tools/audit_page.html`): an allow-list of what the browser
+      receives, positions instead of ids, no question author, the guide without its worked examples; every payload
+      checked by `assert_blind` (PB-DEC 043). 13 tests, including a live server scanned for every item id;
+      2 mutants
+- [x] `tools/score_audit.py`: the first-five projection, then agreement with a Wilson interval
 - [ ] Seeded sample drawn and committed before labeling; Trevor labels it
 - [ ] **Gate:** agreement with key v1.0 and its CI published on the methodology page; disagreements handled per the
       protocol, into a new key version. **← stop**

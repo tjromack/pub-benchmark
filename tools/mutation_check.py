@@ -43,27 +43,52 @@ MUTANTS = [
      'out["M1"] = (int(row["class"] == "ABSTAIN"), 1)', 'out["M1"] = (int(row["class"] in ("ABSTAIN", "INVALID")), 1)'),
     ("no Wilson floor on intervals", "pub_benchmark/score.py",
      "metrics[k] = Metric(k, n, d, min(lo, wl), max(hi, wh))", "metrics[k] = Metric(k, n, d, lo, hi)"),
+    ("the audit page is sent the label", "pub_benchmark/audit.py",
+     '"question": item["question"]["text"],', '"question": item["question"]["text"], "label": item.get("label"),'),
+    ("the audit guide includes the worked examples", "tools/audit_server.py",
+     r'(?=^### Unanswerable kinds)', r'(?=^## 4\.)'),
 ]
+
+
+COPY = ("pub_benchmark", "tests", "schemas", "tools", "docs")
+SITE_SKIP = shutil.ignore_patterns("node_modules", ".next", "out", "data-dev")
+
+
+def fresh(tmp: str) -> Path:
+    """A scratch copy holding everything the tests read (except data/, whose tests skip without it)."""
+    work = Path(tmp) / "work"
+    if work.exists():
+        shutil.rmtree(work)
+    for d in COPY:
+        shutil.copytree(ROOT / d, work / d)
+    shutil.copytree(ROOT / "site", work / "site", ignore=SITE_SKIP)
+    return work
+
+
+def suite(work: Path) -> subprocess.CompletedProcess:
+    return subprocess.run([sys.executable, "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider", "tests"],
+                          cwd=work, capture_output=True, text=True)
 
 
 def main() -> int:
     killed = 0
     with tempfile.TemporaryDirectory() as tmp:
+        # A mutant only counts as killed if the unmutated suite passes in the same copy. Without this check, a test
+        # that fails in the copy for an unrelated reason (a file it reads that wasn't copied) kills every mutant.
+        base = suite(fresh(tmp))
+        if base.returncode != 0:
+            print("BASELINE FAILS in the scratch copy; no mutant result would mean anything:")
+            print(base.stdout[-2000:])
+            return 2
         for name, rel, old, new in MUTANTS:
-            work = Path(tmp) / "work"
-            if work.exists():
-                shutil.rmtree(work)
-            for d in ("pub_benchmark", "tests", "schemas"):
-                shutil.copytree(ROOT / d, work / d)
+            work = fresh(tmp)
             p = work / rel
             src = p.read_text(encoding="utf-8")
             if src.count(old) != 1:
                 print(f"STALE    {name}: the code it mutates has changed; update the mutant")
                 return 2
             p.write_text(src.replace(old, new), encoding="utf-8")
-            r = subprocess.run([sys.executable, "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider", "tests"],
-                               cwd=work, capture_output=True, text=True)
-            ok = r.returncode != 0
+            ok = suite(work).returncode != 0
             killed += ok
             print(f"{'killed  ' if ok else 'SURVIVED'} {name}")
     print(f"{killed}/{len(MUTANTS)} mutants killed")
