@@ -122,9 +122,13 @@ Smaller cells are shown greyed out with their n, never dropped.
 
 ## 6. Intervals
 
-- **Per-model metrics:** 95% percentile intervals from a **cluster bootstrap** over items, 10,000 resamples, a fixed
-  published seed. A pair and its sibling are one cluster, because they share a question and a passage; every other item
-  is its own cluster. *Proposed* (PB-DEC 016).
+- **Per-model metrics:** 95% percentile intervals from a **cluster bootstrap** over items, 10,000 resamples, seed
+  20261023. A pair and its sibling are one cluster, because they share a question and a passage; every other item
+  is its own cluster (PB-DEC 016).
+  - **Never narrower than Wilson.** A percentile bootstrap collapses at 0% and 100%: if every item succeeds, no
+    resample can fail. Each interval is therefore widened, where needed, to at least the Wilson interval on the
+    effective sample size: n over the design effect, at least 1 (PB-DEC 039). So 4/4 reads [0.51, 1.00], not
+    [1.00, 1.00].
 - **The audit:** a 95% Wilson interval on the agreement proportion (the sample is simple random, §8).
 - **Between two models:** a difference is shown only with a paired cluster bootstrap interval on the same items, and
   only when a reader asks to compare two models. The default view lists models in a fixed order, not by score.

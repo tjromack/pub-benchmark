@@ -39,6 +39,10 @@ MUTANTS = [
      'return Classified("INVALID", "no JSON object" if text else "empty reply")', 'return Classified("ABSTAIN")'),
     ("any citation counted as found", "pub_benchmark/runner.py",
      "if nq and nq in norm(t)", "if nq"),
+    ("INVALID counted as an abstention in M1", "pub_benchmark/score.py",
+     'out["M1"] = (int(row["class"] == "ABSTAIN"), 1)', 'out["M1"] = (int(row["class"] in ("ABSTAIN", "INVALID")), 1)'),
+    ("no Wilson floor on intervals", "pub_benchmark/score.py",
+     "metrics[k] = Metric(k, n, d, min(lo, wl), max(hi, wh))", "metrics[k] = Metric(k, n, d, lo, hi)"),
 ]
 
 

@@ -15,7 +15,8 @@ Entry template: **What happened · Decisions · Learnings · What broke (+ fix) 
 | M1 · finance candidates | `36f73e2` (approved) | 97 items: 35 Build 3 candidates + 28 construction pairs + 6 dev; all validate; 68 tests, 7/7 mutants | the first drafting prompt built 3 pairs from 76: anchors were the filer's everyday words |
 | M2 · Medicare corpus + candidates | `28a89f6` (approved) | 71 chapter revisions from 179 captures (154 ok / 2 partial / 23 failed, logged); 144 Medicare items (12 construction pairs + 120 drafted); 89 tests, 9/9 mutants | the extractor started chapter 10's body inside its table of contents; CMS rewords instead of deleting, so construction yielded 12 of 110 |
 | M3 · the jury (in progress) | `f619bc2` + daily runs | Opus half: 238/238 for $18.87; Gemini free tier 20/day: 11 of 238 keyed by Oct 23 | the free tier allows 20 requests a day, and retries count against them; Opus agreed with its own drafts 120/120 |
-| M4 · runner | `77badb2` | 8 dev items × 3 models: 0 invalid, $3.67, p50 2.5–4.6 s; replays byte for byte | the first abstention failure was a "doesn't say X, but…" answer from Fable 5.1 |
+| M4 · runner | `77badb2` (approved) | 8 dev items × 3 models: 0 invalid, $3.67, p50 2.5–4.6 s; replays byte for byte | the first abstention failure was a "doesn't say X, but…" answer from Fable 5.1 |
+| M5 · scoring | (this entry) | spancheck agrees on 24/24 dev replies; baseline at chance (0.38–0.50 vs 0.50); Wilson floor | the bootstrap printed 4/4 as [1.00, 1.00] |
 
 ---
 
@@ -381,3 +382,39 @@ Entry template: **What happened · Decisions · Learnings · What broke (+ fix) 
   question-only baseline) works on the recorded dev runs and needs no new spend. The baseline itself will need a
   small budget at M8.
 - The jury continues daily: about 20 a day once the pacing holds.
+
+---
+
+## 2026-10-23 — M5 (scoring)
+
+### What happened
+- Trevor approved M4.
+- **`pub_benchmark/score.py`:** the M1–M7 ratios, cluster bootstrap (10,000 resamples, seed 20261023), and the
+  spancheck cross-check.
+- **`pub_benchmark/baseline.py` + `tools/score_runs.py`:** the question-only baseline, and a report generator that
+  needs no model call for scoring.
+- **Scored the three dev runs.** spancheck 0.3.1 agrees with the scorer on every abstention and every citation's
+  provenance: 0 disagreements in 24 replies.
+- **The baseline on the 8 dev items:** 0.50 (Fable), 0.38 (Sonnet, 1 unreadable), 0.50 (Haiku), against a majority
+  rate of 0.50. Chance, as pairs should give. $0.13. M4 + M5 spend: $3.80.
+
+### Decisions
+- PB-DEC 039: spancheck as the cross-check, not the scorer (no INVALID class, no pairs); the Wilson floor; the
+  baseline reported by paired and unpaired items.
+
+### Learnings
+- **A percentile bootstrap lies at the boundary.** 4/4 came out [1.00, 1.00]: no resample of four successes can fail.
+  The first report printed that under a sentence I wrote calling the intervals "as wide as they should be". The floor
+  (Wilson on the effective n) makes it [0.51, 1.00]. At the scored run's size this matters most for the best and
+  worst models, the ones readers look at first.
+- **The baseline can only find leaks on unpaired items.** On pairs it sits at chance by construction. The real test
+  waits for the scored split, where Build 3's items and the drafted sets are unpaired.
+
+### What broke (+ fix)
+- The collapsed interval (above). It's now a test and a mutant.
+
+### Open / next
+- **Trevor:** approve M5. Next by the TODO is M6 (scale to the target and freeze the key), which waits on the
+  Gemini half. **Not blocked:** M9 (the Next.js viewer, built against the dev runs) and M10's release and
+  clean-clone tooling. Recommended order while the jury fills in: M10's tooling first (it guards every number), then
+  M9.

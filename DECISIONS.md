@@ -625,3 +625,28 @@ code: $3.67 spent.
   every Gemini model the free tier serves would be a sibling of the juror (PB-DEC 034).
 - **Gemini pacing fixed** (day 2): every attempt counts against the 20, so calls are now 15 s apart, retries are at
   most 3 and only after Google's own `retryDelay`, and attempts are logged to `data/logs/gemini-attempts.jsonl`.
+
+> **M4 approved 2026-10-23.**
+
+## PB-DEC 039 — Scoring: metrics, spancheck as cross-check, a Wilson floor, the question-only baseline (2026-10-23)
+**Status:** Decided at M5. It amends PB-DEC 016 on intervals.
+
+- **Metrics M1–M7** as in methodology §5 (`pub_benchmark/score.py`). INVALID fails M1–M3, and pending items count
+  only toward M4 and M6.
+- **spancheck 0.3.1 (PyPI, pinned) runs its own graders** (`abstention_correct`, `citation_accuracy` with
+  `claim_split`) over every recorded reply.
+  - Every citation's *found* must equal spancheck's provenance verdict, and spancheck's abstention grade must agree
+    on every reply that isn't INVALID. Disagreements are listed in the report.
+  - spancheck's lexical support score is shown as a diagnostic, never as a metric.
+  - *Rejected:* replacing the scorer with spancheck. spancheck has no INVALID class (its abstention grader would
+    pass an unreadable reply on an answerable item) and no pair metric.
+- **The interval floor:** the first dev report printed 4/4 as [1.00, 1.00], a percentile bootstrap collapsing at the
+  boundary, under a sentence calling the intervals "as wide as they should be". Each interval is now at least the
+  Wilson interval on the effective n (n over the design effect, the bootstrap-to-binomial variance ratio, at least
+  1).
+  - *Rejected:* Wilson alone (it ignores the pair clustering), and the bootstrap alone (the collapse above).
+- **The question-only baseline** (`question-only-v1`): the question alone, a prediction of answerable or not,
+  accuracy against the label, with the majority rate beside it. It is reported for paired and unpaired items
+  separately, since pairs can't leak through wording.
+- **Dev runs are scored into `docs/dev-scoring.md`,** marked as shake-out diagnostics, never results (methodology
+  §9).

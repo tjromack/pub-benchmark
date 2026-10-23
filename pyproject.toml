@@ -10,6 +10,7 @@ dependencies = [
     "anthropic>=1.14,<2",
     "truststore>=0.10",
     "pymupdf==1.26.5",  # PDF text extraction; pinned, because the canonical text is its output (PB-DEC 033)
+    "spancheck==0.3.1", # B1, from PyPI; never vendored (pin 11)
 ]
 
 [project.optional-dependencies]
