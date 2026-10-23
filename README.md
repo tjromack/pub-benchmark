@@ -60,8 +60,18 @@ scores on the items they labeled.
 
 ## Quickstart
 
-`[TKTK]`. The goal: reproduce every published number from a fresh clone with **no API key**, from recorded model
-responses shipped in a data release.
+Reproduce everything from a fresh clone with **no API key**, from the recorded model responses in the data release
+(about 4 minutes after the download):
+
+```
+git clone https://github.com/tjromack/pub-benchmark.git && cd pub-benchmark
+uv sync --frozen --extra dev
+uv run python tools/fetch_release.py     # the data release, checked against release/manifest.json
+uv run python tools/reproduce.py         # rebuild, replay every recorded response, fail if any file changes
+```
+
+`[TKTK]`: the repository and its release aren't public yet. The same run passes from a fresh local clone (rehearsed
+2026-10-23).
 
 ## How it's verified
 

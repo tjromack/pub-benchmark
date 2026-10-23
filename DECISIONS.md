@@ -650,3 +650,48 @@ code: $3.67 spent.
   separately, since pairs can't leak through wording.
 - **Dev runs are scored into `docs/dev-scoring.md`,** marked as shake-out diagnostics, never results (methodology
   §9).
+
+> **M5 approved 2026-10-23.**
+
+## PB-DEC 040 — Results are a run joined with a key (2026-10-23)
+**Status:** Decided while building M10's reproduction, which exposed the flaw.
+
+- **The flaw:** run files embedded each item's label, and whether each citation overlapped gold, and a run's
+  identity hashed the whole dataset files. All of those change every day the jury labels more items, so replaying
+  a recorded run gave different files, and the never-overwrite rule (pin 8) rightly refused.
+- **Decision:**
+  - A run records only what the model did: its decision, answer, quotes, whether and where each quote was found,
+    usage, cost, latency, and the served model.
+  - Its identity hashes only what the model saw (`inputs_sha`: item ids, documents, part hashes, questions).
+  - Scoring joins a run with a key (`score.join`): it attaches the labels, and decides gold overlap from the key's
+    evidence.
+  - A score is therefore (run, key version), and a re-labeled item changes the score, never the run.
+- **Checked:** the dev runs were rewritten in the new format (unpublished, so no result was changed), each replays
+  "unchanged", and `docs/dev-scoring.md` came out byte-identical to before.
+- **Alternative rejected:** freezing the key before any run. That would block M4–M5 for the free tier's two weeks,
+  and every later key correction (v1.1 after the audit) would then need re-running models, at a cost.
+
+## PB-DEC 041 — The data release and keyless reproduction (2026-10-23)
+**Status:** Decided at M10 (tooling). Adapted from filing-delta's release tools at `b4-input-v1` (PB-DEC 010).
+
+- **`tools/build_release.py`:** a deterministic archive (sorted members, zeroed times and owners, gzip mtime 0) of
+  only what can't be regenerated: `data/finance`, `data/cms/pdf`, `data/model-cache` and `data/runs`. It records
+  `release/manifest.json` (the archive's sha256 and each directory's digest). First build: `data-2026-10-23`,
+  124 MB.
+- **`tools/fetch_release.py`:** verify the sha256, then unpack, refusing any member that would land outside `data/`;
+  then verify each directory. `--from` takes a local copy, for rehearsal before anything is published.
+- **`tools/reproduce.py`:** checks the release on disk, then rebuilds everything in order:
+  - the captures manifest and the Medicare chapter texts;
+  - both datasets, then the jury labels;
+  - every recorded run (`--replay`), then the scoring report and baseline;
+  - the test suite.
+
+  It fails if any committed file in `corpus/`, `dataset/`, `docs/`, `schemas/` or `tests/` changed. Every API key is
+  blanked.
+- **`release/models.env`:** the model ids behind the recorded responses. A clean clone has no `.env`, and these ids
+  are configuration, not code (pin 11). Changing one changes the request hashes, so a replay fails loudly.
+- **`uv.lock`:** the exact package versions. The workflow installs with `uv sync --frozen`.
+- **`.github/workflows/clean-clone.yml`:** the same three steps on a fresh Ubuntu runner, dormant until the
+  repository is pushed (Trevor's call).
+- **Not in the release:** the filing-delta checkout. `corpus/finance.json` and the copied texts stand in for it, and
+  `tools/extract_filing_delta.py` is documented as the one step a clean clone can't rerun.

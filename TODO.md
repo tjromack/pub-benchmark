@@ -140,8 +140,15 @@ Decisions already settled: `DECISIONS.md` PB-DEC 001–011. OPEN: 012–014.
       browser with source, span, label and note author
 - [ ] **Gate:** the site builds from a clean clone and shows nothing it didn't read from the dataset files. **← stop**
 
-## M10 — release, clean clone, scheduled re-run
-- [ ] Data release (document caches + recorded responses); clean-clone GitHub Action with badge
+## M10 — release, clean clone, scheduled re-run — tooling done early (2026-10-23); the rest after M8
+- [x] Data release tooling: deterministic archive + `release/manifest.json` (`data-2026-10-23`, 124 MB); verified
+      fetch; `release/models.env`; `uv.lock` (PB-DEC 041)
+- [x] `tools/reproduce.py`: rebuild everything, replay every recorded response, fail on any changed committed file.
+      **Rehearsed from a fresh local clone, no `.env`, every key blank: reproduced byte for byte in 4 m 16 s.**
+- [x] Runs made key-independent (results = run × key, PB-DEC 040) so reproduction survives the daily jury
+- [x] Clean-clone GitHub Action written (dormant until the repository is pushed)
+- [ ] Publish the release and run the Action on a fresh runner (needs the push: Trevor's call); badge
+- [ ] Rebuild the release whenever committed labels or runs change (the jury adds responses daily)
 - [ ] Scheduled re-run job: a new results version per run, prior versions kept visible
 - [ ] **Gate:** a cold clone on a fresh runner reproduces every published number byte for byte, no key. **← stop**
 
