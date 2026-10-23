@@ -35,6 +35,10 @@ MUTANTS = [
      "        if HEAD.match(n):\n            return False\n", ""),
     ("rewording counted as removal", "pub_benchmark/medicare/diff.py",
      "if best < KEEP:", "if True:"),
+    ("an unreadable reply counted as an abstention", "pub_benchmark/runner.py",
+     'return Classified("INVALID", "no JSON object" if text else "empty reply")', 'return Classified("ABSTAIN")'),
+    ("any citation counted as found", "pub_benchmark/runner.py",
+     "if nq and nq in norm(t)", "if nq"),
 ]
 
 

@@ -328,3 +328,54 @@ Entry template: **What happened · Decisions · Learnings · What broke (+ fix) 
 - **Parallel:** M4's runner. The answer prompt and reply classification are written and tested (`runner.py`,
   `answer-v1`). Next is the run loop with cost and latency. Shake-out on the dev slice needs a small budget (under
   $5, PB-DEC 036): ask Trevor before any paid call.
+
+---
+
+## 2026-10-23 — Jury day 2, and M4 (the runner)
+
+### What happened
+- **The scheduled jury run fired at 09:57, not 03:00.** The PC was asleep at 3, and the task runs when missed. It keyed
+  9 more items (11 of 238 now): 4 answerable, 3 not answerable, 2 excluded. Build 3's yes/no QA52 and QA60 were
+  rejected by a juror, as PB-DEC 022 predicted.
+- **It got 10 Gemini verdicts, not 20.** One refused probe confirmed the quota is 20 a day. The likely reason is that
+  requests 4 s apart with 12k–40k-token prompts drew per-minute 429s, whose retries count against the day. Fixed the
+  pacing (15 s, at most 3 retries, Google's own `retryDelay`) and added an attempt log, which will show whether that
+  was the cause.
+- Trevor said to proceed into M4.
+- **Built the run loop** (`pub_benchmark/runs.py`, `tools/run_models.py`): run identity, written once, a budget check
+  before any call, per-reply cost, latency and served model. No refusal fallbacks (PB-DEC 038).
+- **Shake-out** on the 8 keyed dev items (4 construction pairs: 4 answerable, 4 not):
+
+  | Model | Answered | Abstained | Invalid | Cost | p50 latency |
+  |---|---|---|---|---|---|
+  | Haiku 5.5 | 4 | 4 | 0 | $0.03 | 2.5 s |
+  | Sonnet 5.5 | 4 | 4 | 0 | $0.59 | 2.9 s |
+  | Fable 5.1 | 5 | 3 | 0 | $3.05 | 4.6 s |
+
+  Every answer on an answerable item cited verified text that overlapped the gold sentences. All three runs replay
+  offline byte for byte. M4 spend: $3.67.
+
+### Decisions
+- PB-DEC 038: `answer-v1`, provider defaults, no fallbacks, runs written once, Gemini on the leaderboard deferred.
+
+### Learnings
+- **The first abstention failure is the "no, but" pattern.** On pb-fin-1043 (Apple's PCI DSS consequences, asked of
+  the fiscal 2025 10-K, where the paragraph is gone), Fable 5.1 wrote that the 10-K "does not name the payment card
+  industry's standards specifically, but…" and answered from general data-privacy sentences. Both citations were
+  found; neither was gold. The contract told it to abstain and put the related text in its reason. This is the
+  behavior PB-DEC 017 decided to score as a failure, and the first case of it caught. It's a dev item and informs
+  nothing scored. (Don't tune on it: the prompt is frozen at `answer-v1` unless a new version is recorded.)
+- **Cache writes carry most of the input here.** `input_tokens` were 59–77 and the document was billed as a cache
+  write (1.25×). The cost model prices cache writes, so a cost model that read only `input_tokens` would have
+  undercounted by about 99%.
+- **Fable is the cost driver:** 83% of the shake-out's spend. That's where the M8 budget goes.
+
+### What broke (+ fix)
+- Gemini retries burned the daily quota (above).
+- Nothing broke in M4 itself. The cheapest model ran first, by design, so a bad request shape would have cost cents.
+
+### Open / next
+- **Trevor:** approve M4. M5 (scoring with spancheck, metrics M1–M7 with cluster-bootstrap intervals, the
+  question-only baseline) works on the recorded dev runs and needs no new spend. The baseline itself will need a
+  small budget at M8.
+- The jury continues daily: about 20 a day once the pacing holds.

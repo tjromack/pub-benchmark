@@ -1,0 +1,77 @@
+"""A model run: every item through one model under the answer-v1 contract, every reply recorded and classified
+(methodology §4, §9; PB-DEC 015, 038).
+
+A run's identity is (dataset sha, prompt hash, model, parameters, split, mode). Its files are written once. A second
+run with the same identity rebuilds the same files from the recorded responses and must match them byte for byte;
+if it doesn't, nothing is written and the difference is an error (pin 8: never silently overwritten).
+
+No refusal fallbacks: a fallback would answer with a different model and score it as this one. A refusal is
+INVALID (PB-DEC 038).
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+
+from . import runner
+from .spend import cost
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def provider_of(model: str) -> str:
+    if model.startswith("claude-"):
+        return "anthropic"
+    if model.startswith("gemini-"):
+        return "google"
+    raise ValueError(f"no provider for {model}")
+
+
+def dataset_sha(paths: list[Path]) -> str:
+    h = hashlib.sha256()
+    for p in paths:
+        h.update(p.read_bytes())
+    return h.hexdigest()[:12]
+
+
+def request_for(item: dict, texts: dict, model: str, params: dict) -> tuple[str, dict]:
+    prov = provider_of(model)
+    if prov == "anthropic":
+        return prov, runner.anthropic_request(item, texts, model, params)
+    return prov, runner.google_request(item, texts, model, params)
+
+
+def response_row(item: dict, texts: dict, model: str, resp: dict | None, error: str | None, batch: bool) -> dict:
+    if resp is None:
+        c = runner.Classified("INVALID", f"provider error: {error}")
+        usage, served, latency = {}, None, None
+    else:
+        c = runner.classify(resp.get("text"), resp.get("stop_reason"), item, texts)
+        usage, served, latency = resp.get("usage", {}), resp.get("model"), resp.get("latency_ms")
+    label = item.get("label")
+    return {
+        "item_id": item["id"], "domain": item["domain"], "status": item["status"]["state"],
+        "answerable": None if label is None else label["answerable"],
+        "model": model, "served_model": served, "class": c.cls, "invalid_why": c.why, "answer": c.answer,
+        "citations": c.citations, "usage": usage,
+        "cost_usd": round(cost(model, usage, batch), 6) if resp else 0.0,
+        "latency_ms": None if batch else latency, "batch": batch,
+    }
+
+
+def write_once(run_dir: Path, run_meta: dict, rows: list[dict]) -> str:
+    """-> "written" | "unchanged". Raises if the directory exists with different contents."""
+    meta = json.dumps(run_meta, indent=1, sort_keys=True, ensure_ascii=False) + "\n"
+    body = "".join(json.dumps(r, sort_keys=True, ensure_ascii=False) + "\n" for r in rows)
+    files = {"run.json": meta, "responses.jsonl": body}
+    if run_dir.exists():
+        for name, content in files.items():
+            p = run_dir / name
+            if not p.exists() or p.read_text(encoding="utf-8") != content:
+                raise FileExistsError(f"{run_dir} exists with different {name}; a run is never overwritten (pin 8)")
+        return "unchanged"
+    run_dir.mkdir(parents=True)
+    for name, content in files.items():
+        (run_dir / name).write_text(content, encoding="utf-8", newline="\n")
+    return "written"

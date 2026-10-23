@@ -598,3 +598,30 @@ developing meanwhile.
   key; M6–M8 do.
 - **Alternatives rejected:** spreading the free tier across several Gemini models (the "second juror" would then be
   several different models); waiting for the key before building anything else.
+
+## PB-DEC 038 — The runner: answer-v1, provider defaults, no fallbacks, runs written once (2026-10-23)
+**Status:** Decided at M4. Trevor: "proceed into M4". The shake-out ran under the $5 line of PB-DEC 036, enforced in
+code: $3.67 spent.
+
+- **Contract `answer-v1`** (`pub_benchmark/runner.py`, prompt hash `236f42…`):
+  - one system prompt for every model, saying the document may not contain the answer and that abstaining is then
+    correct;
+  - the document first (cached), then the question;
+  - one JSON object out: `answer` with exact quotes and the claim each supports, or `abstain` with a reason.
+- **Parameters: each provider's defaults** (`PARAMS = {}`), recorded in every run's identity.
+  - *Rejected:* forcing one effort level across models. The levels mean different things per model, and defaults
+    are what a reader would get.
+- **No refusal fallbacks.** The API reference recommends server-side fallbacks for current Claude models. Here a
+  fallback would answer with a *different* model and score it as this one. A refusal is INVALID.
+- **Runs** (`pub_benchmark/runs.py`, `tools/run_models.py`):
+  - **Identity:** (run date, split, model, params, mode, prompt hash, dataset sha).
+  - **Contents:** each reply's class, citations (found / overlaps gold), usage, cost at the rate billed, latency
+    (direct calls only), and the served model.
+  - **Written once:** a second run with the same identity must rebuild byte-identical files, or nothing is written
+    (pin 8).
+  - **Where:** dev runs under `data/runs/dev/` (never published, methodology §9); scored runs under `results/runs/`.
+- **The cost cap is checked before any call:** the estimate plus what's already been spent under this prompt.
+- **Gemini on the leaderboard: deferred.** The free tier's 20 a day per model would take 11 days per model, and
+  every Gemini model the free tier serves would be a sibling of the juror (PB-DEC 034).
+- **Gemini pacing fixed** (day 2): every attempt counts against the 20, so calls are now 15 s apart, retries are at
+  most 3 and only after Google's own `retryDelay`, and attempts are logged to `data/logs/gemini-attempts.jsonl`.

@@ -98,10 +98,15 @@ Decisions already settled: `DECISIONS.md` PB-DEC 001–011. OPEN: 012–014.
 - [ ] **Gate:** the first ~50 items across both domains have a key; jury agreement rate published; splits handled per
       the guide; keyless replay byte-identical. **← stop**
 
-## M4 — multi-provider runner with cost and latency
-- [ ] Runner: one prompt contract, every provider through the recorder; tokens, cost and latency captured
-- [ ] Shake-out on the dev slice only
-- [ ] **Gate:** a recorded run replays offline byte for byte; cost and latency recorded per call. **← stop**
+## M4 — multi-provider runner with cost and latency — awaiting approval
+- [x] Runner: contract `answer-v1`, every provider through the recorder (Anthropic direct/batch, Gemini REST);
+      ANSWER / ABSTAIN / INVALID; citations found / overlapping gold; tokens, cost at the billed rate, latency, served
+      model (PB-DEC 038)
+- [x] Runs written once with their identity; replay must match byte for byte (pin 8)
+- [x] Shake-out on the 8 keyed dev items (4 pairs) × Fable 5.1, Sonnet 5.5, Haiku 5.5: 0 INVALID; **$3.67** (cap $5)
+- [x] **Tests (108)**; mutation-checked 11/11 (2 new runner mutants)
+- [x] **Gate:** all three recorded runs replay offline byte for byte, 0 calls; cost and latency recorded per
+      call. **← stop**
 
 ## M5 — scoring with spancheck
 - [ ] `spancheck` (PyPI, pinned) for citation validity and abstention; every metric with its CI
