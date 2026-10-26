@@ -600,3 +600,40 @@ Entry template: **What happened · Decisions · Learnings · What broke (+ fix) 
 - Then M7 (Trevor's blind audit of 50, about 3–4 hours by the first projection) and M8 (the scored run, which needs
   a budget approval: about $55 Anthropic + about $22 Google; Google is already funded). Argon's price doubles on
   Dec 1.
+
+---
+
+## 2026-10-26 — M6 (key frozen) and M8's runs, ahead of the audit
+
+### What happened
+- Trevor approved M3 and the suggested plan, including the M8 budget.
+- **M6:** `tools/freeze_key.py` froze key v1.0: 203 scored items, sha256 `a26cdc32…`. Refreezing changed nothing.
+  The audit server starts against it (50 items, allow-listed fields only). The daily jury task was disabled.
+- **M8's runs went ahead in parallel with the audit (PB-DEC 045),** since runs don't depend on the key:
+  - Claude main (batch): $30.48 against a $55 estimate. Caching helped: the Medicare items share chapter documents.
+  - Gemini main (direct): $8.68. Gemini repeat: $2.71, 82 real calls.
+- **Two runner bugs surfaced and were fixed (PB-DEC 046):**
+  1. The first Claude "repeat" replayed the main run's recorded answers: identical requests, so the same cache key.
+     Fixed with a salt in the key.
+  2. The real Claude repeat hit Trevor's Anthropic monthly usage limit (access returns 2026-11-01 00:00 UTC). The
+     runner recorded every blocked call as an INVALID model reply: Sonnet 41/41, Haiku 41/41. Client-side errors
+     now abort the run and write nothing.
+
+  The affected directories were deleted, never published.
+- Wrote Trevor a step-by-step guide to the blind audit.
+
+### Learnings
+- **A cache keyed by request hash can't take a second sample** of the same request. The repeat run (methodology
+  §7) needed its own key from the start; it only showed when the counts read "model calls 0, replayed 123".
+- **"The provider failed" and "the model failed" are different events.** The methodology's INVALID ("a provider
+  error after retries") was written with outages in mind. An account limit isn't an outage, and scored as INVALID it
+  would have charged a spending cap to the models.
+- **Estimates were about 2× the actual cost** for the batched Claude runs (no cache discount in the estimator). The
+  conservative estimate is the right one to check a cap against; the actual is what to report.
+- **Test exit codes, not tails.** One commit went in with a failing test because `pytest | tail` hides the exit
+  code. The test was fixed in the next commit, and every later run checks the exit code.
+
+### Open / next
+- **Trevor:** the blind audit (steps sent). Anthropic access returns Nov 1, or sooner if he raises the limit.
+- Then: the Claude repeat and the baseline (about $8); a release rebuild; scoring against key v1.0, then v1.1 with
+  the audit's corrections; results v1; the site.

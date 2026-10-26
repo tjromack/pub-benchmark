@@ -138,7 +138,13 @@ Decisions already settled: `DECISIONS.md` PB-DEC 001–011. OPEN: 012–014.
 - [ ] **Gate:** agreement with key v1.0 and its CI published on the methodology page; disagreements handled per the
       protocol, into a new key version. **← stop**
 
-## M8 — the scored run
+## M8 — the scored run — in progress (runs before the audit; scoring after; PB-DEC 045)
+- [x] Main runs, key v1.0's 203 items: Fable 5.1, Sonnet 5.5, Haiku 5.5 (batch, $30.48); Gemini 4 Argon, Gemini 3.8
+      Flash (direct, $8.68)
+- [x] Repeat runs (41 seeded items, direct, timed): Gemini 4 Argon and Gemini 3.8 Flash ($2.71)
+- [ ] Repeat runs for the Claude models: blocked by the Anthropic monthly usage limit until 2026-11-01 (Fable 38/41
+      recorded); about $8 left with the question-only baseline
+- [ ] Trevor's blind audit (M7), then key v1.1, then scoring
 - [ ] Leaderboard models from env; scored run against the audited key; results v1 written, never overwritten
 - [ ] **Gate:** results committed after methodology and limitations (git order checked); per-metric CIs; overlap
       flags present. **← stop**
