@@ -93,10 +93,13 @@ Decisions already settled: `DECISIONS.md` PB-DEC 001–011. OPEN: 012–014.
 - [x] Free-tier pacing: daily cap, fail fast on an exhausted quota, dev-first rotation; scheduled task
       "pub-benchmark daily jury" at 03:00 with a lock (tested)
 - [x] Dev slice of 20 items with both labels in each domain (PB-DEC 037)
-- [ ] Gemini half: 2 of 238 so far; about 20 a day (or one run once a Google balance is added)
-- [ ] Jury labels for every non-construction candidate, with stored rationales; plausibility screen
-- [ ] **Gate:** the first ~50 items across both domains have a key; jury agreement rate published; splits handled per
-      the guide; keyless replay byte-identical. **← stop**
+- [x] Gemini half: 34 items over five free-tier days, then the remaining 204 in one run after Trevor funded the
+      paid tier (PB-DEC 044). Google spend $3.49
+- [x] Jury labels for every candidate, with stored rationales; plausibility screen: **238 judged, the same state on
+      235 (99%)**; 14 contested, 10 excluded, each with its reason (`docs/jury-report.md`)
+- [x] **Gate:** a key for every item across both domains (well past the first ~50); jury agreement published;
+      splits handled per the guide (contested, never adjudicated); keyless replay byte-identical (`reproduce.py`
+      against release `data-2026-10-26`). **← stop**
 
 ## M4 — multi-provider runner with cost and latency — awaiting approval
 - [x] Runner: contract `answer-v1`, every provider through the recorder (Anthropic direct/batch, Gemini REST);

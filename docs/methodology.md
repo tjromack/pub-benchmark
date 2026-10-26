@@ -198,7 +198,10 @@ Drafted now, before any result exists. Updated with measured values as they arri
    items and the audit samples them.
 3. **The items are a selection, not a census.** They over-represent what can be constructed (passages a filer removed
    in a later version) and what jurors agree on unanimously. Contested items are excluded, which probably leaves easier
-   items behind. The contested count is published.
+   items behind. The contested count is published: 14 of 238. Eleven of those 14 are answerable items where both
+   jurors agreed it was answerable but quoted different sentences. The key requires a shared sentence, so it leans
+   toward items whose answer sits in one clearly identifiable place, and away from answers spread across a
+   document.
 4. **Many questions are model-drafted,** and drafted questions were easier for models in Build 3. Every item records
    its question's author, and results are broken down by it. The model that drafted a question is flagged on it
    (PB-DEC 004).

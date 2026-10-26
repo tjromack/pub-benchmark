@@ -14,12 +14,12 @@ Entry template: **What happened · Decisions · Learnings · What broke (+ fix) 
 | M0 · methodology, guide, schema | `3233f73` (approved) | 35 of 60 Build 3 items fit a single-document task; schema v2.0 catches 9 of 9 broken samples | Build 3's "unverifiable → abstain" rule would score hallucinations as abstentions |
 | M1 · finance candidates | `36f73e2` (approved) | 97 items: 35 Build 3 candidates + 28 construction pairs + 6 dev; all validate; 68 tests, 7/7 mutants | the first drafting prompt built 3 pairs from 76: anchors were the filer's everyday words |
 | M2 · Medicare corpus + candidates | `28a89f6` (approved) | 71 chapter revisions from 179 captures (154 ok / 2 partial / 23 failed, logged); 144 Medicare items (12 construction pairs + 120 drafted); 89 tests, 9/9 mutants | the extractor started chapter 10's body inside its table of contents; CMS rewords instead of deleting, so construction yielded 12 of 110 |
-| M3 · the jury (in progress) | `f619bc2` + daily runs | Opus half: 238/238 for $18.87; Gemini free tier 20/day: 11 of 238 keyed by Oct 23 | the free tier allows 20 requests a day, and retries count against them; Opus agreed with its own drafts 120/120 |
+| M3 · the jury | `f619bc2` … (this entry) | 238 judged by both jurors, the same state on 235 (99%); 14 contested, 10 excluded; $18.87 Anthropic + $3.49 Google | the free tier allows 20 requests a day, and retries count against them; Opus agreed with its own drafts 120/120 |
 | M4 · runner | `77badb2` (approved) | 8 dev items × 3 models: 0 invalid, $3.67, p50 2.5–4.6 s; replays byte for byte | the first abstention failure was a "doesn't say X, but…" answer from Fable 5.1 |
 | M5 · scoring | `bbea6bf` (approved) | spancheck agrees on 24/24 dev replies; baseline at chance (0.38–0.50 vs 0.50); Wilson floor | the bootstrap printed 4/4 as [1.00, 1.00] |
 | M10 · tooling (early) | `c85a64b` (approved) | fresh clone, no `.env`, keys blank: every artifact reproduced byte for byte in 4 m 16 s; release 124 MB | runs depended on the key; the jury report depended on the run that wrote it |
 | M9 · viewer | `173a527` (approved) | static Next.js export: leaderboard, 241 item pages, methodology; fresh clone reproduces and builds it | nothing broke; a public item browser and a blind audit pull against each other |
-| M7 · audit page (early) | (this entry) | allow-list payloads; live server scanned for all 241 ids; 15/15 mutants with a baseline | three blindness leaks through structure: ids, question author, the guide's own examples |
+| M7 · audit page (early) | `9228979` (approved) | allow-list payloads; live server scanned for all 241 ids; 15/15 mutants with a baseline | three blindness leaks through structure: ids, question author, the guide's own examples |
 
 ---
 
@@ -544,3 +544,59 @@ Entry template: **What happened · Decisions · Learnings · What broke (+ fix) 
   about $55, to approve).
 - Before anything is public: Next 16 (the PostCSS advisories), publishing the release, running the Action on a real
   runner, and the scheduled re-run job.
+
+---
+
+## 2026-10-24 to 2026-10-26 — the jury, finished (M3 gate)
+
+### What happened
+- **Daily free-tier runs on Oct 24–26:** 9:16, 9:04 and 9:45, each fired on login after the PC slept through 3:00.
+  They brought the key from 11 items to 34.
+  - Gemini returned 27 "503 overloaded" errors over the three days, and each counted against the 20 a day.
+  - The Oct 25 run ended without its summary line, probably when the PC slept. Its 5 verdicts were recorded and
+    replayed the next day.
+- **Trevor funded the Gemini API with $35,** and asked for the Gemini leaderboard models if beneficial (PB-DEC 044).
+  - Verified the paid tier with one call each: `gemini-3.1-pro-preview` (refused on the free tier) now answers.
+  - Gemini responses are now priced by served model and date, and spend is reported by provider.
+  - The remaining 204 items were judged in one run, about 7 s each.
+- **Jury result:** 238 judged by both jurors, the same state on 235 (99%); 14 contested; 10 excluded.
+  - Candidates: finance 78 (40% unanswerable), Medicare 125 (53%).
+  - Spend: Anthropic $18.87, Google $3.49.
+- **Leaderboard:** shook out `gemini-4-argon` and `gemini-3.8-flash` on the same 8 dev items as the Claude models
+  (`--items-from`), with 0 invalid, for $0.48. The leaderboard config now has five models.
+- **Release `data-2026-10-26`** (131 MB). Committed, then reproduced byte for byte against the commit (246 s).
+
+### Decisions
+- PB-DEC 044: the paid tier; Argon and 3.8 Flash on the leaderboard; pricing by date.
+- **Kept, deliberately:** PB-DEC 019's shared-sentence rule, although it produced 11 of the 14 contested items. It
+  was pre-registered. Loosening it after seeing which items it costs would be tuning the key on its outcome. Its
+  effect is now a stated limitation (methodology §10.3).
+
+### Learnings
+- **Free-tier quotas count failures.** 503s from an overloaded model each used one of the 20 daily requests. The
+  attempt log made that visible on day 3.
+- **The second-provider juror earned its place, in both directions.**
+  - It confirmed the drafted items: Gemini split with the drafter's intended state on only 1 of 120.
+  - It caught the construction misses predicted in M1: pb-fin-1047 was contested by both jurors, pb-fin-1033 by
+    one.
+
+  Agreement between two models isn't truth, though, and the audit is what measures that.
+- **The baseline will need watching at scale.** On 14 dev items `gemini-4-argon` guessed 0.71 from the question
+  alone, against a majority rate of 0.57: 2 items above chance, not evidence of a leak at this size. The unpaired
+  scored items (Build 3, drafted sets) are where a leak would show.
+- **Reproduce against a commit, not a working tree.** The first `reproduce.py` after the jury "failed" on uncommitted
+  labels: the check compares to what's committed, by design. Commit, then reproduce.
+
+### What broke (+ fix)
+- **The pacing setting was read at import,** before `.env` loads, so it would have stayed at 15 s on the paid tier.
+  Caught on reading; moved to the constructor.
+- **Spend tracking priced every Gemini call at $0,** correct until today. Fixed before the first paid call (tests
+  for date-based prices).
+
+### Open / next
+- **Trevor: approve M3.** Next is **M6: freeze the key.**
+  - Finance has 78 candidates and Medicare 125, so no scale-up is needed.
+  - The freeze marks every candidate `scored` and writes `key/v1.0/` with its sha256, which seeds the audit sample.
+- Then M7 (Trevor's blind audit of 50, about 3–4 hours by the first projection) and M8 (the scored run, which needs
+  a budget approval: about $55 Anthropic + about $22 Google; Google is already funded). Argon's price doubles on
+  Dec 1.
