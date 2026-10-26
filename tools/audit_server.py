@@ -44,7 +44,7 @@ class Audit:
         corpora = load_corpora(ROOT)
         if rehearsal:
             pool = {i["id"]: i for d in ("finance", "medicare") for i in load(ROOT / "dataset" / f"{d}.jsonl")
-                    if i["status"]["state"] == "candidate" and i["label"] is not None}
+                    if i["status"]["state"] in ("candidate", "scored") and i["label"] is not None}
             sha = audit.key_sha([ROOT / "dataset" / f"{d}.jsonl" for d in ("finance", "medicare")])
             self.out = ROOT / "data" / "audit-rehearsal" / "labels.json"
         else:
