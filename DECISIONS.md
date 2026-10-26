@@ -784,3 +784,25 @@ beneficial, incorporate that"). It revises PB-DEC 034 and 038 on the leaderboard
   should run in November. The table carries both prices, so a late run is still costed correctly.
 - **Pacing:** `PB_GEMINI_GAP_S=2` on the paid tier, read at construction.
 - **Budget:** Google, $35 prepaid. Estimated use: the jury about $5–7; the M8 Gemini runs about $22.
+
+> **M3 approved 2026-10-26** (Trevor: "Approved with any of your suggestions. Proceed.").
+
+## PB-DEC 045 — Key v1.0 frozen; the scored runs go ahead while the audit happens (2026-10-26)
+**Status:** Decided under Trevor's approval of the suggested plan.
+
+- **Key v1.0** (`tools/freeze_key.py`):
+  - **What it holds:** every labeled candidate, now `scored`: 203 items (finance 78, Medicare 125; 31 complete
+    pairs).
+  - **Where:** `key/v1.0/{finance,medicare}.jsonl`, with `key/v1.0/index.json` recording each file's sha256 and the
+    combined sha256 `a26cdc32…`, whose first 16 hex digits seed the audit sample.
+  - **Rules:** written once; refreezing must match byte for byte (a step in `reproduce.py`); `key/` is byte-checked.
+    The makeup is in `docs/key-v1.0.md`.
+- **No scale-up:** 203 against a target of about 200, and each domain at least 40% unanswerable (PB-DEC 032).
+- **The daily jury task is disabled:** nothing is left to judge.
+- **M8's model runs go ahead in parallel with the audit.** Runs record only what a model did (PB-DEC 040), so they can
+  be made before the audit and scored after it against the audited key (v1.0, or v1.1 with its corrections).
+  Nothing is scored or published before then. That gets Gemini 4 Argon's run in before its Dec 1 price rise.
+- **Caps** (PB-DEC 036, approved with the plan): Anthropic $70 for M8; Google within the $35 balance. A run whose
+  estimate would cross a cap stops before any call.
+- **Alternative rejected:** waiting for the audit before running anything. That would cost more for Argon after Dec 1
+  and gain nothing, since the runs don't depend on the key.

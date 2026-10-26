@@ -23,7 +23,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from build_release import MANIFEST, tree_digest  # noqa: E402
 
 PY = sys.executable
-CHECKED = ["corpus", "dataset", "docs", "schemas", "tests", "site/data"]
+CHECKED = ["corpus", "dataset", "docs", "key", "schemas", "tests", "site/data"]
 
 
 def steps() -> list[tuple[str, list[str]]]:
@@ -34,6 +34,9 @@ def steps() -> list[tuple[str, list[str]]]:
         ("Medicare candidates", [PY, "tools/build_medicare.py", "--offline"]),
         ("jury labels", [PY, "tools/run_jury.py", "--offline"]),
     ]
+    for kdir in sorted((ROOT / "key").glob("*/index.json")):
+        out.append((f"key {kdir.parent.name} (refreezes; must match)", [PY, "tools/freeze_key.py", "--version",
+                                                                       kdir.parent.name]))
     for run in sorted((ROOT / "data" / "runs").glob("*/*/run.json")):
         out.append((f"run {run.parent.name[:44]}", [PY, "tools/run_models.py", "--split", "dev", "--replay",
                                                     str(run.parent)]))

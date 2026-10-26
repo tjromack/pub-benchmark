@@ -1,0 +1,10 @@
+{
+ "audit_seed": "a26cdc3236a1fbb1",
+ "files": {
+  "finance.jsonl": "412462e575ea29fff5fc200cb4f8e7c626b730753ddd1f6e320ff28b2c29afba",
+  "medicare.jsonl": "59b44a88e6a1c3b6482015d44fecbfd666d34e62838c3242e2da8aa0bdb54402"
+ },
+ "items": 203,
+ "sha256": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+ "version": "v1.0"
+}
