@@ -11,7 +11,9 @@ estimated cost is checked against --budget, less what earlier runs under this pr
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import re
 import sys
 from datetime import date
 from pathlib import Path
@@ -20,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from pub_benchmark import runner, runs  # noqa: E402
 from pub_benchmark.corpus import load_corpora  # noqa: E402
-from pub_benchmark.record import Recorder, load_env, model_from_env, run_batch  # noqa: E402
+from pub_benchmark.record import QuotaExhausted, Recorder, load_env, model_from_env, run_batch  # noqa: E402
 from pub_benchmark.spend import cost, response_cost  # noqa: E402
 from pub_benchmark.validate import load  # noqa: E402
 
@@ -28,6 +30,17 @@ CHARS_PER_TOKEN = 2.9
 OUT_TOKENS_EST = 2000
 PARAMS: dict = {}   # every model at its provider defaults; recorded in each run's identity
 DOMAINS = ("finance", "medicare")
+
+
+def client_side(e: Exception) -> bool:
+    """A 4xx from either provider, or an exhausted quota: the request or the account, never the model."""
+    if isinstance(e, QuotaExhausted):
+        return True
+    status = getattr(e, "status_code", None)            # anthropic.APIStatusError
+    if status is None:
+        m = re.match(r"Gemini (\d{3})", str(e))          # GoogleProvider's RuntimeError
+        status = int(m.group(1)) if m else None
+    return status is not None and 400 <= status < 500
 
 
 def runner_spend(cache_dir: Path) -> float:
@@ -56,6 +69,10 @@ def main() -> int:
                     "date, offline; its files must come out byte for byte (M10 reproduction)")
     ap.add_argument("--items-from", default="", help="a run directory: use exactly its items, so a new model is "
                     "compared on the same set")
+    ap.add_argument("--sample", type=int, default=0, help="a seeded subset of this many items (the repeat run, "
+                    "methodology §7): the same items for every model")
+    ap.add_argument("--estimate-only", action="store_true", help="print the estimated cost of the new calls; call "
+                    "nothing")
     a = ap.parse_args()
     load_env()
     paths = [ROOT / "dataset" / f"{d}.jsonl" for d in DOMAINS]
@@ -67,6 +84,7 @@ def main() -> int:
         a.split, a.labeled_only, a.models, a.run_date = meta["split"], meta["labeled_only"], meta["model"], \
             meta["run_date"]
         a.batch, a.offline = meta["mode"] == "batch", True
+        a.sample = meta.get("repeat_sample", 0)
         items = [all_items[i] for i in ids]
     elif a.items_from:
         rd = Path(a.items_from)
@@ -78,6 +96,12 @@ def main() -> int:
         items = [i for i in all_items.values() if i["status"]["state"] == a.split]
         if a.labeled_only:
             items = [i for i in items if i["label"] is not None]
+        if a.sample:
+            rank = lambda i: hashlib.sha256(f"pb-repeat-v1|{i['id']}".encode()).hexdigest()
+            items = sorted(sorted(items, key=rank)[:a.sample], key=lambda i: i["id"])
+    # a repeat run asks the same requests again and must record fresh answers, not replay the main run's: the salt
+    # gives its calls their own cache keys (PB-DEC 046)
+    salt = f"repeat-{a.sample}" if a.sample else ""
     models = [m.strip() for m in (a.models or model_from_env("PB_LEADERBOARD_MODELS")).split(",") if m.strip()]
     corpora = load_corpora(ROOT)
     texts = {}
@@ -93,12 +117,14 @@ def main() -> int:
     for m in models:
         for i in items:
             prov, r = reqs[m][i["id"]]
-            if not recorder.has(prov, r):
+            if not recorder.has(prov, r, salt):
                 chars = sum(len(t) for t in texts[i["id"]].values())
                 est += cost(m, {"input_tokens": int(chars / CHARS_PER_TOKEN), "output_tokens": OUT_TOKENS_EST},
                             batch=a.batch)
     print(f"{len(items)} items x {len(models)} models; spent under {runner.PROMPT_VERSION} so far ${spent:.2f}; "
           f"this run's new calls estimated ${est:.2f}; budget ${a.budget:.2f}")
+    if a.estimate_only:
+        return 0
     if est and not a.offline and spent + est > a.budget:
         sys.exit("over budget: stopping before any call")
 
@@ -113,15 +139,23 @@ def main() -> int:
         for i in items:
             prov, r = reqs[m][i["id"]]
             try:
-                resp, _ = recorder.complete(prov, r)
+                resp, _ = recorder.complete(prov, r, salt)
                 err = None
-            except Exception as e:   # a provider error is an INVALID reply, recorded with its reason
+            except Exception as e:
+                if client_side(e):
+                    # an account limit, quota, rate limit or bad request says nothing about the model: abort and
+                    # write nothing, rather than score it as the model's failure (PB-DEC 046)
+                    sys.exit(f"{m} {i['id']}: client-side error, run not written: {str(e)[:400]}")
+                # a server-side failure that survived the retries is an INVALID reply (methodology §5)
                 resp, err = None, f"{type(e).__name__}: {str(e)[:160]}"
             rows.append(runs.response_row(i, texts[i["id"]], m, resp, err, a.batch))
         meta = {"run_date": a.run_date, "split": a.split, "labeled_only": a.labeled_only, "model": m,
                 "params": PARAMS, "mode": "batch" if a.batch else "direct", "prompt": runner.PROMPT_VERSION,
                 "prompt_hash": runner.prompt_hash(), "inputs_sha": ds, "items": len(rows)}
-        run_id = f"{a.run_date}_{a.split}_{m}_{runner.prompt_hash()[:6]}_{'batch' if a.batch else 'direct'}"
+        if a.sample:   # the repeat run is its own run, never confused with the main one (methodology §7)
+            meta["repeat_sample"] = a.sample
+        run_id = f"{a.run_date}_{a.split}_{m}_{runner.prompt_hash()[:6]}_{'batch' if a.batch else 'direct'}" + \
+            (f"_repeat{a.sample}" if a.sample else "")
         state = runs.write_once(out_root / run_id, meta, rows)
         cls = {k: sum(1 for r in rows if r["class"] == k) for k in ("ANSWER", "ABSTAIN", "INVALID")}
         usd = sum(r["cost_usd"] for r in rows)

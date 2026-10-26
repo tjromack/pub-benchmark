@@ -53,8 +53,13 @@ def load_env(path: Path = ROOT / ".env") -> None:
             os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
 
 
-def request_key(provider: str, request: dict) -> str:
+def request_key(provider: str, request: dict, salt: str = "") -> str:
+    """The cache key. A salt makes a deliberate second sample of an identical request (the repeat run, methodology
+    §7) a different key; it's never sent to the API. Without a salt the key is unchanged, so every response recorded
+    before salts existed still replays (PB-DEC 046)."""
     body = {"provider": provider, "request": request}
+    if salt:
+        body["salt"] = salt
     return hashlib.sha256(json.dumps(body, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
 
 
@@ -169,11 +174,11 @@ class Recorder:
     def _path(self, key: str) -> Path:
         return self.cache_dir / key[:2] / f"{key}.json"
 
-    def has(self, provider: str, request: dict) -> bool:
-        return self._path(request_key(provider, request)).exists()
+    def has(self, provider: str, request: dict, salt: str = "") -> bool:
+        return self._path(request_key(provider, request, salt)).exists()
 
-    def complete(self, provider: str, request: dict) -> tuple[dict, str]:
-        key = request_key(provider, request)
+    def complete(self, provider: str, request: dict, salt: str = "") -> tuple[dict, str]:
+        key = request_key(provider, request, salt)
         p = self._path(key)
         if p.exists():
             self.hits += 1
@@ -184,16 +189,18 @@ class Recorder:
             self.providers[provider] = PROVIDERS[provider]()
         response = self.providers[provider].complete(request)
         self.calls += 1
-        self.record(provider, request, response)
+        self.record(provider, request, response, salt)
         return response, key
 
-    def record(self, provider: str, request: dict, response: dict) -> None:
+    def record(self, provider: str, request: dict, response: dict, salt: str = "") -> None:
         """Store a response obtained elsewhere (a Message Batches result) exactly as the direct path would."""
-        p = self._path(request_key(provider, request))
+        p = self._path(request_key(provider, request, salt))
         p.parent.mkdir(parents=True, exist_ok=True)
         tmp = p.with_suffix(".part")
-        tmp.write_text(json.dumps({"provider": provider, "request": request, "response": response}, sort_keys=True,
-                                  ensure_ascii=False, indent=1), encoding="utf-8")
+        body = {"provider": provider, "request": request, "response": response}
+        if salt:
+            body["salt"] = salt
+        tmp.write_text(json.dumps(body, sort_keys=True, ensure_ascii=False, indent=1), encoding="utf-8")
         os.replace(tmp, p)
 
 

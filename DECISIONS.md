@@ -806,3 +806,26 @@ beneficial, incorporate that"). It revises PB-DEC 034 and 038 on the leaderboard
   estimate would cross a cap stops before any call.
 - **Alternative rejected:** waiting for the audit before running anything. That would cost more for Argon after Dec 1
   and gain nothing, since the runs don't depend on the key.
+
+## PB-DEC 046 — Two runner bugs found by the first scored runs: replayed repeats, and account errors scored as INVALID (2026-10-26)
+**Status:** Decided. Both were fixed before anything was committed or published. The affected run directories were
+deleted, never published.
+
+- **Bug 1, a repeat that replayed.** The 41-item repeat run sends requests byte-identical to the main run's, so the
+  recorder, keyed by request hash, replayed the main run's answers: "model calls 0, replayed 123". No money was
+  spent, but there was no repeat.
+  - **Fix:** a *salt* in the cache key (`repeat-41`), never sent to the API. Unsalted keys are unchanged, so every
+    existing recording still replays (tested).
+  - The repeat's identity carries `repeat_sample`, and replay reads it back.
+- **Bug 2, a spend limit scored as the model's failure.** The real repeat hit Trevor's Anthropic monthly usage limit
+  partway through: "You have reached your specified API usage limits. You will regain access on 2026-11-01 at 00:00
+  UTC." The runner recorded each failed call as an INVALID reply: Sonnet and Haiku 41/41, Fable 3/41. Scored, that
+  would have counted an account limit as model failures.
+  - **Fix:** any client-side error (4xx from either provider, or an exhausted quota) aborts the run and writes
+    nothing. Only a server-side failure that survives the retries is INVALID, as methodology §5 defines it (tested).
+- **State after the fixes:**
+  - The main Claude runs (203 items each, batch, $30.48 actual) are complete and valid, made before the limit.
+  - The Claude repeat waits for Anthropic access: the limit raised by Trevor, or the reset on Nov 1.
+  - The Gemini runs are unaffected.
+- **M8 Anthropic spend so far:** $30.48 (main), plus about $13.94 for the part of Fable's repeat that ran before the
+  limit. Those responses are recorded and will be replayed, not repaid, when the repeat reruns.
