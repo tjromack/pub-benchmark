@@ -29,6 +29,21 @@ def anthropic_request(item: dict, model: str) -> dict:
             "messages": [{"role": "user", "content": f"Question: {item['question']['text']}"}]}
 
 
+def google_request(item: dict, model: str) -> dict:
+    return {"model": model, "body": {
+        "systemInstruction": {"parts": [{"text": SYSTEM}]},
+        "contents": [{"role": "user", "parts": [{"text": f"Question: {item['question']['text']}"}]}],
+        "generationConfig": {"maxOutputTokens": 4000, "responseMimeType": "application/json"}}}
+
+
+def request(item: dict, model: str) -> tuple[str, dict]:
+    if model.startswith("claude-"):
+        return "anthropic", anthropic_request(item, model)
+    if model.startswith("gemini-"):
+        return "google", google_request(item, model)
+    raise ValueError(f"no provider for {model}")
+
+
 def prediction(text: str | None) -> bool | None:
     m = re.search(r"\{.*\}", text or "", re.S)
     try:

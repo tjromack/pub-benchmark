@@ -758,3 +758,29 @@ code: $3.67 spent.
 - **Alternatives rejected:**
   - reusing Build 3's page (Google Fonts; built for the claude.ai viewer where labeling failed);
   - a ban-list of fields (an allow-list fails safe when a new field is added to items).
+
+## PB-DEC 044 — Google on the paid tier; two Gemini models join the leaderboard (2026-10-26)
+**Status:** Decided. Trevor funded the Gemini API with $35 ("if you think the additional gemini models are
+beneficial, incorporate that"). It revises PB-DEC 034 and 038 on the leaderboard.
+
+- **Why now:**
+  - On the free tier the jury managed 7–11 items a day, not 20: Gemini's 503 overload errors count against the
+    daily 20 (27 of them on Oct 24–26). That's about four more weeks.
+  - An Anthropic-only leaderboard was the build's weakest point for a reader.
+- **Checked, not assumed** (one minimal request each): `gemini-3.1-pro-preview`, refused on the free tier, now
+  answers; so do `gemini-4-argon` and `gemini-3.8-flash`. Responses report `serviceTier: standard`.
+- **Leaderboard adds `gemini-4-argon`** (Google's flagship) **and `gemini-3.8-flash`.**
+  - Neither is the juror (the juror is served as `gemini-3.6-flash`), so pin 5 holds without a flag.
+  - 3.8 Flash is a later model in the juror's family. That's disclosed beside its scores, not flagged as overlap:
+    it made no labels.
+  - *Rejected:* `gemini-3.1-pro-preview` (Argon is the flagship above it, at a similar price).
+- **Cost tracking** (`pub_benchmark/spend.py`):
+  - Gemini responses are priced by served model and recorded date, from Google's table read 2026-10-23. Cached
+    prompt tokens are billed at the caching price, thinking tokens as output.
+  - Responses recorded on the free tier cost $0. Paid ones carry `"billing": "paid"` (`PB_GEMINI_BILLING=paid`) and
+    their date.
+  - Spend is reported by provider.
+- **Timing:** Argon's price doubles on Dec 1, 2026, and the Flash models' on Jan 1, 2027, so the scored run (M8)
+  should run in November. The table carries both prices, so a late run is still costed correctly.
+- **Pacing:** `PB_GEMINI_GAP_S=2` on the paid tier, read at construction.
+- **Budget:** Google, $35 prepaid. Estimated use: the jury about $5–7; the M8 Gemini runs about $22.

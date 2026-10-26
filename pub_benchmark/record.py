@@ -89,7 +89,7 @@ class GoogleProvider:
     # Requests are spaced so the per-minute token limit is never hit (prompts run 10k-60k tokens), and each attempt
     # is logged with its status and quota id (data/logs/gemini-attempts.jsonl) so the spend of the daily 20 can be
     # read back (PB-DEC 038).
-    GAP_S = 15.0
+    GAP_S = 15.0   # overridden by PB_GEMINI_GAP_S at construction (the paid tier takes 2; PB-DEC 044)
     MAX_429 = 3
     ATTEMPTS = Path(__file__).resolve().parents[1] / "data" / "logs" / "gemini-attempts.jsonl"
 
@@ -105,6 +105,8 @@ class GoogleProvider:
         truststore.inject_into_ssl()
         self._key = model_from_env("GOOGLE_API_KEY")
         self._last = 0.0
+        # read here, not at import: .env is loaded after this module is imported
+        self.GAP_S = float(os.environ.get("PB_GEMINI_GAP_S") or self.GAP_S)
 
     def complete(self, request: dict) -> dict:
         import urllib.error
@@ -141,9 +143,14 @@ class GoogleProvider:
                 raise RuntimeError(f"Gemini {e.code}: {body[:300]}") from None
         cand = (d.get("candidates") or [{}])[0]
         text = "".join(p.get("text", "") for p in (cand.get("content") or {}).get("parts", []) if not p.get("thought"))
-        return {"model": d.get("modelVersion", request["model"]), "stop_reason": cand.get("finishReason"),
-                "text": text, "usage": d.get("usageMetadata", {}),
-                "latency_ms": round((time.perf_counter() - t) * 1000, 1)}
+        rec = {"model": d.get("modelVersion", request["model"]), "stop_reason": cand.get("finishReason"),
+               "text": text, "usage": d.get("usageMetadata", {}),
+               "latency_ms": round((time.perf_counter() - t) * 1000, 1),
+               "recorded_at": time.strftime("%Y-%m-%d")}
+        # the project moved to the paid tier on 2026-10-26 (PB-DEC 044); free-tier responses carry no stamp
+        if os.environ.get("PB_GEMINI_BILLING") == "paid":
+            rec["billing"] = "paid"
+        return rec
 
 
 PROVIDERS = {"anthropic": AnthropicProvider, "google": GoogleProvider}

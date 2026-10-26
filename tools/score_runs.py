@@ -21,7 +21,7 @@ from pub_benchmark import baseline, runner  # noqa: E402
 from pub_benchmark.corpus import load_corpora  # noqa: E402
 from pub_benchmark.record import Recorder, load_env, model_from_env  # noqa: E402
 from pub_benchmark.score import RESAMPLES, SEED, join, score, spancheck_check  # noqa: E402
-from pub_benchmark.spend import cost  # noqa: E402
+from pub_benchmark.spend import response_cost  # noqa: E402
 from pub_benchmark.validate import load  # noqa: E402
 
 DOMAINS = ("finance", "medicare")
@@ -93,8 +93,9 @@ def main() -> int:
         for m in models:
             rows, usd = [], 0.0
             for i in sorted(pool, key=lambda i: i["id"]):
-                resp, _ = recorder.complete("anthropic", baseline.anthropic_request(i, m))
-                usd += cost(m, resp.get("usage", {}), batch=False)
+                prov, req = baseline.request(i, m)
+                resp, _ = recorder.complete(prov, req)
+                usd += response_cost(prov, m, resp)
                 rows.append({"answerable": i["label"]["answerable"], "paired": bool(i["pair"]),
                              "predicted": baseline.prediction(resp.get("text"))})
             r = baseline.score(rows)["all"]

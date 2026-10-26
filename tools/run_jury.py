@@ -24,7 +24,7 @@ sys.path.insert(0, str(ROOT))
 from pub_benchmark import jury  # noqa: E402
 from pub_benchmark.corpus import load_corpora  # noqa: E402
 from pub_benchmark.record import QuotaExhausted, Recorder, load_env, model_from_env, run_batch  # noqa: E402
-from pub_benchmark.spend import cost  # noqa: E402
+from pub_benchmark.spend import cost, response_cost  # noqa: E402
 from pub_benchmark.validate import load, validate  # noqa: E402
 
 BUDGET_USD = 30.0          # Trevor's M3 cap (PB-DEC 036, approved 2026-10-22)
@@ -249,19 +249,23 @@ def run() -> int:
     spent = jury_spend(recorder.cache_dir)
     report(jurors, spent, data)
     print(f"{len(labeled)} labeled ({dict(outcomes)}); {len(problems)} not labeled; spend this run's items "
-          f"${spent:.2f}; model calls {recorder.calls}, replayed {recorder.hits}; {len(errs)} validation problems")
+          f"${spent['anthropic']:.2f} Anthropic + ${spent['google']:.2f} Google; model calls {recorder.calls}, replayed "
+          f"{recorder.hits}; {len(errs)} validation problems")
     for p in (problems + errs)[:15]:
         print("  ", p)
     return 1 if errs else 0
 
 
-def jury_spend(cache_dir: Path) -> float:
-    """Every recorded jury response (pilot, batch, re-asks), at the rate it was billed."""
-    total = 0.0
+def jury_spend(cache_dir: Path) -> dict:
+    """Every recorded jury response (pilot, batch, re-asks), at the rate it was billed, by provider."""
+    total = {"anthropic": 0.0, "google": 0.0}
     for p in sorted(cache_dir.glob("*/*.json")):
         r = json.loads(p.read_text(encoding="utf-8"))
-        if r["provider"] == "anthropic" and r["request"].get("system") == jury.SYSTEM:
-            total += cost(r["request"]["model"], r["response"]["usage"], batch=bool(r["response"].get("batch")))
+        req = r["request"]
+        system = req.get("system") if r["provider"] == "anthropic" else \
+            req.get("body", {}).get("systemInstruction", {}).get("parts", [{}])[0].get("text")
+        if system == jury.SYSTEM:
+            total[r["provider"]] += response_cost(r["provider"], req["model"], r["response"])
     return total
 
 
@@ -282,9 +286,10 @@ def report(jurors, spent, data):
          "item's construction label or its drafter. A verdict records the model that served it.",
          (f"- **Items judged by both jurors: {len(judged)}.** They gave the same state on {agree} "
           f"({agree / len(judged):.0%}).") if judged else "- No items judged by both jurors yet.",
-         f"- **Waiting for a verdict: {len(waiting)}** (the Gemini free tier allows 20 calls a day; PB-DEC 037).",
-         f"- Anthropic spend on the jury so far, every recorded call at the rate it was billed: **${spent:.2f}** "
-         f"(budget ${BUDGET_USD:.0f}). Gemini runs on the free tier: $0.", "", "## Item states", "",
+         f"- **Waiting for a verdict: {len(waiting)}.**",
+         f"- Spend on the jury so far, every recorded call at the rate it was billed: Anthropic "
+         f"**${spent['anthropic']:.2f}** (budget ${BUDGET_USD:.0f}); Google **${spent['google']:.2f}** (free tier "
+         "until 2026-10-26, paid since; PB-DEC 037, 044).", "", "## Item states", "",
          "| Domain | State | Items |", "|---|---|---|"]
     for (dom, s), n in sorted(st.items()):
         L.append(f"| {dom} | {s} | {n} |")

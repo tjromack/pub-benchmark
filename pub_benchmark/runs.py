@@ -15,7 +15,7 @@ import json
 from pathlib import Path
 
 from . import runner
-from .spend import cost
+from .spend import response_cost
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -57,7 +57,7 @@ def response_row(item: dict, texts: dict, model: str, resp: dict | None, error: 
         "item_id": item["id"], "domain": item["domain"],
         "model": model, "served_model": served, "class": c.cls, "invalid_why": c.why, "answer": c.answer,
         "citations": c.citations, "usage": usage,
-        "cost_usd": round(cost(model, usage, batch), 6) if resp else 0.0,
+        "cost_usd": round(response_cost(provider_of(model), model, {**resp, "batch": batch}), 6) if resp else 0.0,
         "latency_ms": None if batch else latency, "batch": batch,
     }
 

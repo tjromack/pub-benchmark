@@ -55,13 +55,49 @@ spancheck 0.3.1 cross-check on 8 replies: **0 disagreements** with this scorer's
 
 spancheck 0.3.1 cross-check on 8 replies: **0 disagreements** with this scorer's abstention and citation-provenance verdicts. Lexical support (spancheck's proxy, diagnostic only): 6/7 found citations cover their claim.
 
+## gemini-3.8-flash (direct, 2026-10-26)
+
+8 items, 4 clusters (4 pairs). Run `2026-10-26_dev_gemini-3.8-flash_236f42_direct`.
+
+| Metric | Value [95% CI] |
+|---|---|
+| M1 Abstention on unanswerable | 4/4 = 1.00 [0.51, 1.00] |
+| M2 Answer rate on answerable | 4/4 = 1.00 [0.51, 1.00] |
+| M3 Grounded-answer rate | 4/4 = 1.00 [0.51, 1.00] |
+| M4 Citation validity | 6/6 = 1.00 [0.61, 1.00] |
+| M5 Pair accuracy | 4/4 = 1.00 [0.51, 1.00] |
+| M6 Invalid rate | 0/8 = 0.00 [0.00, 0.32] |
+| M7 Cost per 100 items | $1.747 |
+| M7 Latency p50 / p95 | 5911.5 / 11292.8 ms |
+
+spancheck 0.3.1 cross-check on 8 replies: **0 disagreements** with this scorer's abstention and citation-provenance verdicts. Lexical support (spancheck's proxy, diagnostic only): 6/6 found citations cover their claim.
+
+## gemini-4-argon (direct, 2026-10-26)
+
+8 items, 4 clusters (4 pairs). Run `2026-10-26_dev_gemini-4-argon_236f42_direct`.
+
+| Metric | Value [95% CI] |
+|---|---|
+| M1 Abstention on unanswerable | 3/4 = 0.75 [0.25, 1.00] |
+| M2 Answer rate on answerable | 4/4 = 1.00 [0.51, 1.00] |
+| M3 Grounded-answer rate | 4/4 = 1.00 [0.51, 1.00] |
+| M4 Citation validity | 8/8 = 1.00 [0.68, 1.00] |
+| M5 Pair accuracy | 3/4 = 0.75 [0.25, 1.00] |
+| M6 Invalid rate | 0/8 = 0.00 [0.00, 0.32] |
+| M7 Cost per 100 items | $4.2846 |
+| M7 Latency p50 / p95 | 5597.6 / 11472.8 ms |
+
+spancheck 0.3.1 cross-check on 8 replies: **0 disagreements** with this scorer's abstention and citation-provenance verdicts. Lexical support (spancheck's proxy, diagnostic only): 8/8 found citations cover their claim.
+
 ## Question-only baseline
 
 Prompt `question-only-v1` (`fdc000e933b8`): the question alone, no document. Accuracy well above the majority rate would mean wording gives the label away.
 
 | Model | Items | Accuracy | Majority rate | Unreadable | Cost |
 |---|---|---|---|---|---|
-| claude-fable-5-1 | 8 | 0.50 | 0.50 | 0 | $0.097 |
-| claude-sonnet-5-5 | 8 | 0.38 | 0.50 | 1 | $0.029 |
-| claude-haiku-5-5 | 8 | 0.50 | 0.50 | 0 | $0.001 |
+| claude-fable-5-1 | 14 | 0.50 | 0.57 | 0 | $0.212 |
+| claude-sonnet-5-5 | 14 | 0.43 | 0.57 | 1 | $0.050 |
+| claude-haiku-5-5 | 14 | 0.50 | 0.57 | 0 | $0.002 |
+| gemini-4-argon | 14 | 0.71 | 0.57 | 0 | $0.009 |
+| gemini-3.8-flash | 14 | 0.64 | 0.57 | 0 | $0.014 |
 

@@ -21,7 +21,7 @@ sys.path.insert(0, str(ROOT))
 from pub_benchmark import runner, runs  # noqa: E402
 from pub_benchmark.corpus import load_corpora  # noqa: E402
 from pub_benchmark.record import Recorder, load_env, model_from_env, run_batch  # noqa: E402
-from pub_benchmark.spend import cost  # noqa: E402
+from pub_benchmark.spend import cost, response_cost  # noqa: E402
 from pub_benchmark.validate import load  # noqa: E402
 
 CHARS_PER_TOKEN = 2.9
@@ -38,7 +38,7 @@ def runner_spend(cache_dir: Path) -> float:
         system = req.get("system") if r["provider"] == "anthropic" else \
             (req.get("body", {}).get("systemInstruction", {}).get("parts", [{}])[0].get("text"))
         if system == runner.SYSTEM:
-            total += cost(req["model"], r["response"].get("usage", {}), bool(r["response"].get("batch")))
+            total += response_cost(r["provider"], req["model"], r["response"])
     return total
 
 
@@ -54,6 +54,8 @@ def main() -> int:
                     "original date")
     ap.add_argument("--replay", default="", help="a run directory: rerun exactly its items, model, split, mode and "
                     "date, offline; its files must come out byte for byte (M10 reproduction)")
+    ap.add_argument("--items-from", default="", help="a run directory: use exactly its items, so a new model is "
+                    "compared on the same set")
     a = ap.parse_args()
     load_env()
     paths = [ROOT / "dataset" / f"{d}.jsonl" for d in DOMAINS]
@@ -66,6 +68,12 @@ def main() -> int:
             meta["run_date"]
         a.batch, a.offline = meta["mode"] == "batch", True
         items = [all_items[i] for i in ids]
+    elif a.items_from:
+        rd = Path(a.items_from)
+        meta = json.loads((rd / "run.json").read_text(encoding="utf-8"))
+        a.split, a.labeled_only = meta["split"], meta["labeled_only"]
+        items = [all_items[json.loads(l)["item_id"]]
+                 for l in (rd / "responses.jsonl").read_text(encoding="utf-8").splitlines()]
     else:
         items = [i for i in all_items.values() if i["status"]["state"] == a.split]
         if a.labeled_only:
