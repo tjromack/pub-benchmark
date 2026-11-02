@@ -1,8 +1,8 @@
 {
- "tag": "data-2026-10-26",
- "asset": "pub-benchmark-data-2026-10-26.tar.gz",
- "sha256": "d260b1d8493075da2e23a63b0141793e8cf31b1d0e1111b3e9561db8c7a7364a",
- "bytes": 130839420,
+ "tag": "data-2026-11-02",
+ "asset": "pub-benchmark-data-2026-11-02.tar.gz",
+ "sha256": "099b269b22b6206e58f139d397c232e536668c3fa3822a326165666f7f92ebbf",
+ "bytes": 168427927,
  "contents": {
   "data/finance": {
    "digest": "4d377e1e91ca83701dabae629eefa93c2e1dcba70040f779e2f85e2f86fbf78e",
@@ -13,8 +13,8 @@
    "files": 151
   },
   "data/model-cache": {
-   "digest": "09b165e490e6f4c608a48d8e1c9f195f612e22e1122f5ddfbabc9dfa44390d3b",
-   "files": 869
+   "digest": "44c572310f410a212dcb08c759811b4840046232d24f80dde704713cbc6fa61e",
+   "files": 3104
   },
   "data/runs": {
    "digest": "508f0d00b4b35e3065ea35f0d0183f55b0268b1677bbe7c5298007f2b7494f2e",
