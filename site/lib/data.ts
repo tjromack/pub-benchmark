@@ -51,9 +51,13 @@ export type Run = {
   flags: string[];
 };
 
+export type Version = { version: string; key: string; date: string };
+
 export type Results = {
   published: Run[];
   dev: Run[];
+  version: Version | null;
+  prior_versions: Version[];
   metrics: { id: string; name: string }[];
   intervals: string;
   missing_providers: string[];

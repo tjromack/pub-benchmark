@@ -142,8 +142,10 @@ Decisions already settled: `DECISIONS.md` PB-DEC 001–011. OPEN: 012–014.
 - [x] Main runs, key v1.0's 203 items: Fable 5.1, Sonnet 5.5, Haiku 5.5 (batch, $30.48); Gemini 4 Argon, Gemini 3.8
       Flash (direct, $8.68)
 - [x] Repeat runs (41 seeded items, direct, timed): Gemini 4 Argon and Gemini 3.8 Flash ($2.71)
-- [ ] Repeat runs for the Claude models: blocked by the Anthropic monthly usage limit until 2026-11-01 (Fable 38/41
-      recorded); about $8 left with the question-only baseline
+- [x] Repeat runs for the Claude models (2026-11-02, 85 new calls; Fable's 38 earlier answers replayed)
+- [x] Question-only baseline recorded, unscored: 1,015 calls, $5.04
+- [x] Scoring and publishing refuse until the audit is complete; the site shows only what `results/index.json` names
+      (PB-DEC 047). 21 mutants
 - [ ] Trevor's blind audit (M7), then key v1.1, then scoring
 - [ ] Leaderboard models from env; scored run against the audited key; results v1 written, never overwritten
 - [ ] **Gate:** results committed after methodology and limitations (git order checked); per-metric CIs; overlap
@@ -169,7 +171,9 @@ Decisions already settled: `DECISIONS.md` PB-DEC 001–011. OPEN: 012–014.
 - [x] Clean-clone GitHub Action written (dormant until the repository is pushed)
 - [ ] Publish the release and run the Action on a fresh runner (needs the push: Trevor's call); badge
 - [ ] Rebuild the release whenever committed labels or runs change (the jury adds responses daily)
-- [ ] Scheduled re-run job: a new results version per run, prior versions kept visible
+- [x] Re-run job written, dormant until the push: a weekly check for new models that spends nothing, and a re-run a
+      person starts with a cap (PB-DEC 048). A new run per re-run; prior versions stay visible
+- [x] Next.js 16.4.4 clears the two PostCSS advisories (PB-DEC 047): `npm audit` 0, typecheck and build pass
 - [ ] **Gate:** a cold clone on a fresh runner reproduces every published number byte for byte, no key. **← stop**
 
 ## M11 — self-score, case study, launch write-up

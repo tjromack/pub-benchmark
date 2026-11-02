@@ -35,3 +35,20 @@ def test_client_side_errors_abort_a_run_and_server_side_ones_are_invalid():
     assert client_side(APIError(400)) and client_side(APIError(429)) and client_side(QuotaExhausted("x"))
     assert client_side(RuntimeError("Gemini 402: payment required"))
     assert not client_side(APIError(529)) and not client_side(RuntimeError("Gemini 503: overloaded"))
+
+
+def test_new_model_detection_reports_only_unseen_ids():
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+    from check_new_models import new_ids
+    known = {"anthropic": ["claude-a"], "google": ["gemini-a"]}
+    assert new_ids(known, {"anthropic": ["claude-a", "claude-b"], "google": ["gemini-a"]}) == ["claude-b"]
+    assert new_ids(known, known) == []
+
+
+def test_a_salt_gives_a_repeat_its_own_key_and_no_salt_changes_nothing():
+    from pub_benchmark.record import request_key
+    req = {"model": "m", "max_tokens": 1}
+    assert request_key("anthropic", req, "repeat-41") != request_key("anthropic", req)
+    assert request_key("anthropic", req, "") == request_key("anthropic", req)

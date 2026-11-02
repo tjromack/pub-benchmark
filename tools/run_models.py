@@ -63,6 +63,8 @@ def main() -> int:
     ap.add_argument("--batch", action="store_true")
     ap.add_argument("--offline", action="store_true")
     ap.add_argument("--budget", type=float, default=5.0, help="USD cap on this prompt's runs (PB-DEC 036)")
+    ap.add_argument("--new-spend-cap", type=float, default=None, help="USD cap on this run's new calls alone, instead "
+                    "of --budget, for a re-run (PB-DEC 048)")
     ap.add_argument("--run-date", default=date.today().isoformat(), help="part of the run id; replay with the "
                     "original date")
     ap.add_argument("--replay", default="", help="a run directory: rerun exactly its items, model, split, mode and "
@@ -125,7 +127,8 @@ def main() -> int:
           f"this run's new calls estimated ${est:.2f}; budget ${a.budget:.2f}")
     if a.estimate_only:
         return 0
-    if est and not a.offline and spent + est > a.budget:
+    over = est > a.new_spend_cap if a.new_spend_cap is not None else spent + est > a.budget
+    if est and not a.offline and over:
         sys.exit("over budget: stopping before any call")
 
     ds = runs.inputs_sha(items)

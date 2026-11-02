@@ -26,6 +26,8 @@ N = 50
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--key", required=True)
+    ap.add_argument("--n", type=int, default=N, help="the sample size: 50, or 40 if the first-five projection was over "
+                    "4 hours and Trevor chose the cut before labeling further (PB-DEC 032)")
     a = ap.parse_args()
     kdir = ROOT / "key" / a.key
     paths = sorted(kdir.glob("*.jsonl"))
@@ -44,11 +46,14 @@ def main() -> int:
         proj = statistics.median(first5) * N / 3600
         L += [f"- First {len(first5)} items: median {statistics.median(first5):.0f} s each; projected {proj:.1f} h "
               f"for all {N} (PB-DEC 032: over 4 h, the sample may be cut to 40 before labeling further)."]
-    if len(labels) < N:
-        L += [f"- **In progress: {len(labels)} of {N} saved.** No rate is reported until the sample is complete.", ""]
+    if len(labels) < a.n:
+        L += [f"- **In progress: {len(labels)} of {a.n} saved.** No rate is reported until the sample is complete.", ""]
     else:
         r = audit.agreement(labels, items)
         ov = r["evidence_overlap"]
+        (ROOT / "audit" / a.key / "complete.json").write_text(json.dumps(
+            {"key": a.key, "key_sha": sha, "n": r["n"], "agree": r["agree"], "rate": r["rate"],
+             "ci": list(r["ci"])}, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
         L += [f"- **Agreement with the key: {r['agree']}/{r['n']} = {r['rate']:.2f}, 95% Wilson interval "
               f"[{r['ci'][0]:.2f}, {r['ci'][1]:.2f}].** This is the key's measured error rate: about "
               f"{1 - r['rate']:.0%} of its labels disagree with a blind human reading.",

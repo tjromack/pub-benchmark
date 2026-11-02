@@ -85,6 +85,8 @@ multi-model jury elsewhere, and the key's error rate is measured by one blind hu
   wasn't copied), every mutant looks killed. `tools/mutation_check.py` now refuses to report unless the baseline
   passes (M7: a site test added at M9 had silently voided part of a "13/13").
 - **Appending long markdown to a file through a bash heredoc failed** with a quoting error (M0). Use the Edit tool.
+- **Don't pipe tests into `tail` when the next command depends on them.** The pipe hides pytest's exit code (M8: a
+  commit went in with a failing test). Write to a log, then check `$?`.
 - **Gemini's free tier is 20 requests per model per day,** and its 429 carries a `retryDelay` of hours. Read the
   quota details in the 429 body before tuning any retry loop (M3: the first loop would have slept 11 hours).
 - **A model alias isn't a model id.** `gemini-3.5-flash` was served by `gemini-3.6-flash`. Record the served id (the

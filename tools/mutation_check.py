@@ -47,6 +47,18 @@ MUTANTS = [
      '"question": item["question"]["text"],', '"question": item["question"]["text"], "label": item.get("label"),'),
     ("the audit guide includes the worked examples", "tools/audit_server.py",
      r'(?=^### Unanswerable kinds)', r'(?=^## 4\.)'),
+    ("saved labels count as a complete audit", "pub_benchmark/audit.py",
+     '.glob("*/complete.json")', '.glob("*/*.json")'),
+    ("the scored split is scored before the audit", "tools/score_runs.py",
+     "if not audit.complete(ROOT):", "if False:"),
+    ("results publish before the audit", "tools/publish_results.py",
+     "if not audit.complete(ROOT):", "if False:"),
+    ("an account error scored as the model's failure", "tools/run_models.py",
+     "return status is not None and 400 <= status < 500", "return False"),
+    ("a repeat run replays the main run", "pub_benchmark/record.py",
+     'body = {"provider": provider, "request": request}\n    if salt:', 'body = {"provider": provider, "request": request}\n    if False:'),
+    ("stability counts items only one run has", "pub_benchmark/score.py",
+     'both = [r for r in repeat if r["item_id"] in first]', "both = repeat"),
 ]
 
 

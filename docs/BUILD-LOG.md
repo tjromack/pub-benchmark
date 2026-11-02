@@ -20,6 +20,8 @@ Entry template: **What happened · Decisions · Learnings · What broke (+ fix) 
 | M10 · tooling (early) | `c85a64b` (approved) | fresh clone, no `.env`, keys blank: every artifact reproduced byte for byte in 4 m 16 s; release 124 MB | runs depended on the key; the jury report depended on the run that wrote it |
 | M9 · viewer | `173a527` (approved) | static Next.js export: leaderboard, 241 item pages, methodology; fresh clone reproduces and builds it | nothing broke; a public item browser and a blind audit pull against each other |
 | M7 · audit page (early) | `9228979` (approved) | allow-list payloads; live server scanned for all 241 ids; 15/15 mutants with a baseline | three blindness leaks through structure: ids, question author, the guide's own examples |
+| M6 · key frozen | `e56edc5` | key v1.0: 203 items (finance 78, Medicare 125), sha256 `a26cdc32…` | the freeze emptied the audit rehearsal's candidate pool |
+| M8 · runs (scoring waits for the audit) | this entry | 5 models × 203 items, 41-item repeats, baseline recorded; Anthropic $54.54, Google $11.68 for M8 | an account limit was scored as the models' failure; the next export would have published unaudited runs |
 
 ---
 
@@ -637,3 +639,44 @@ Entry template: **What happened · Decisions · Learnings · What broke (+ fix) 
 - **Trevor:** the blind audit (steps sent). Anthropic access returns Nov 1, or sooner if he raises the limit.
 - Then: the Claude repeat and the baseline (about $8); a release rebuild; scoring against key v1.0, then v1.1 with
   the audit's corrections; results v1; the site.
+
+---
+
+## 2026-11-02 — M8's runs finished; publishing guarded before the audit
+
+### What happened
+- Anthropic access came back. Trevor asked whether anything could go ahead without the blind audit. Everything that
+  reads no labels could, so it did, and the audit stays the one thing left in front of scoring.
+- **Claude repeat runs:** 41 seeded items, direct, timed. Fable $16.16, Sonnet $3.00, Haiku $0.15. 85 new calls; the
+  38 Fable answers recorded before the limit hit replayed rather than being paid for again. No unreadable replies.
+- **Question-only baseline:** recorded for all five models, unscored: 1,015 calls, $5.04 (Claude $4.75, Gemini
+  $0.29). Recording reads no labels and prints only spend.
+- **M8 spend:** Anthropic $54.54 against the $70 cap; Google $11.68 for M8, inside the $35 balance.
+- **Guards before results (PB-DEC 047):** see below. Then a new-model check and a manual re-run job (PB-DEC 048),
+  dormant until the push. Next.js 16 cleared the two advisories PB-DEC 042 had deferred.
+
+### Decisions
+- PB-DEC 047: publishing is an explicit act, and scoring waits for the audit.
+- PB-DEC 048: a schedule that only looks, and a re-run a person starts with a cap.
+
+### Learnings
+- **"Runs exist" had quietly come to mean "results exist".** `export_site.py` scored everything in `results/runs/`.
+  The next export, including the reproduction's own site-data step, would have put unaudited scores on the site,
+  repeat runs included. Nothing had leaked only because no export had run since the runs were written.
+- **Guards need tests at the tool, not only at the helper.** `audit.complete` was tested, but deleting the check
+  from `score_runs.py` or `publish_results.py` would have passed the suite. Each tool now has a test that it stops.
+- **A new mutant found a gap straight away.** The stability test never gave the repeat an item the main run lacked,
+  so "only items in both" went unproved. 21/21 after adding one.
+- **Direct repeats cost far more per item than batches:** Fable's 41 direct calls cost $16.16, against $24.90 for
+  203 in the batch. Latency is what that buys.
+
+### What broke and the fix
+- A patch script written through a heredoc turned a `\n` escape in a mutant into a real line break, a syntax error
+  caught on the next run. This is the banked gotcha, again; fixed with the Edit tool.
+- The first salt mutant matched two places in `record.py`, and the check correctly refused it as stale. It now
+  targets `request_key` only.
+
+### Open / next
+- **Trevor:** the blind audit. First five items, then the timing check, then the rest.
+- Then: `score_audit.py`, agreement on the methodology page, key v1.1 from any disagreements (no tool yet), scoring,
+  `publish_results.py`, export, site. The push, the release upload and the first CI run are Trevor's call. Then M11.

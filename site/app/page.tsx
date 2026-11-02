@@ -71,7 +71,15 @@ export default function Home() {
           written first, and results follow them (<Link href="/methodology/">methodology</Link>).
         </div>
       ) : (
-        <Runs runs={r.published} />
+        <>
+          {r.version && (
+            <p className="small">
+              Results {r.version.version}, scored against key {r.version.key}, published {r.version.date}.
+              {r.prior_versions.length > 0 && ` Earlier versions: ${r.prior_versions.map((v) => `${v.version} (key ${v.key}, ${v.date})`).join("; ")}.`}
+            </p>
+          )}
+          <Runs runs={r.published} />
+        </>
       )}
 
       {r.missing_providers.length > 0 && (

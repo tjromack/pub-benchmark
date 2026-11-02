@@ -1,0 +1,85 @@
+# New models (M10, PB-DEC 048). Dormant until the repository is pushed, and untested until then.
+# The weekly schedule only looks: it lists the providers' models and opens an issue when one is new. It spends nothing.
+# A re-run spends money, so a person starts it, naming the model and a cap. It writes a new run, never overwriting one
+# (pin 8), and opens a pull request. Publishing stays a separate step (tools/publish_results.py).
+name: new-models
+
+on:
+  schedule:
+    - cron: "0 12 * * 1"
+  workflow_dispatch:
+    inputs:
+      models:
+        description: "Model ids to run, comma-separated (never a model that already has a run: the recorder would replay it)"
+        required: true
+      cap_usd:
+        description: "Stop before any call if this run's estimate is above this many dollars"
+        required: true
+        default: "30"
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  detect:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: uv sync --frozen
+      - name: List new models and open an issue
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          new=$(uv run --frozen python tools/check_new_models.py)
+          if [ -n "$new" ]; then
+            gh issue create --title "New models to consider for the benchmark" --body "$new"
+          fi
+
+  rerun:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: uv sync --frozen
+      - name: Download and verify the data release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: uv run --frozen python tools/fetch_release.py
+      - name: Run (Claude through batches; a new run, never an overwrite)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          PB_GEMINI_BILLING: paid
+          PB_GEMINI_GAP_S: "2"
+        run: >
+          uv run --frozen python tools/run_models.py --split scored --batch
+          --models "${{ inputs.models }}" --new-spend-cap "${{ inputs.cap_usd }}"
+      - name: Keep the new responses for the next data release
+        uses: actions/upload-artifact@v4
+        with:
+          name: model-cache
+          path: data/model-cache
+      - name: Open a pull request with the new run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch="rerun-${{ github.run_id }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add results
+          git commit -m "New run: ${{ inputs.models }}"
+          git push origin "$branch"
+          gh pr create --fill --body "New run for ${{ inputs.models }}. Before merging: rebuild the data release with the model-cache artifact. Publishing is a separate step."

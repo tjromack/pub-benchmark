@@ -168,6 +168,14 @@ def score(rows: list[dict], pair_of: dict[str, str | None], seed: int = SEED, re
             "seed": seed, "resamples": resamples}
 
 
+def stability(main: list[dict], repeat: list[dict]) -> dict:
+    """Decision agreement between a model's main run and its repeat, on the items in both (methodology §7)."""
+    first = {r["item_id"]: r["class"] for r in main}
+    both = [r for r in repeat if r["item_id"] in first]
+    same = sum(1 for r in both if r["class"] == first[r["item_id"]])
+    return {"n": len(both), "same": same}
+
+
 # ---- spancheck cross-check ----
 
 def spancheck_check(rows: list[dict], texts: dict[str, dict[str, str]]) -> dict:

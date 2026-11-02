@@ -1,0 +1,13 @@
+{
+ "inputs_sha": "0bc6497bbe2d",
+ "items": 41,
+ "labeled_only": false,
+ "mode": "direct",
+ "model": "claude-fable-5-1",
+ "params": {},
+ "prompt": "answer-v1",
+ "prompt_hash": "236f427b91c9",
+ "repeat_sample": 41,
+ "run_date": "2026-11-02",
+ "split": "scored"
+}

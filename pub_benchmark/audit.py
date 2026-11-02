@@ -113,6 +113,12 @@ def check_label(sub: dict, texts: dict[str, str]) -> dict:
             "seconds": round(float(secs), 1) if isinstance(secs, (int, float)) else None}
 
 
+def complete(root: Path) -> bool:
+    """Has a blind audit finished? tools/score_audit.py writes audit/<key>/complete.json only when the whole sample
+    is saved. Scoring the scored split and publishing both refuse until then (PB-DEC 047)."""
+    return any((root / "audit").glob("*/complete.json"))
+
+
 def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
     if not n:
         return 0.0, 1.0

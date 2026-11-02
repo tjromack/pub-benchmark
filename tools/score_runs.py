@@ -17,10 +17,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from pub_benchmark import baseline, runner  # noqa: E402
+from pub_benchmark import audit, baseline, runner  # noqa: E402
 from pub_benchmark.corpus import load_corpora  # noqa: E402
 from pub_benchmark.record import Recorder, load_env, model_from_env  # noqa: E402
-from pub_benchmark.score import RESAMPLES, SEED, join, score, spancheck_check  # noqa: E402
+from pub_benchmark.score import RESAMPLES, SEED, join, score, spancheck_check, stability  # noqa: E402
 from pub_benchmark.spend import response_cost  # noqa: E402
 from pub_benchmark.validate import load  # noqa: E402
 
@@ -35,14 +35,45 @@ def fmt(m) -> str:
     return f"{m.num}/{m.den} = {m.value:.2f} [{m.lo:.2f}, {m.hi:.2f}]"
 
 
+def record_baseline(split: str) -> int:
+    """The question-only calls for a split, recorded for later. Prints spend only: no labels are read, so this can
+    run before the audit."""
+    models = [m.strip() for m in model_from_env("PB_LEADERBOARD_MODELS").split(",") if m.strip()]
+    recorder = Recorder()
+    pool = sorted((i for d in DOMAINS for i in load(ROOT / "dataset" / f"{d}.jsonl") if i["status"]["state"] == split),
+                  key=lambda i: i["id"])
+    for m in models:
+        usd = 0.0
+        for i in pool:
+            prov, req = baseline.request(i, m)
+            resp, _ = recorder.complete(prov, req)
+            usd += response_cost(prov, m, resp)
+        print(f"{m}: {len(pool)} baseline calls recorded, ${usd:.2f}", flush=True)
+    print(f"model calls {recorder.calls}, replayed {recorder.hits}")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", default="dev", choices=["dev", "scored"])
     ap.add_argument("--baseline", action="store_true")
     ap.add_argument("--offline", action="store_true")
+    ap.add_argument("--key", help="the frozen key to score the scored split against, e.g. v1.1")
+    ap.add_argument("--record-baseline", action="store_true", help="make and record the question-only calls for the "
+                    "split, and score nothing")
     a = ap.parse_args()
     load_env()
-    items = {i["id"]: i for d in DOMAINS for i in load(ROOT / "dataset" / f"{d}.jsonl")}
+    if a.record_baseline:
+        return record_baseline(a.split)
+    if a.split == "scored":
+        # the scored split is never scored before the blind audit is complete (PB-DEC 047)
+        if not a.key:
+            sys.exit("--key is required for the scored split")
+        if not audit.complete(ROOT):
+            sys.exit("the blind audit isn't complete: the scored split can't be scored yet (tools/score_audit.py)")
+        items = {i["id"]: i for p in sorted((ROOT / "key" / a.key).glob("*.jsonl")) for i in load(p)}
+    else:
+        items = {i["id"]: i for d in DOMAINS for i in load(ROOT / "dataset" / f"{d}.jsonl")}
     corpora = load_corpora(ROOT)
     root = ROOT / "data" / "runs" / "dev" if a.split == "dev" else ROOT / "results" / "runs"
     pair_of = {k: (i["pair"] or {}).get("pair_id") for k, i in items.items()}
@@ -55,7 +86,19 @@ def main() -> int:
           f"Intervals: 95% cluster bootstrap (a pair is one cluster), {RESAMPLES:,} resamples, seed {SEED}, never "
           f"narrower than Wilson on the effective sample size (PB-DEC 039). "
           f"Prompt `{runner.PROMPT_VERSION}` (`{runner.prompt_hash()}`).", ""]
-    runs = sorted(p for p in root.glob("*/run.json"))
+    all_runs = sorted(p for p in root.glob("*/run.json"))
+    repeats = [p for p in all_runs if "repeat_sample" in json.loads(p.read_text(encoding="utf-8"))]
+    runs = [p for p in all_runs if p not in repeats]
+    read_rows = lambda rp: [json.loads(l) for l in (rp.parent / "responses.jsonl").read_text(encoding="utf-8").splitlines()]
+    if repeats:
+        L += ["## Repeat-run stability", "", "The same seeded items, asked again. Decision agreement per model "
+              "(methodology §7).", "", "| Model | Same decision |", "|---|---|"]
+        for rp in repeats:
+            m = json.loads(rp.read_text(encoding="utf-8"))["model"]
+            main = next(p for p in runs if json.loads(p.read_text(encoding="utf-8"))["model"] == m)
+            st = stability(read_rows(main), read_rows(rp))
+            L.append(f"| {m} | {st['same']}/{st['n']} |")
+        L.append("")
     for rp in runs:
         meta = json.loads(rp.read_text(encoding="utf-8"))
         rows = join([json.loads(l) for l in (rp.parent / "responses.jsonl").read_text(encoding="utf-8").splitlines()],
@@ -89,7 +132,10 @@ def main() -> int:
         L += ["## Question-only baseline", "",
               f"Prompt `{baseline.PROMPT_VERSION}` (`{baseline.prompt_hash()}`): the question alone, no document. "
               "Accuracy well above the majority rate would mean wording gives the label away.", "",
-              "| Model | Items | Accuracy | Majority rate | Unreadable | Cost |", "|---|---|---|---|---|---|"]
+              "Pairs can't leak this way (their questions differ only in the document named), so the unpaired items "
+              "are the real test.", "",
+              "| Model | Items | Accuracy | Majority rate | Unpaired items | Unpaired accuracy | Unpaired majority | "
+              "Unreadable | Cost |", "|---|---|---|---|---|---|---|---|---|"]
         for m in models:
             rows, usd = [], 0.0
             for i in sorted(pool, key=lambda i: i["id"]):
@@ -98,11 +144,14 @@ def main() -> int:
                 usd += response_cost(prov, m, resp)
                 rows.append({"answerable": i["label"]["answerable"], "paired": bool(i["pair"]),
                              "predicted": baseline.prediction(resp.get("text"))})
-            r = baseline.score(rows)["all"]
-            L.append(f"| {m} | {r['n']} | {r['accuracy']:.2f} | {r['majority_rate']:.2f} | {r['unreadable']} | "
-                     f"${usd:.3f} |")
+            sc = baseline.score(rows)
+            r, u = sc["all"], sc["unpaired"]
+            un = (u["n"], f"{u['accuracy']:.2f}", f"{u['majority_rate']:.2f}") if u else (0, "—", "—")
+            L.append(f"| {m} | {r['n']} | {r['accuracy']:.2f} | {r['majority_rate']:.2f} | {un[0]} | {un[1]} | {un[2]} | "
+                     f"{r['unreadable']} | ${usd:.3f} |")
         L.append("")
-    (ROOT / "docs" / f"{a.split}-scoring.md").write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")
+    name = f"results-{a.key}.md" if a.split == "scored" else "dev-scoring.md"
+    (ROOT / "docs" / name).write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")
     print("\n".join(L))
     return 0
 

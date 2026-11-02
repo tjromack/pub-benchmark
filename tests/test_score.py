@@ -69,3 +69,10 @@ def test_spancheck_agrees_on_found_and_flags_a_disagreement():
     assert spancheck_check(rows, texts)["disagreements"] == []
     lying = [row("a", True, "ANSWER", [{**FAKE_CITE, "found": True}]), row("u", False, "ABSTAIN")]
     assert any("spancheck False" in d for d in spancheck_check(lying, texts)["disagreements"])
+
+
+def test_stability_compares_decisions_on_shared_items():
+    from pub_benchmark.score import stability
+    main = [row("a", True, "ANSWER"), row("b", False, "ABSTAIN"), row("c", False, "ABSTAIN")]
+    rep = [row("a", True, "ANSWER"), row("b", False, "ANSWER"), row("only-here", False, "ABSTAIN")]
+    assert stability(main, rep) == {"n": 2, "same": 1}

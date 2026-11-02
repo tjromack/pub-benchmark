@@ -829,3 +829,36 @@ deleted, never published.
   - The Gemini runs are unaffected.
 - **M8 Anthropic spend so far:** $30.48 (main), plus about $13.94 for the part of Fable's repeat that ran before the
   limit. Those responses are recorded and will be replayed, not repaid, when the repeat reruns.
+
+## PB-DEC 047 — Publishing is an explicit act, and scoring waits for the audit (2026-11-02)
+**Status:** Decided. A guard against a flaw found before it did any harm.
+
+- **The flaw:** `export_site.py` scored and published everything in `results/runs/`. Once M8's runs existed, the next
+  export (including the reproduction's site-data step) would have scored them against the unaudited key and put them
+  on the site, repeat runs included. No export had run since the runs were written, so nothing leaked.
+- **Decision:**
+  - The site shows only the runs named in `results/index.json`, which only `tools/publish_results.py` writes.
+  - **Publishing** refuses unless the audit is complete and `docs/methodology.md` is committed with no pending change
+    (pin 7). Versions are appended and never replaced (pin 8). Repeat runs are never leaderboard entries.
+  - **Scoring the scored split** refuses unless the audit is complete, and takes a named key (`score_runs.py --key`).
+  - **"Complete"** means `audit/<key>/complete.json` exists, written by `score_audit.py` only when the whole sample
+    is saved. `--n 40` takes the cut PB-DEC 032 allows.
+- **Also:** `reproduce.py` replays the scored runs and byte-checks `results/` and `audit/`. Repeat runs produce a
+  stability table. The baseline report adds unpaired accuracy, since pairs can't leak through wording. The baseline
+  can be recorded before the audit (`--record-baseline`), because that reads no labels and prints only spend.
+- **Next.js 16.4.4:** clears the two PostCSS advisories recorded in PB-DEC 042 (`npm audit`: 0 vulnerabilities);
+  typecheck and build pass.
+
+## PB-DEC 048 — New models: a schedule that only looks, and a re-run a person starts (2026-11-02)
+**Status:** Decided at M10. Dormant and untested until the repository is pushed (Trevor's call).
+
+- **`.github/workflows/rerun.yml`:**
+  - The weekly schedule runs `tools/check_new_models.py` (free model-list calls, tested locally) and opens an issue
+    when a model isn't in `release/known-models.json`.
+  - A re-run is manual, naming the models and a spend cap (`--new-spend-cap`). It writes new run directories and
+    opens a pull request. The new responses go up as an artifact for the next data release. Publishing stays
+    separate.
+- **Alternative rejected:** a schedule that runs new models automatically. It would spend Trevor's money unattended,
+  on models nobody chose.
+- **Known limit:** a re-run of a model that already has a run would replay its recorded answers (PB-DEC 046). The
+  workflow is for new model ids; a same-model re-run needs a salt, to add when one is wanted.

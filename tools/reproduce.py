@@ -23,7 +23,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from build_release import MANIFEST, tree_digest  # noqa: E402
 
 PY = sys.executable
-CHECKED = ["corpus", "dataset", "docs", "key", "schemas", "tests", "site/data"]
+CHECKED = ["audit", "corpus", "dataset", "docs", "key", "results", "schemas", "tests", "site/data"]
 
 
 def steps() -> list[tuple[str, list[str]]]:
@@ -37,11 +37,17 @@ def steps() -> list[tuple[str, list[str]]]:
     for kdir in sorted((ROOT / "key").glob("*/index.json")):
         out.append((f"key {kdir.parent.name} (refreezes; must match)", [PY, "tools/freeze_key.py", "--version",
                                                                        kdir.parent.name]))
-    for run in sorted((ROOT / "data" / "runs").glob("*/*/run.json")):
+    runs = sorted((ROOT / "data" / "runs").glob("*/*/run.json")) + sorted((ROOT / "results" / "runs").glob("*/run.json"))
+    for run in runs:
         out.append((f"run {run.parent.name[:44]}", [PY, "tools/run_models.py", "--split", "dev", "--replay",
                                                     str(run.parent)]))
-    out += [("dev scoring + baseline", [PY, "tools/score_runs.py", "--split", "dev", "--baseline", "--offline"]),
-            ("site data", [PY, "tools/export_site.py"]),
+    out.append(("dev scoring + baseline", [PY, "tools/score_runs.py", "--split", "dev", "--baseline", "--offline"]))
+    index = ROOT / "results" / "index.json"
+    published = json.loads(index.read_text(encoding="utf-8"))["versions"] if index.exists() else []
+    for key in sorted({v["key"] for v in published}):
+        out.append((f"results against key {key}", [PY, "tools/score_runs.py", "--split", "scored", "--key", key,
+                                                   "--baseline", "--offline"]))
+    out += [("site data", [PY, "tools/export_site.py"]),
             ("tests", [PY, "-m", "pytest", "-q", "-p", "no:cacheprovider"])]
     return out
 

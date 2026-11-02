@@ -3,9 +3,8 @@
 **An open, versioned dataset and leaderboard for one question: when the answer isn't in the document, does the model
 say so?**
 
-> **Status:** Phase 0, scaffold only. No items, labels or results exist yet. The methodology, the labeling guide and
-> the item schema come first (M0), and no result is published before its methodology and limitations are
-> (`TODO.md`). Numbers below are `[TKTK]` until measured.
+> **Status:** Pre-release. The dataset and key v1.0 are frozen and the model runs are recorded, but nothing has been
+> scored or published: that waits for the blind audit (`TODO.md`). Numbers below are `[TKTK]` until measured.
 
 ## What it is
 

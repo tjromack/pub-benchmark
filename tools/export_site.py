@@ -85,10 +85,17 @@ def fmt(m) -> dict:
     return {"value": f"{m.value:.2f}", "interval": f"[{m.lo:.2f}, {m.hi:.2f}]", "detail": f"{m.num}/{m.den}"}
 
 
-def run_scores(root: Path, items: dict, dev: bool) -> list[dict]:
+def published_versions(root: Path) -> list[dict]:
+    p = root / "results" / "index.json"
+    return json.loads(p.read_text(encoding="utf-8"))["versions"] if p.exists() else []
+
+
+def run_scores(root: Path, items: dict, dev: bool, only: set | None = None) -> list[dict]:
     out = []
     pair_of = {k: (i["pair"] or {}).get("pair_id") for k, i in items.items()}
     for rp in sorted(root.glob("*/run.json")):
+        if only is not None and rp.parent.name not in only:
+            continue
         meta = json.loads(rp.read_text(encoding="utf-8"))
         rows = join([json.loads(l) for l in (rp.parent / "responses.jsonl").read_text(encoding="utf-8").splitlines()],
                     items)
@@ -122,9 +129,17 @@ def main() -> int:
     items = {i["id"]: i for d in DOMAINS for i in load(ROOT / "dataset" / f"{d}.jsonl")}
     recs = [item_record(i) for i in sorted(items.values(), key=lambda i: i["id"])]
     write("items.json", recs)
-    results = run_scores(ROOT / "results" / "runs", items, dev=False) if (ROOT / "results" / "runs").exists() else []
+    # Only what tools/publish_results.py named is shown: a run on disk isn't a published result (PB-DEC 047).
+    versions = published_versions(ROOT)
+    latest = versions[-1] if versions else None
+    results = []
+    if latest:
+        key_items = {i["id"]: i for p in sorted((ROOT / "key" / latest["key"]).glob("*.jsonl")) for i in load(p)}
+        results = run_scores(ROOT / "results" / "runs", key_items, dev=False, only=set(latest["runs"]))
     dev = run_scores(ROOT / "data" / "runs" / "dev", items, dev=True) if a.dev else []
     write("results.json", {"published": results, "dev": dev, "metrics": [{"id": k, "name": n} for k, n in METRICS],
+                           "version": None if not latest else {k: latest[k] for k in ("version", "key", "date")},
+                           "prior_versions": [{k: v[k] for k in ("version", "key", "date")} for v in versions[:-1]],
                            "intervals": f"95% cluster bootstrap, {RESAMPLES:,} resamples, seed {SEED}, never "
                                         "narrower than Wilson on the effective sample size",
                            "missing_providers": MISSING})

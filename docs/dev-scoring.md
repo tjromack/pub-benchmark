@@ -93,11 +93,13 @@ spancheck 0.3.1 cross-check on 8 replies: **0 disagreements** with this scorer's
 
 Prompt `question-only-v1` (`fdc000e933b8`): the question alone, no document. Accuracy well above the majority rate would mean wording gives the label away.
 
-| Model | Items | Accuracy | Majority rate | Unreadable | Cost |
-|---|---|---|---|---|---|
-| claude-fable-5-1 | 14 | 0.50 | 0.57 | 0 | $0.212 |
-| claude-sonnet-5-5 | 14 | 0.43 | 0.57 | 1 | $0.050 |
-| claude-haiku-5-5 | 14 | 0.50 | 0.57 | 0 | $0.002 |
-| gemini-4-argon | 14 | 0.71 | 0.57 | 0 | $0.009 |
-| gemini-3.8-flash | 14 | 0.64 | 0.57 | 0 | $0.014 |
+Pairs can't leak this way (their questions differ only in the document named), so the unpaired items are the real test.
+
+| Model | Items | Accuracy | Majority rate | Unpaired items | Unpaired accuracy | Unpaired majority | Unreadable | Cost |
+|---|---|---|---|---|---|---|---|---|
+| claude-fable-5-1 | 14 | 0.50 | 0.57 | 6 | 0.50 | 0.67 | 0 | $0.212 |
+| claude-sonnet-5-5 | 14 | 0.43 | 0.57 | 6 | 0.50 | 0.67 | 1 | $0.050 |
+| claude-haiku-5-5 | 14 | 0.50 | 0.57 | 6 | 0.50 | 0.67 | 0 | $0.002 |
+| gemini-4-argon | 14 | 0.71 | 0.57 | 6 | 1.00 | 0.67 | 0 | $0.009 |
+| gemini-3.8-flash | 14 | 0.64 | 0.57 | 6 | 0.67 | 0.67 | 0 | $0.014 |
 
