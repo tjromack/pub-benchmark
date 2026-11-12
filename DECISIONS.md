@@ -862,3 +862,21 @@ deleted, never published.
   on models nobody chose.
 - **Known limit:** a re-run of a model that already has a run would replay its recorded answers (PB-DEC 046). The
   workflow is for new model ids; a same-model re-run needs a salt, to add when one is wanted.
+
+## PB-DEC 049 — The audit page's search, improved mid-audit (2026-11-11)
+**Status:** Decided. Trevor asked for it after labeling the first items.
+
+- **Change:** the search box moves between matches (▲/▼, Enter / Shift+Enter, an "n of N" counter) and highlights the
+  matched words. Matching is looser: words in any order, case, punctuation and accents ignored, word endings and one
+  typo in a word of 5+ letters forgiven, `"quotes"` for an exact phrase. When no sentence has every word, the
+  sentences with the most are shown, and the page says so.
+- **Why it doesn't touch blindness:** the search runs in the browser over the document text the page already has.
+  It reads nothing new from the server and ranks nothing by a model. `blind_view` and `assert_blind` are unchanged.
+- **Why mid-audit is acceptable:** the sample, the labels saved so far and the scoring are unchanged. A better search
+  changes how quickly an absence is confirmed, not what counts as one. Labels saved before and after it are pooled.
+  The per-item seconds after the change aren't comparable with those before, and are used only for the time
+  projection, already made.
+- **Alternatives rejected:** model-ranked passages (that would be model assistance, which Build 3 measured at 0/99
+  overrides); synonym lists (each one is a judgment about what counts as the same thing, made by whoever writes it).
+- **Tested:** `tests/test_audit_search.py` runs the matcher through node (8 cases, including that a short word doesn't
+  match inside longer ones).

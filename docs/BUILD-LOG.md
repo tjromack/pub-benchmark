@@ -680,3 +680,26 @@ Entry template: **What happened · Decisions · Learnings · What broke (+ fix) 
 - **Trevor:** the blind audit. First five items, then the timing check, then the rest.
 - Then: `score_audit.py`, agreement on the methodology page, key v1.1 from any disagreements (no tool yet), scoring,
   `publish_results.py`, export, site. The push, the release upload and the first CI run are Trevor's call. Then M11.
+
+---
+
+## 2026-11-09 to 2026-11-11 — the audit under way; the search box rebuilt
+
+### What happened
+- Trevor started the blind audit. After five items he asked whether they were correct. **Not answered, on purpose:**
+  only mechanics were checked (the right sample positions, the key hash, evidence spans that resolve against the
+  documents). Telling him "these match" would be the suggestion effect Build 3 measured.
+- He asked whether a model could do the audit. No: the key was made by models, and the audit is the only check on
+  mistakes the jurors share. Projected time from the first five: about 2 hours at the mean (a not-answerable item
+  took about 10 minutes, the rest under 1), under the 4-hour line, so no cut to 40.
+- After more items, he asked for a search that moves between matches and matches loosely. Built in the page
+  (PB-DEC 049): no new data reaches the browser.
+
+### Learnings
+- **The slow part of a blind audit is proving an absence.** Answerable items took under a minute; a not-answerable
+  one took ten. Faster search for absence is the lever that keeps the human in the loop without assisting the label.
+- **A labeler asking "am I right?" mid-audit is the moment blindness is most at risk.** The answer has to be about
+  the tool, never the labels.
+
+### Open / next
+- **Trevor:** the rest of the audit. Then everything listed in the previous entry.

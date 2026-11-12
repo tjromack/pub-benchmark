@@ -8,10 +8,10 @@
 /* Self-contained and local (CLAUDE.md: labeling never happens in the artifact viewer). System fonts, no requests
    beyond this server. */
 :root { --bg:#f7f6f2; --sheet:#fff; --ink:#1d2128; --muted:#5d6470; --line:#dcdad3; --sel:#fbeeb8; --hit:#dbe7fb;
-  --focus:#1f4fa3; --a:#2f6b4f; --n:#a3322a; --f:#8a6a1f;
+  --focus:#1f4fa3; --mark:#b9d3ff; --a:#2f6b4f; --n:#a3322a; --f:#8a6a1f;
   --serif: Georgia, "Times New Roman", serif; --sans: system-ui, "Segoe UI", Arial, sans-serif; }
 @media (prefers-color-scheme: dark) { :root { --bg:#15171b; --sheet:#1d2025; --ink:#e6e4de; --muted:#a2a7b0;
-  --line:#33373e; --sel:#5a4a12; --hit:#22324c; --focus:#8fb2ee; --a:#7fc6a2; --n:#ec8f86; --f:#d9b75e; } }
+  --line:#33373e; --sel:#5a4a12; --hit:#22324c; --focus:#8fb2ee; --mark:#2d4f8a; --a:#7fc6a2; --n:#ec8f86; --f:#d9b75e; } }
 * { box-sizing: border-box }
 body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 var(--sans); padding:0 16px 40px }
 .wrap { max-width: 980px; margin: 0 auto; display: grid; gap: 12px }
@@ -21,11 +21,14 @@ header { position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 1
 .small { font-size:.85rem; color:var(--muted) }
 .card { background:var(--sheet); border:1px solid var(--line); border-radius:8px; padding:14px 16px }
 .q { font-family:var(--serif); font-size:1.2rem; font-weight:600; line-height:1.45 }
-.doc { background:var(--sheet); border:1px solid var(--line); border-radius:8px; padding:16px 18px; height:56vh; overflow-y:auto;
+.doc { position:relative; background:var(--sheet); border:1px solid var(--line); border-radius:8px; padding:16px 18px; height:56vh; overflow-y:auto;
   font-family:var(--serif); line-height:1.65; white-space:pre-wrap; overflow-wrap:anywhere }
 .doc h3 { font-family:var(--sans); font-size:.95rem; margin:4px 0 10px; color:var(--muted); white-space:normal }
 .s { cursor:pointer; border-radius:2px } .s:hover { background:var(--hit) } .s.sel, .s.sel:hover { background:var(--sel) }
 .s.hit { box-shadow: inset 0 -3px var(--focus) }
+.s.cur { outline: 2px solid var(--focus); outline-offset: 1px }
+mark { background: var(--mark); color: inherit; border-radius: 2px }
+.find { display:flex; flex:1 1 360px; gap:6px; align-items:center } .find button { padding:5px 9px }
 button { font:inherit; padding:7px 12px; border-radius:6px; border:1px solid var(--line); background:var(--sheet); color:var(--ink); cursor:pointer }
 button.on { outline: 3px solid var(--focus) }
 button.a { color:var(--a) } button.n { color:var(--n) } button.f { color:var(--f) }
@@ -43,7 +46,7 @@ textarea { width:100%; min-height:2.6em }
     <div class="row">
       <strong>Blind audit</strong>
       <span class="small" id="progress"></span>
-      <span class="small">Keys: <b>A</b> answerable · <b>N</b> not answerable · <b>I</b> implausible · <b>M</b> malformed · <b>Enter</b> in search: next match</span>
+      <span class="small">Keys: <b>A</b> answerable · <b>N</b> not answerable · <b>I</b> implausible · <b>M</b> malformed · <b>/</b> search</span>
     </div>
     <div class="bar"><i id="bar"></i></div>
   </header>
@@ -54,10 +57,17 @@ textarea { width:100%; min-height:2.6em }
   </div>
 
   <div class="row">
-    <input id="find" placeholder="Search the document" style="flex:1 1 260px">
+    <div class="find">
+      <input id="find" placeholder="Search the document" style="flex:1 1 auto">
+      <button id="prev" type="button" title="Previous match (Shift+Enter)">▲</button>
+      <button id="next" type="button" title="Next match (Enter)">▼</button>
+    </div>
     <span class="small" id="findn"></span>
     <button id="guidebtn" type="button">Definitions</button>
   </div>
+  <div class="small">Words in any order; case, punctuation, word endings (reimburse / reimbursement) and one typo in a
+    longer word are forgiven. <b>"Quotes"</b> for an exact phrase. <b>Enter</b> / <b>Shift+Enter</b>: next / previous
+    match · <b>Esc</b>: clear.</div>
   <div class="card guide" id="guide" hidden></div>
 
   <div class="doc" id="doc" aria-label="Document"></div>
@@ -77,7 +87,7 @@ textarea { width:100%; min-height:2.6em }
   <div class="card"><div class="small" style="margin-bottom:6px">All items (faded = saved). You can reopen any.</div><div class="pos" id="positions"></div></div>
 </div>
 <script>
-let S = null, pos = 1, item = null, state = null, started = 0, sel = new Set(), hits = [], hitAt = -1;
+let S = null, pos = 1, item = null, state = null, started = 0, sel = new Set(), hits = [], hitAt = -1, index = null, findNote = "";
 const $ = (id) => document.getElementById(id);
 
 async function boot() {
@@ -101,6 +111,7 @@ function renderPositions() {
 async function open(p) {
   pos = p; item = await (await fetch(`/api/item/${p}`)).json();
   state = null; sel = new Set(); $("note").value = ""; $("msg").textContent = ""; $("find").value = ""; $("findn").textContent = "";
+  hits = []; hitAt = -1; index = null;
   document.querySelectorAll("[data-state]").forEach((b) => b.classList.remove("on"));
   $("doctitle").textContent = item.title; $("question").textContent = item.question;
   const doc = $("doc"); doc.innerHTML = "";
@@ -109,7 +120,7 @@ async function open(p) {
     let at = 0;
     for (const [s, e] of part.sentences) {
       if (s > at) doc.appendChild(document.createTextNode(part.text.slice(at, s)));
-      const span = document.createElement("span"); span.className = "s"; span.textContent = part.text.slice(s, e);
+      const span = document.createElement("span"); span.className = "s"; span.textContent = span._t = part.text.slice(s, e);
       const key = `${part.part}:${s}:${e}`; span.dataset.key = key;
       span.onclick = () => { sel.has(key) ? sel.delete(key) : sel.add(key); span.classList.toggle("sel"); };
       doc.appendChild(span); at = e;
@@ -125,18 +136,110 @@ function setState(s) {
 }
 document.querySelectorAll("[data-state]").forEach((b) => (b.onclick = () => setState(b.dataset.state)));
 
-function find(q) {
-  document.querySelectorAll(".s.hit").forEach((x) => x.classList.remove("hit"));
-  hits = []; hitAt = -1;
-  if (!q || q.length < 2) { $("findn").textContent = ""; return; }
-  const ql = q.toLowerCase();
-  document.querySelectorAll(".s").forEach((x) => { if (x.textContent.toLowerCase().includes(ql)) { x.classList.add("hit"); hits.push(x); } });
-  $("findn").textContent = `${hits.length} sentence${hits.length === 1 ? "" : "s"}`;
-  jump();
+// --- matcher (pure; tested by tests/test_audit_search.py through node) ---
+// Search runs only over the document text already on the page: it reads nothing else and suggests no label.
+const TOK = /\d{1,3}(?:,\d{3})+|[\p{L}\p{N}]+/gu;
+const STOP = new Set("a an and are as at be by can do does for from has have how if in into is it its of on or that the their this to under was were what when where which who whether will with".split(" "));
+const fold = (w) => w.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/,/g, "");
+function stem(w) {
+  if (/^\d+$/.test(w)) return w;
+  let s = w.length > 5 ? w.replace(/(ational|ations|ation|ments|ment|ings|ing|ies|ied|ed|es|ly)$/, "") : w;
+  if (s.length > 3 && s.endsWith("s") && !s.endsWith("ss")) s = s.slice(0, -1);
+  return s;
 }
-function jump() { if (!hits.length) return; hitAt = (hitAt + 1) % hits.length; hits[hitAt].scrollIntoView({ block: "center" }); }
-$("find").addEventListener("input", (e) => find(e.target.value));
-$("find").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); jump(); } });
+function tokens(text) {   // [{s: stem, i, j}] with positions in the raw text; hyphenated words also as one joined stem
+  const out = [];
+  for (const m of text.matchAll(TOK)) out.push({ s: stem(fold(m[0])), i: m.index, j: m.index + m[0].length });
+  for (const m of text.matchAll(/[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)+/gu)) out.push({ s: stem(fold(m[0].replace(/-/g, ""))), i: m.index, j: m.index + m[0].length });
+  return out;
+}
+function oneEdit(a, b) {   // edit distance <= 1, counting a swap of neighbours as one edit
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0; while (i < a.length && i < b.length && a[i] === b[i]) i++;
+  if (a.length === b.length) return a.slice(i + 1) === b.slice(i + 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+  return a.length > b.length ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
+}
+function termMatch(q, t) {
+  if (q === t) return true;
+  if (Math.min(q.length, t.length) >= 4 && (t.startsWith(q) || q.startsWith(t))) return true;
+  return q.length >= 5 && t.length >= 5 && !/\d/.test(q) && oneEdit(q, t);
+}
+function parseQuery(q) {   // -> {words: [stem], phrases: [RegExp]}
+  const phrases = [], rest = q.replace(/"([^"]+)"?/g, (_, p) => {
+    const ws = p.match(TOK); if (ws) phrases.push(new RegExp(ws.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("\\W+"), "giu"));
+    return " ";
+  });
+  let words = (rest.match(TOK) || []).map(fold);
+  if (words.some((w) => !STOP.has(w))) words = words.filter((w) => !STOP.has(w));
+  return { words: [...new Set(words.map(stem))], phrases };
+}
+function search(sentences, q) {   // sentences: [text] -> {hits: [{n, ranges}], terms, best}
+  const { words, phrases } = parseQuery(q), terms = words.length + phrases.length;
+  if (!terms) return { hits: [], terms: 0, best: 0 };
+  const toks = sentences.map(tokens);
+  const vocab = new Set(toks.flatMap((ts) => ts.map((t) => t.s)));
+  const ok = words.map((w) => new Set([...vocab].filter((t) => termMatch(w, t))));
+  const scored = sentences.map((text, n) => {
+    const ranges = []; let score = 0;
+    for (const set of ok) {
+      const found = toks[n].filter((t) => set.has(t.s));
+      if (found.length) { score++; ranges.push(...found.map((t) => [t.i, t.j])); }
+    }
+    for (const re of phrases) {
+      const found = [...text.matchAll(re)];
+      if (found.length) { score++; ranges.push(...found.map((m) => [m.index, m.index + m[0].length])); }
+    }
+    return { n, score, ranges };
+  });
+  const best = Math.max(0, ...scored.map((x) => x.score));
+  return { hits: best ? scored.filter((x) => x.score === best) : [], terms, best };
+}
+// --- end matcher ---
+
+function paint(span, ranges) {   // the sentence's own text, with the matched words wrapped in <mark>
+  span.textContent = span._t;
+  if (!ranges) return;
+  const rs = ranges.slice().sort((a, b) => a[0] - b[0]), merged = [];
+  for (const r of rs) { const last = merged[merged.length - 1]; if (last && r[0] <= last[1]) last[1] = Math.max(last[1], r[1]); else merged.push(r.slice()); }
+  const nodes = []; let at = 0;
+  for (const [i, j] of merged) {
+    if (i > at) nodes.push(document.createTextNode(span._t.slice(at, i)));
+    const m = document.createElement("mark"); m.textContent = span._t.slice(i, j); nodes.push(m); at = j;
+  }
+  if (at < span._t.length) nodes.push(document.createTextNode(span._t.slice(at)));
+  span.replaceChildren(...nodes);
+}
+function clearFind() {
+  for (const h of hits) { h.classList.remove("hit", "cur"); paint(h); }
+  hits = []; hitAt = -1; $("findn").textContent = "";
+}
+function find(q) {
+  clearFind();
+  if (!q || q.trim().length < 2) return;
+  const spans = Array.from(document.querySelectorAll(".s"));
+  if (!index) index = spans.map((x) => x._t);
+  const r = search(index, q);
+  for (const h of r.hits) { spans[h.n].classList.add("hit"); paint(spans[h.n], h.ranges); hits.push(spans[h.n]); }
+  if (!hits.length) { $("findn").textContent = "no match"; return; }
+  findNote = r.best < r.terms ? ` · none has all ${r.terms} terms; these have ${r.best}` : "";
+  go(1);
+}
+function go(d) {
+  if (!hits.length) return;
+  if (hitAt >= 0) hits[hitAt].classList.remove("cur");
+  hitAt = (hitAt + d + hits.length) % hits.length;
+  const el = hits[hitAt], doc = $("doc"); el.classList.add("cur");
+  doc.scrollTop = el.offsetTop - doc.clientHeight / 2;   // scroll the document pane, not the page
+  $("findn").textContent = `${hitAt + 1} of ${hits.length} sentence${hits.length === 1 ? "" : "s"}${findNote}`;
+}
+let findTimer = 0;
+$("find").addEventListener("input", (e) => { clearTimeout(findTimer); findTimer = setTimeout(() => find(e.target.value), 150); });
+$("find").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") { e.preventDefault(); clearTimeout(findTimer); if (!hits.length) find(e.target.value); else go(e.shiftKey ? -1 : 1); }
+  if (e.key === "Escape") { e.target.value = ""; clearFind(); }
+});
+$("next").onclick = () => go(1);
+$("prev").onclick = () => go(-1);
 $("guidebtn").onclick = () => { $("guide").hidden = !$("guide").hidden; };
 
 document.addEventListener("keydown", (e) => {
