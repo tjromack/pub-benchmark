@@ -1,0 +1,16 @@
+{
+ "versions": [
+  {
+   "date": "2026-12-09",
+   "key": "v1.0",
+   "runs": [
+    "2026-10-26_scored_claude-fable-5-1_236f42_batch",
+    "2026-10-26_scored_claude-haiku-5-5_236f42_batch",
+    "2026-10-26_scored_claude-sonnet-5-5_236f42_batch",
+    "2026-10-26_scored_gemini-3.8-flash_236f42_direct",
+    "2026-10-26_scored_gemini-4-argon_236f42_direct"
+   ],
+   "version": "v1"
+  }
+ ]
+}

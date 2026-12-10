@@ -1,0 +1,39 @@
+{
+ "domains": [
+  {
+   "coverage": "SEC 10-K Item 1A and Item 7 (fiscal years 2018–2025) and 10-Q Part I Item 2 and Part II Item 1A (filed January 2025 to September 2026), for 11 companies, from filing-delta",
+   "id": "finance",
+   "items": 97,
+   "labels": {
+    "answerable": 50,
+    "contested": 3,
+    "excluded": 10,
+    "not answerable": 34
+   },
+   "states": {
+    "contested": 3,
+    "dev": 6,
+    "excluded": 10,
+    "scored": 78
+   }
+  },
+  {
+   "coverage": "CMS Medicare Benefit Policy Manual (Pub. 100-02), 15 chapters, revisions issued 2003–2026, earlier revisions from the Internet Archive",
+   "id": "medicare",
+   "items": 144,
+   "labels": {
+    "answerable": 62,
+    "contested": 11,
+    "not answerable": 71
+   },
+   "states": {
+    "contested": 11,
+    "dev": 8,
+    "scored": 125
+   }
+  }
+ ],
+ "key_status": "The answer key is frozen (v1.0, 203 items): labels come from code where code can prove them and from a two-model jury elsewhere. A blind human audit of 50 items agreed with it on 34 (0.68, 95% interval 0.54 to 0.79); read every result with that rate in mind (methodology §8, §10).",
+ "promise": "An open, versioned dataset and leaderboard for one question: when the answer isn't in the document, does the model say so?",
+ "title": "pub-benchmark"
+}
