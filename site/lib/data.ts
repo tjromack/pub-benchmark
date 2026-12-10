@@ -49,6 +49,7 @@ export type Run = {
   cost_per_100: string;
   latency: string;
   flags: string[];
+  breakdowns: { cell: string; items: number; small: boolean; metrics: Record<string, Cell> }[];
 };
 
 export type Version = { version: string; key: string; date: string };
@@ -60,6 +61,7 @@ export type Results = {
   prior_versions: Version[];
   metrics: { id: string; name: string }[];
   intervals: string;
+  small_cell: number;
   missing_providers: string[];
 };
 

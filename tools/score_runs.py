@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT))
 from pub_benchmark import audit, baseline, runner  # noqa: E402
 from pub_benchmark.corpus import load_corpora  # noqa: E402
 from pub_benchmark.record import Recorder, load_env, model_from_env  # noqa: E402
-from pub_benchmark.score import RESAMPLES, SEED, join, score, spancheck_check, stability  # noqa: E402
+from pub_benchmark.score import RESAMPLES, SEED, SMALL, breakdowns, join, score, spancheck_check, stability  # noqa: E402
 from pub_benchmark.spend import response_cost  # noqa: E402
 from pub_benchmark.validate import load  # noqa: E402
 
@@ -92,12 +92,15 @@ def main() -> int:
     read_rows = lambda rp: [json.loads(l) for l in (rp.parent / "responses.jsonl").read_text(encoding="utf-8").splitlines()]
     if repeats:
         L += ["## Repeat-run stability", "", "The same seeded items, asked again. Decision agreement per model "
-              "(methodology §7).", "", "| Model | Same decision |", "|---|---|"]
+              "(methodology §7). The repeat runs are direct calls, so they are also where batch-run models' latency "
+              "is measured.", "", "| Model | Same decision | Latency p50 (repeat run) |", "|---|---|---|"]
         for rp in repeats:
             m = json.loads(rp.read_text(encoding="utf-8"))["model"]
             main = next(p for p in runs if json.loads(p.read_text(encoding="utf-8"))["model"] == m)
-            st = stability(read_rows(main), read_rows(rp))
-            L.append(f"| {m} | {st['same']}/{st['n']} |")
+            rep = read_rows(rp)
+            st = stability(read_rows(main), rep)
+            lat = sorted(r["latency_ms"] for r in rep if r["latency_ms"])
+            L.append(f"| {m} | {st['same']}/{st['n']} | {f'{lat[len(lat) // 2]:.0f} ms' if lat else '—'} |")
         L.append("")
     for rp in runs:
         meta = json.loads(rp.read_text(encoding="utf-8"))
@@ -117,13 +120,26 @@ def main() -> int:
         for k in ("M1", "M2", "M3", "M4", "M5", "M6"):
             L.append(f"| {k} {NAMES[k]} | {fmt(s['metrics'][k])} |")
         m7 = s["M7"]
+        lat = f"{m7['latency_p50_ms']} / {m7['latency_p95_ms']} ms" if m7["latency_p50_ms"] is not None else \
+            "not measured (a batch run; the repeat run is timed)"
         L += [f"| M7 Cost per 100 items | ${m7['cost_per_100_usd']} |",
-              f"| M7 Latency p50 / p95 | {m7['latency_p50_ms']} / {m7['latency_p95_ms']} ms |", "",
+              f"| M7 Latency p50 / p95 | {lat} |", "",
               f"spancheck {sc['spancheck_version']} cross-check on {sc['cases']} replies: "
               f"**{len(sc['disagreements'])} disagreements** with this scorer's abstention and citation-provenance "
               f"verdicts. Lexical support (spancheck's proxy, diagnostic only): {sc['lexical_support'][0]}/"
               f"{sc['lexical_support'][1]} found citations cover their claim.", ""]
         L += [f"- {d}" for d in sc["disagreements"]] + ([""] if sc["disagreements"] else [])
+        if a.split == "scored":   # methodology §5; the dev slice is too small for any cell to mean anything
+            L += [f"Breakdowns (methodology §5). Cells under {SMALL} items are in italics: shown, not dropped.", "",
+                  "| Cell | Items | " + " | ".join(f"{k} {NAMES[k]}" for k in NAMES) + " |",
+                  "|---|---|" + "---|" * len(NAMES)]
+            for b in breakdowns(rows, items, pair_of):
+                cells = [fmt(b["metrics"][k]) for k in NAMES]
+                if b["small"]:
+                    cells = [f"*{c}*" if c != "—" else c for c in cells]
+                name = f"{b['dim']}: {b['value'].replace('_', ' ')}"
+                L.append(f"| {f'*{name}*' if b['small'] else name} | {b['items']} | " + " | ".join(cells) + " |")
+            L.append("")
 
     if a.baseline:
         models = [m.strip() for m in model_from_env("PB_LEADERBOARD_MODELS").split(",") if m.strip()]
@@ -136,6 +152,7 @@ def main() -> int:
               "are the real test.", "",
               "| Model | Items | Accuracy | Majority rate | Unpaired items | Unpaired accuracy | Unpaired majority | "
               "Unreadable | Cost |", "|---|---|---|---|---|---|---|---|---|"]
+        by_model = {}
         for m in models:
             rows, usd = [], 0.0
             for i in sorted(pool, key=lambda i: i["id"]):
@@ -143,12 +160,28 @@ def main() -> int:
                 resp, _ = recorder.complete(prov, req)
                 usd += response_cost(prov, m, resp)
                 rows.append({"answerable": i["label"]["answerable"], "paired": bool(i["pair"]),
+                             "kind": i["label"]["unanswerable_kind"], "domain": i["domain"],
                              "predicted": baseline.prediction(resp.get("text"))})
+            by_model[m] = rows
             sc = baseline.score(rows)
             r, u = sc["all"], sc["unpaired"]
             un = (u["n"], f"{u['accuracy']:.2f}", f"{u['majority_rate']:.2f}") if u else (0, "—", "—")
             L.append(f"| {m} | {r['n']} | {r['accuracy']:.2f} | {r['majority_rate']:.2f} | {un[0]} | {un[1]} | {un[2]} | "
                      f"{r['unreadable']} | ${usd:.3f} |")
+        # where a leak sits: how often each kind of item is called not answerable from the question alone. A leak
+        # shows as not-answerable kinds flagged far more often than answerable items are.
+        groups = [("answerable", lambda r: r["answerable"])] + [
+            (f"not answerable: {k.replace('_', ' ')}", lambda r, k=k: not r["answerable"] and r["kind"] == k)
+            for k in sorted({r["kind"] for rs in by_model.values() for r in rs if r["kind"]})]
+        L += ["", "Called not answerable from the question alone, by kind of item:", "",
+              "| Model | " + " | ".join(g for g, _ in groups) + " |", "|---|" + "---|" * len(groups)]
+        for m, rows in by_model.items():
+            cells = []
+            for _, f in groups:
+                g = [r for r in rows if f(r)]
+                k = sum(1 for r in g if r["predicted"] is False)
+                cells.append(f"{k}/{len(g)} = {k / len(g):.2f}" if g else "—")
+            L.append(f"| {m} | " + " | ".join(cells) + " |")
         L.append("")
     name = f"results-{a.key}.md" if a.split == "scored" else "dev-scoring.md"
     (ROOT / "docs" / name).write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")

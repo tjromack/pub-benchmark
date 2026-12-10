@@ -916,3 +916,20 @@ deleted, never published.
 - **Reported as:** blind agreement 0.68 [0.54, 0.79] (primary, unchanged); second look 16/16 key right (anchored,
   separate). The limitations (§10.1) say plainly that the anchored figure can't replace the blind one.
 - **Alternative rejected:** making v1.1 anyway, to show the protocol ran. The review file and this entry show it ran.
+
+## PB-DEC 052 — Results v1 publish with their defects stated (2026-12-09)
+**Status:** Decided by Trevor, after seeing the scores and before anything was published.
+
+- **What the scores showed:** a ceiling (four of five models at 0.99–1.00 on M1 to M5, intervals overlapping) and a
+  question-only leak (Gemini 4 Argon 0.74 against a 0.54 majority on unpaired items, sitting in the drafted
+  `undisclosed_detail` items).
+- **Decision:** publish results v1 against key v1.0 as measured, with three limitations added first (§10.13–15: the
+  ceiling, the leak, and the gap between the human audit's reading and the models'), committed before the results.
+- **Also, before publishing:** the breakdowns methodology §5 pre-registered (by domain, kind, label method, question
+  author; cells under 20 greyed) were never implemented. They now are, in the scoring report and on the site. The
+  site's provider note still said Gemini wasn't on the leaderboard, and its key status still said "being built"; both
+  are corrected. The question-only report gains a by-kind table, the source of §10.14's figures.
+- **Alternatives rejected:** holding for a harder v2 (weeks and new spend, and the audit would need redoing; the
+  defects are findings worth publishing); dropping the leaky `undisclosed_detail` items from v1 after seeing the
+  scores (choosing items after seeing results is what pin 7 exists to prevent; the breakdowns show those items
+  separately instead).

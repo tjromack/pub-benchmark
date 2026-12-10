@@ -250,6 +250,27 @@ Drafted now, before any result exists. Updated with measured values as they arri
 12. **Not advice.** Items ask what a document says. Nothing here says what it means for a security, a patient's care,
     a claim or a case.
 
+Added before results v1 published, from measured values (`docs/results-v1.0.md`, from
+`tools/score_runs.py --split scored --key v1.0 --baseline --offline`):
+
+13. **A ceiling at the top.** On key v1.0, Fable 5.1, Sonnet 5.5, Gemini 4 Argon and Gemini 3.8 Flash abstain on 96
+    or 97 of the 97 not-answerable items, and their intervals overlap on every metric from M1 to M5. The set separates
+    a smaller model (Haiku 5.5, M1 0.93 [0.86, 0.98]) from them, and can't order them. Every model made the same
+    decision on 41/41 repeated items, so run-to-run noise isn't hiding a difference either. Haiku's misses sit in the
+    constructed items (M1 29/34 on the `removed` kind), where a passage the previous version had is gone.
+14. **The question-only check found a leak, a dataset defect (§7).** With no document, Gemini 4 Argon's accuracy on
+    unpaired items is 0.74 against a majority rate of 0.54 (Fable 5.1: 0.68). The leak sits in the drafted
+    `undisclosed_detail` items: from the question alone, Argon calls 37 of 57 of them not answerable, against 15 of
+    106 answerable items (Fable 5.1: 20 of 57 against 3 of 106). These questions ask for a detail specific enough
+    that its absence can be guessed, or the model knows the public manual from training. On those items, M1 partly
+    measures that guess, not reading. The leak is smaller on constructed items (Argon: 10 of 34). The breakdowns by
+    kind show every metric for each kind.
+15. **The models read the not-answerable items as the jury did, and the human audit didn't.** The audit marked 15 of
+    20 sampled not-answerable items answerable (§8); the four larger models abstained on 96 or 97 of all 97. Either
+    the key is right and the items are subtle for a person working through 50 of them, or models and model jurors
+    share a reading a person doesn't. This data can't tell which. A second human audit, calibrated with worked
+    examples from outside the dataset, is the test.
+
 ## 11. What this document waits on
 
 - PB-DEC 012 (second domain): §2's document definition for that domain.

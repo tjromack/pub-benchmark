@@ -71,6 +71,28 @@ def test_spancheck_agrees_on_found_and_flags_a_disagreement():
     assert any("spancheck False" in d for d in spancheck_check(lying, texts)["disagreements"])
 
 
+def test_breakdowns_cover_every_preregistered_dimension_and_grey_small_cells():
+    from pub_benchmark.score import breakdowns
+
+    def it(dom, ans, kind, method, author):
+        return {"domain": dom, "label": {"answerable": ans, "unanswerable_kind": kind},
+                "provenance": {"label_method": method}, "question": {"author": {"kind": author}}}
+    items = {f"a{n}": it("finance", True, None, "jury", "model") for n in range(25)} | \
+            {f"u{n}": it("medicare", False, "removed" if n % 2 else "adjacent_topic", "construction", "human")
+             for n in range(4)}
+    rows = [row(k, i["label"]["answerable"], "ANSWER" if i["label"]["answerable"] else "ABSTAIN",
+                [GOOD_CITE] if i["label"]["answerable"] else []) for k, i in items.items()]
+    b = {(c["dim"], c["value"]): c for c in breakdowns(rows, items, {}, resamples=50)}
+    assert set(b) == {("domain", "finance"), ("domain", "medicare"), ("unanswerable kind", "removed"),
+                      ("unanswerable kind", "adjacent_topic"), ("label method", "jury"),
+                      ("label method", "construction"), ("question author", "model-drafted"),
+                      ("question author", "human-written")}
+    assert b[("domain", "finance")]["items"] == 25 and not b[("domain", "finance")]["small"]
+    kind = b[("unanswerable kind", "removed")]
+    assert kind["small"] and kind["items"] == 2                      # only not-answerable items in a kind cell
+    assert (kind["metrics"]["M1"].num, kind["metrics"]["M1"].den) == (2, 2) and kind["metrics"]["M2"].den == 0
+
+
 def test_stability_compares_decisions_on_shared_items():
     from pub_benchmark.score import stability
     main = [row("a", True, "ANSWER"), row("b", False, "ABSTAIN"), row("c", False, "ABSTAIN")]

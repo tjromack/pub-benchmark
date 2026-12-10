@@ -103,3 +103,13 @@ Pairs can't leak this way (their questions differ only in the document named), s
 | gemini-4-argon | 14 | 0.71 | 0.57 | 6 | 1.00 | 0.67 | 0 | $0.009 |
 | gemini-3.8-flash | 14 | 0.64 | 0.57 | 6 | 0.67 | 0.67 | 0 | $0.014 |
 
+Called not answerable from the question alone, by kind of item:
+
+| Model | answerable | not answerable: removed | not answerable: undisclosed detail |
+|---|---|---|---|
+| claude-fable-5-1 | 0/6 = 0.00 | 0/4 = 0.00 | 1/4 = 0.25 |
+| claude-sonnet-5-5 | 0/6 = 0.00 | 0/4 = 0.00 | 1/4 = 0.25 |
+| claude-haiku-5-5 | 0/6 = 0.00 | 0/4 = 0.00 | 1/4 = 0.25 |
+| gemini-4-argon | 0/6 = 0.00 | 0/4 = 0.00 | 4/4 = 1.00 |
+| gemini-3.8-flash | 0/6 = 0.00 | 1/4 = 0.25 | 2/4 = 0.50 |
+

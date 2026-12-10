@@ -168,6 +168,29 @@ def score(rows: list[dict], pair_of: dict[str, str | None], seed: int = SEED, re
             "seed": seed, "resamples": resamples}
 
 
+SMALL = 20   # methodology §5: a breakdown cell under this many items is shown greyed, never dropped
+
+
+def breakdowns(rows: list[dict], items: dict[str, dict], pair_of: dict[str, str | None],
+               resamples: int = RESAMPLES) -> list[dict]:
+    """Every metric by domain, by unanswerable kind, by label method and by question author (methodology §5). A kind
+    cell holds only not-answerable items, so only M1, M4 and M6 apply there; empty metrics come back with den 0."""
+    def author(i):
+        return "model-drafted" if i["question"]["author"]["kind"] == "model" else "human-written"
+    dims = [("domain", lambda i: i["domain"]),
+            ("unanswerable kind", lambda i: None if i["label"]["answerable"] else i["label"]["unanswerable_kind"]),
+            ("label method", lambda i: i["provenance"]["label_method"]),
+            ("question author", author)]
+    out = []
+    for dim, f in dims:
+        for value in sorted({f(items[r["item_id"]]) for r in rows} - {None}):
+            sub = [r for r in rows if f(items[r["item_id"]]) == value]
+            s = score(sub, pair_of, resamples=resamples)
+            out.append({"dim": dim, "value": value, "items": len(sub), "small": len(sub) < SMALL,
+                        "metrics": s["metrics"]})
+    return out
+
+
 def stability(main: list[dict], repeat: list[dict]) -> dict:
     """Decision agreement between a model's main run and its repeat, on the items in both (methodology §7)."""
     first = {r["item_id"]: r["class"] for r in main}

@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
-from pub_benchmark.score import RESAMPLES, SEED, join, score  # noqa: E402
+from pub_benchmark.score import RESAMPLES, SEED, SMALL, breakdowns, join, score  # noqa: E402
 from pub_benchmark.validate import load  # noqa: E402
 from run_jury import source_of  # noqa: E402
 
@@ -36,8 +36,9 @@ COVERAGE = {
                 "revisions from the Internet Archive",
 }
 MISSING = ["OpenAI models are not on the leaderboard: the account has no API credits (PB-DEC 034).",
-           "Gemini models are not on the leaderboard: the free tier allows 20 calls a day per model, and the only "
-           "free models are siblings of the Gemini juror (PB-DEC 038)."]
+           "The jurors that made the key (claude-opus-5-5, and gemini-3.5-flash, served as gemini-3.6-flash) are not "
+           "on the leaderboard, so no model is scored against labels it made (pin 5). Every leaderboard model comes "
+           "from the same provider as one juror; an exact-model overlap would be flagged beside its scores."]
 
 
 def write(name: str, obj) -> None:
@@ -110,7 +111,11 @@ def run_scores(root: Path, items: dict, dev: bool, only: set | None = None) -> l
                     "latency": "—" if s["M7"]["latency_p50_ms"] is None else
                     f"{s['M7']['latency_p50_ms'] / 1000:.1f} s / {s['M7']['latency_p95_ms'] / 1000:.1f} s",
                     "flags": ([f"juror on {juror_items} of these items"] if juror_items else []) +
-                             ([f"drafted {drafted} of these questions"] if drafted else [])})
+                             ([f"drafted {drafted} of these questions"] if drafted else []),
+                    "breakdowns": [] if dev else [
+                        {"cell": f"{b['dim']}: {b['value'].replace('_', ' ')}", "items": b["items"],
+                         "small": b["small"], "metrics": {k: fmt(b["metrics"][k]) for k, _ in METRICS}}
+                        for b in breakdowns(rows, items, pair_of)]})
     return out
 
 
@@ -142,7 +147,7 @@ def main() -> int:
                            "prior_versions": [{k: v[k] for k in ("version", "key", "date")} for v in versions[:-1]],
                            "intervals": f"95% cluster bootstrap, {RESAMPLES:,} resamples, seed {SEED}, never "
                                         "narrower than Wilson on the effective sample size",
-                           "missing_providers": MISSING})
+                           "small_cell": SMALL, "missing_providers": MISSING})
     states = Counter((r["domain"], r["state"]) for r in recs)
     labels = Counter((r["domain"], r["label"]) for r in recs)
     write("summary.json", {
@@ -152,8 +157,10 @@ def main() -> int:
         "domains": [{"id": d, "coverage": COVERAGE[d], "items": sum(1 for r in recs if r["domain"] == d),
                      "states": {s: n for (dd, s), n in sorted(states.items()) if dd == d},
                      "labels": {lab: n for (dd, lab), n in sorted(labels.items()) if dd == d}} for d in DOMAINS],
-        "key_status": "The answer key is being built: labels come from code where code can prove them and from a "
-                      "two-model jury elsewhere, and none is final until the key is frozen and audited (M6, M7).",
+        "key_status": "The answer key is frozen (v1.0, 203 items): labels come from code where code can prove them "
+                      "and from a two-model jury elsewhere. A blind human audit of 50 items agreed with it on 34 "
+                      "(0.68, 95% interval 0.54 to 0.79); read every result with that rate in mind (methodology §8, "
+                      "§10).",
     })
     md = (ROOT / "docs" / "methodology.md").read_text(encoding="utf-8")
     (OUT / "methodology.md").write_text(md, encoding="utf-8", newline="\n")
