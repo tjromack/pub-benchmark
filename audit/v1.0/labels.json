@@ -1,0 +1,1332 @@
+{
+ "1": {
+  "item_id": "pb-fin-1022",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 1,
+  "saved_at": "2026-11-09T13:38:47",
+  "seconds": 26.7,
+  "sentences": [
+   {
+    "char_end": 40620,
+    "char_start": 40275,
+    "part_id": "10K_1A",
+    "text": "The new, substantial tariff increases on imports to the United States from Canada and Mexico (in addition to China) announced on February 1, 2025, should they be implemented and sustained for an extended period of time, would have a significant adverse effect, including financial, on the overall automotive industry, Ford, and our supply chain."
+   }
+  ],
+  "state": "answerable"
+ },
+ "10": {
+  "item_id": "pb-fin-1002",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 10,
+  "saved_at": "2026-11-11T17:33:41",
+  "seconds": 253.6,
+  "sentences": [
+   {
+    "char_end": 106667,
+    "char_start": 106352,
+    "part_id": "10K_1A",
+    "text": "Any or all of these actions could adversely affect JPMorgan Chase’s financial condition and results of operations and could hurt its reputation, particularly if JPMorgan Chase pursues claims against a government obligor in a jurisdiction in which it has significant business relationships with clients or customers."
+   }
+  ],
+  "state": "answerable"
+ },
+ "11": {
+  "item_id": "pb-med-0044",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 11,
+  "saved_at": "2026-11-11T17:34:17",
+  "seconds": 36.4,
+  "sentences": [
+   {
+    "char_end": 20544,
+    "char_start": 20349,
+    "part_id": "body",
+    "text": "Covered diagnostic services to outpatients include the services of nurses, psychologists,\ntechnicians, drugs and biologicals necessary for diagnostic study, and the use of supplies\nand equipment."
+   },
+   {
+    "char_end": 21588,
+    "char_start": 21229,
+    "part_id": "body",
+    "text": "For services furnished on or after August 1, 2000, and before January 1, 2010, Medicare\nPart B makes payment for hospital or CAH diagnostic services furnished to outpatients,\nincluding drugs and biologicals required in the performance of the services (even if those\ndrugs or biologicals are self-administered), if those services meet the following\nconditions:"
+   },
+   {
+    "char_end": 24851,
+    "char_start": 24656,
+    "part_id": "body",
+    "text": "Covered diagnostic services to outpatients include the services of nurses, psychologists,\ntechnicians, drugs and biologicals necessary for diagnostic study, and the use of supplies\nand equipment."
+   },
+   {
+    "char_end": 25447,
+    "char_start": 25081,
+    "part_id": "body",
+    "text": "As specified at 42 CFR 410.28(a), for services furnished on or after January 1, 2010,\nMedicare Part B makes payment for hospital or CAH diagnostic services furnished to\noutpatients, including drugs and biologicals required in the performance of the services\n(even if those drugs or biologicals are self-administered), if those services meet the\nfollowing conditions:"
+   }
+  ],
+  "state": "answerable"
+ },
+ "12": {
+  "item_id": "pb-med-1019",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 12,
+  "saved_at": "2026-11-16T17:01:37",
+  "seconds": 17594.7,
+  "sentences": [
+   {
+    "char_end": 31876,
+    "char_start": 31719,
+    "part_id": "body",
+    "text": "The distinction of what is considered to be a “renal dialysis laboratory test” is a clinical decision determined\nby the ESRD patient’s ordering practitioner."
+   },
+   {
+    "char_end": 34574,
+    "char_start": 34180,
+    "part_id": "body",
+    "text": "When this occurs, the patient’s physician or practitioner should notify the independent\nlaboratory or the ESRD facility (with the appropriate clinical laboratory certification in accordance with the\nClinical Laboratory Improvement Amendments) that furnished the laboratory service that the test is not a\nrenal dialysis service, so that entity may bill Medicare separately using the AY modifier."
+   },
+   {
+    "char_end": 35249,
+    "char_start": 35040,
+    "part_id": "body",
+    "text": "Hospital outpatient clinical laboratories furnishing renal dialysis laboratory tests to ESRD patients for\nreasons other than the treatment of ESRD may submit a claim for separate payment using the AY modifier."
+   },
+   {
+    "char_end": 40945,
+    "char_start": 40700,
+    "part_id": "body",
+    "text": "Clinical diagnostic laboratory tests that comprise the AMCC (listed in Appendix A and B) could either be\nconsidered included in the composite payment rate or considered to be non-composite rate (that is,\nseparately billable) laboratory services."
+   },
+   {
+    "char_end": 103897,
+    "char_start": 103778,
+    "part_id": "body",
+    "text": "The alternative source, such as an independent diagnostic testing facility, must look to the\nESRD facility for payment."
+   },
+   {
+    "char_end": 104149,
+    "char_start": 103899,
+    "part_id": "body",
+    "text": "Doppler flow studies may be considered appropriate in the presence of signs or symptoms of possible failure\nof the ESRD patient’s vascular access site, and when the results are used in determining the clinical course\nof the treatment for the patient."
+   },
+   {
+    "char_end": 105316,
+    "char_start": 105150,
+    "part_id": "body",
+    "text": "This policy is applicable to claims from ESRD facilities and all other sources, such as independent\ndiagnostic testing facilities and hospital outpatient departments."
+   },
+   {
+    "char_end": 212910,
+    "char_start": 212780,
+    "part_id": "body",
+    "text": "After a patient is diagnosed as having ESRD, the physician should determine if the\npatient is suitable for kidney transplantation."
+   }
+  ],
+  "state": "answerable"
+ },
+ "13": {
+  "item_id": "pb-med-0099",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 13,
+  "saved_at": "2026-11-24T15:57:04",
+  "seconds": 162.3,
+  "sentences": [
+   {
+    "char_end": 127430,
+    "char_start": 127110,
+    "part_id": "body",
+    "text": "Care coordination services are RHC and FQHC services and include transitional care\nmanagement (TCM), chronic care management (CCM), principal care management\n(PCM), chronic pain management (CPM), general behavioral health integration (BHI),\nRemote Patient Monitoring (RPM), Remote Therapeutic Monitoring (RTM),\nCommunity"
+   },
+   {
+    "char_end": 135734,
+    "char_start": 135270,
+    "part_id": "body",
+    "text": "Effective January 1, 2018, RHCs and FQHCs are paid for general BHI services\nwhen a minimum of 20 minutes of qualifying general BHI services during a\ncalendar month is furnished to patients with one or more new or pre-existing\nbehavioral health or psychiatric conditions being treated by the RHC or FQHC\nprimary care practitioner, including substance use disorders, that, in the clinical\njudgment of the RHC or FQHC primary care practitioner, warrants BHI services."
+   },
+   {
+    "char_end": 135269,
+    "char_start": 135106,
+    "part_id": "body",
+    "text": "BHI is a team-based, collaborative approach to care that focuses on integrative\ntreatment of patients with primary care and mental or behavioral health conditions."
+   },
+   {
+    "char_end": 140824,
+    "char_start": 140358,
+    "part_id": "body",
+    "text": "CCM or general BHI services furnished between January 1, 2018, and December 31,\n2018, are paid at the average of the national non-facility PFS payment rate for CPT codes\n99490 (30 minutes or more of CCM services), 99487 (60 minutes or more of complex\nCCM services), and 99484 (20 minutes or more of general behavioral health integration\nservices), when general care management HCPCS code G0511 is on an RHC or FQHC\nclaim, either alone or with other payable services."
+   }
+  ],
+  "state": "answerable"
+ },
+ "14": {
+  "item_id": "pb-fin-1012",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 14,
+  "saved_at": "2026-11-24T16:01:16",
+  "seconds": 251.7,
+  "sentences": [
+   {
+    "char_end": 10938,
+    "char_start": 10787,
+    "part_id": "10K_1A",
+    "text": "Governments and others are also promoting research into new technologies to reduce the cost and increase the scalability of alternative energy sources."
+   },
+   {
+    "char_end": 11584,
+    "char_start": 11280,
+    "part_id": "10K_1A",
+    "text": "Our research projects focus on developing advanced biofuels and hydrogen, carbon capture and storage, breakthrough energy efficiency processes, advanced energy-saving materials, and other technologies in collaboration with our partners including Synthetic Genomics, FuelCell Energy and Global Thermostat."
+   },
+   {
+    "char_end": 11820,
+    "char_start": 11585,
+    "part_id": "10K_1A",
+    "text": "Our future results may depend in part on the success of our research efforts and on our ability to adapt and apply the strengths of our current business model to providing the energy products of the future in a cost-competitive manner."
+   }
+  ],
+  "state": "answerable"
+ },
+ "15": {
+  "item_id": "pb-med-0097",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 15,
+  "saved_at": "2026-11-24T16:19:25",
+  "seconds": 1088.7,
+  "sentences": [
+   {
+    "char_end": 59450,
+    "char_start": 59272,
+    "part_id": "body",
+    "text": "The current productivity standards require 4,200\nvisits per full-time equivalent physician and 2,100 visits per full-time equivalent non-\nphysician practitioner (NP, PA, or CNM)."
+   }
+  ],
+  "state": "answerable"
+ },
+ "16": {
+  "item_id": "pb-med-0092",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 16,
+  "saved_at": "2026-11-24T16:35:20",
+  "seconds": 954.6,
+  "sentences": [
+   {
+    "char_end": 45011,
+    "char_start": 44842,
+    "part_id": "body",
+    "text": "Payment for covered pneumococcal pneumonia, influenza virus, and hepatitis B vaccines\nprovided in the CORF setting is based on 95 percent of the average wholesale price."
+   },
+   {
+    "char_end": 44790,
+    "char_start": 44651,
+    "part_id": "body",
+    "text": "• Hepatitis B vaccine and its administration furnished to a beneficiary who is at\nhigh or intermediate risk of contracting hepatitis B; and"
+   },
+   {
+    "char_end": 44248,
+    "char_start": 44147,
+    "part_id": "body",
+    "text": "A CORF may provide pneumococcal pneumonia, influenza virus, and hepatitis B\nvaccines to its patients."
+   }
+  ],
+  "state": "answerable"
+ },
+ "17": {
+  "item_id": "pb-med-0084",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 17,
+  "saved_at": "2026-11-24T16:36:30",
+  "seconds": 70.2,
+  "sentences": [
+   {
+    "char_end": 121944,
+    "char_start": 121754,
+    "part_id": "body",
+    "text": "The adult case-mix adjusters include age, body surface\narea (BSA), low body mass index (BMI), and six comorbidity categories (three acute and three chronic),\nand the onset of renal dialysis."
+   },
+   {
+    "char_end": 122150,
+    "char_start": 121946,
+    "part_id": "body",
+    "text": "Based on the refinement of the ESRD PPS, effective January 1, 2016, adult\ncase-mix payment adjustments are made for four comorbidity categories (two acute and two chronic) as\nindicated in the chart below."
+   },
+   {
+    "char_end": 132041,
+    "char_start": 131910,
+    "part_id": "body",
+    "text": "The two chronic comorbidity categories are myelodysplastic syndrome and hereditary hemolytic anemia\n(including sickle cell anemia)."
+   }
+  ],
+  "state": "answerable"
+ },
+ "18": {
+  "item_id": "pb-fin-0004",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 18,
+  "saved_at": "2026-11-24T17:15:01",
+  "seconds": 2310.6,
+  "sentences": [
+   {
+    "char_end": 91071,
+    "char_start": 90836,
+    "part_id": "10K_1A",
+    "text": "On January 13, 2020, the Competition Commission of India (\"CCI\") ordered its Director General (the \"DG\") to investigate certain matters alleging competition law violations by certain subsidiaries of Flipkart in India and other parties."
+   },
+   {
+    "char_end": 62100,
+    "char_start": 61179,
+    "part_id": "10K_1A",
+    "text": "These factors include political conditions, including political instability, local and global economic conditions; legal and regulatory constraints, such as regulation of product and service offerings including regulatory restrictions (such as foreign ownership restrictions) on eCommerce and retail operations in international markets, such as in India; restrictive governmental actions, such as trade protection measures or nationalization; antitrust and competition law regulatory matters, such as those underway in Canada, Mexico and India (relating to our Flipkart subsidiary); local product safety and environmental laws; tax regulations; local labor laws; anti-money laundering laws and regulations; trade policies; foreign exchange or currency regulations; laws and regulations regarding consumer and data protection; and other matters in any of the countries or regions in which we operate, now or in the future."
+   },
+   {
+    "char_end": 89126,
+    "char_start": 88855,
+    "part_id": "10K_1A",
+    "text": "In July 2021, the Directorate of Enforcement in India issued a show cause notice to Flipkart Private Limited and one of its subsidiaries (\"Flipkart\"), and to unrelated companies and individuals, including certain current and former shareholders and directors of Flipkart."
+   },
+   {
+    "char_end": 89701,
+    "char_start": 89127,
+    "part_id": "10K_1A",
+    "text": "The notice requests the recipients to show cause as to why further proceedings under India's Foreign Direct Investment rules and regulations (the \"Rules\") should not be initiated against them based on alleged violations during the period from 2009 to 2015, prior to our acquisition of a majority stake in Flipkart in 2018 (the \"Notice\"), in addition to more recent requests for information from the Directorate of Enforcement to Flipkart for periods prior and subsequent to April 2016 regarding the Rules, including the most recent request in February 2025 (the \"Requests\")."
+   },
+   {
+    "char_end": 55656,
+    "char_start": 55445,
+    "part_id": "10K_7",
+    "text": "In Note 10, we also discuss a show cause notice and requests issued by the Directorate of Enforcement to Flipkart regarding Foreign Direct Investment rules and regulations in India and an India Antitrust Matter."
+   },
+   {
+    "char_end": 44591,
+    "char_start": 44400,
+    "part_id": "10K_7",
+    "text": "During fiscal 2024, we paid $3.5 billion to acquire shares from certain Flipkart noncontrolling interest holders and settle the liability to former noncontrolling interest holders of PhonePe."
+   },
+   {
+    "char_end": 34110,
+    "char_start": 33838,
+    "part_id": "10K_7",
+    "text": "The decrease in operating expenses as a percentage of segment net sales for fiscal 2024, was primarily due to the lapping of business reorganization and restructuring charges incurred related to Flipkart and Massmart in fiscal 2023 and an increase in sales in fiscal 2024."
+   },
+   {
+    "char_end": 27435,
+    "char_start": 27268,
+    "part_id": "10K_7",
+    "text": "The higher effective tax rate in fiscal 2023 compared to fiscal 2025 and fiscal 2024 is primarily related to the tax impacts of the separation of Flipkart and PhonePe."
+   },
+   {
+    "char_end": 4692,
+    "char_start": 4565,
+    "part_id": "10K_7",
+    "text": "•In December 2022, we increased our ownership in PhonePe as part of the separation from our majority-owned Flipkart subsidiary."
+   }
+  ],
+  "state": "answerable"
+ },
+ "19": {
+  "item_id": "pb-med-1022",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 19,
+  "saved_at": "2026-11-25T12:41:19",
+  "seconds": 3510.1,
+  "sentences": [
+   {
+    "char_end": 9978,
+    "char_start": 9794,
+    "part_id": "body",
+    "text": "Renal dialysis services are all items and services used to furnish outpatient maintenance dialysis to\nindividuals for the treatment of ESRD in the ESRD facility or in a patient’s home."
+   },
+   {
+    "char_end": 5676,
+    "char_start": 5534,
+    "part_id": "body",
+    "text": "An ESRD facility is an entity that provides outpatient maintenance dialysis services, or home dialysis\ntraining and support services, or both."
+   },
+   {
+    "char_end": 78191,
+    "char_start": 78000,
+    "part_id": "body",
+    "text": "•\nHome dialysis support services (see below), which include but is not limited to the delivery,\ninstallation, maintenance, repair and testing of home dialysis equipment and support equipment;"
+   },
+   {
+    "char_end": 93603,
+    "char_start": 93379,
+    "part_id": "body",
+    "text": "Medicare pays physician’s\nservices furnished in connection with dialysis sessions for outpatients who are on maintenance dialysis in an\nESRD facility or at home by the monthly capitation payment method or the initial method."
+   }
+  ],
+  "state": "answerable"
+ },
+ "2": {
+  "item_id": "pb-fin-1006",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 2,
+  "saved_at": "2026-11-09T13:39:34",
+  "seconds": 36.6,
+  "sentences": [
+   {
+    "char_end": 58377,
+    "char_start": 58074,
+    "part_id": "10K_1A",
+    "text": "dollar LIBOR to SOFR, this could result in dislocation in the financial markets, volatility in the pricing of securities, derivatives and other instruments, and the suppression of capital markets activities, all of which could have a negative impact on JPMorgan Chase’s results of operations and on U.S."
+   },
+   {
+    "char_end": 58786,
+    "char_start": 58684,
+    "part_id": "10K_1A",
+    "text": "dollar LIBOR and other benchmark rates to replacement rates, including claims that JPMorgan Chase has:"
+   }
+  ],
+  "state": "answerable"
+ },
+ "20": {
+  "item_id": "pb-med-0102",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 20,
+  "saved_at": "2026-11-25T15:50:33",
+  "seconds": 11354.0,
+  "sentences": [],
+  "state": "not_answerable"
+ },
+ "21": {
+  "item_id": "pb-fin-0059",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 21,
+  "saved_at": "2026-11-25T16:19:08",
+  "seconds": 1715.5,
+  "sentences": [
+   {
+    "char_end": 13220,
+    "char_start": 13128,
+    "part_id": "10K_7",
+    "text": "Gross margins for the year were negatively impacted by incremental tariffs, discussed above."
+   }
+  ],
+  "state": "answerable"
+ },
+ "22": {
+  "item_id": "pb-med-0090",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 22,
+  "saved_at": "2026-11-25T16:19:56",
+  "seconds": 48.0,
+  "sentences": [
+   {
+    "char_end": 40653,
+    "char_start": 40458,
+    "part_id": "body",
+    "text": "Qualifications for individuals providing CORF social and psychological services\nare, at a minimum, a Bachelors of Science Degree for a social worker and a\nMasters-level degree for a psychologist."
+   }
+  ],
+  "state": "answerable"
+ },
+ "23": {
+  "item_id": "pb-med-0101",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 23,
+  "saved_at": "2026-11-25T16:23:50",
+  "seconds": 233.8,
+  "sentences": [
+   {
+    "char_end": 59450,
+    "char_start": 59272,
+    "part_id": "body",
+    "text": "The current productivity standards require 4,200\nvisits per full-time equivalent physician and 2,100 visits per full-time equivalent non-\nphysician practitioner (NP, PA, or CNM)."
+   }
+  ],
+  "state": "answerable"
+ },
+ "24": {
+  "item_id": "pb-med-0023",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 24,
+  "saved_at": "2026-11-25T16:27:33",
+  "seconds": 223.2,
+  "sentences": [
+   {
+    "char_end": 2539,
+    "char_start": 2412,
+    "part_id": "body",
+    "text": "A part of a day, including the day of admission and day on which a patient returns from\nleave of absence, counts as a full day."
+   },
+   {
+    "char_end": 2713,
+    "char_start": 2541,
+    "part_id": "body",
+    "text": "However, the day of discharge, death, or a day on\nwhich a patient begins a leave of absence is not counted as a day unless discharge or\ndeath occur on the day of admission."
+   },
+   {
+    "char_end": 2980,
+    "char_start": 2848,
+    "part_id": "body",
+    "text": "Charges for ancillary services on the day of discharge or death or the day on which a\npatient begins a leave of absence are covered."
+   },
+   {
+    "char_end": 5020,
+    "char_start": 4822,
+    "part_id": "body",
+    "text": "The day on which the patient began a leave of absence is treated as a day of discharge,\nand is not counted as an inpatient day unless the patient returns to the facility by midnight\nof the same day."
+   },
+   {
+    "char_end": 5215,
+    "char_start": 5022,
+    "part_id": "body",
+    "text": "The day the patient returns to the hospital or SNF from a leave of\nabsence is treated as a day of admission and is counted as an inpatient day if the patient is\npresent at midnight of that day."
+   },
+   {
+    "char_end": 5464,
+    "char_start": 5217,
+    "part_id": "body",
+    "text": "Refer to the Medicare Claims Processing Manual, Chapter 3, “Inpatient Hospital\nServices,” or the Medicare Claims Processing Manual, Chapter 6, “SNF Inpatient\nBilling,” as appropriate, for reporting inpatient leave of absence on the Medicare claim."
+   }
+  ],
+  "state": "answerable"
+ },
+ "25": {
+  "item_id": "pb-med-0041",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 25,
+  "saved_at": "2026-11-25T16:27:52",
+  "seconds": 18.6,
+  "sentences": [
+   {
+    "char_end": 73267,
+    "char_start": 73059,
+    "part_id": "body",
+    "text": "PHP must be under the care of a physician who certifies the need for partial\nhospitalization, including the need for a minimum of 20 hours per week of\ntherapeutic services, as evidenced by their plan of care."
+   }
+  ],
+  "state": "answerable"
+ },
+ "26": {
+  "item_id": "pb-fin-0002",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 26,
+  "saved_at": "2026-11-25T16:29:37",
+  "seconds": 104.6,
+  "sentences": [],
+  "state": "not_answerable"
+ },
+ "27": {
+  "item_id": "pb-med-0064",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 27,
+  "saved_at": "2026-12-03T18:25:02",
+  "seconds": 9351.3,
+  "sentences": [
+   {
+    "char_end": 89212,
+    "char_start": 89133,
+    "part_id": "body",
+    "text": "Some of the more common skilled physical therapy modalities and procedures are:"
+   },
+   {
+    "char_end": 102322,
+    "char_start": 102066,
+    "part_id": "body",
+    "text": "However, arbitrarily staggering the\ntiming of various therapy modalities through the week, merely in order to have some type\nof therapy session occur each day, would not satisfy the SNF coverage requirement for\nskilled care to be needed on a “daily basis.”"
+   },
+   {
+    "char_end": 89228,
+    "char_start": 89218,
+    "part_id": "body",
+    "text": "Assessment"
+   },
+   {
+    "char_end": 89590,
+    "char_start": 89569,
+    "part_id": "body",
+    "text": "Therapeutic Exercises"
+   },
+   {
+    "char_end": 89802,
+    "char_start": 89789,
+    "part_id": "body",
+    "text": "Gait Training"
+   },
+   {
+    "char_end": 90657,
+    "char_start": 90642,
+    "part_id": "body",
+    "text": "Range of Motion"
+   },
+   {
+    "char_end": 91917,
+    "char_start": 91898,
+    "part_id": "body",
+    "text": "Maintenance Therapy"
+   },
+   {
+    "char_end": 96231,
+    "char_start": 96174,
+    "part_id": "body",
+    "text": "Ultrasound, Shortwave, and Microwave Diathermy Treatments"
+   },
+   {
+    "char_end": 96411,
+    "char_start": 96343,
+    "part_id": "body",
+    "text": "Hot Packs, Infra-Red Treatments, Paraffin Baths, and Whirlpool Baths"
+   }
+  ],
+  "state": "answerable"
+ },
+ "28": {
+  "item_id": "pb-med-0021",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 28,
+  "saved_at": "2026-12-03T18:26:58",
+  "seconds": 116.4,
+  "sentences": [],
+  "state": "not_answerable"
+ },
+ "29": {
+  "item_id": "pb-fin-1056",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 29,
+  "saved_at": "2026-12-03T18:27:36",
+  "seconds": 37.3,
+  "sentences": [],
+  "state": "not_answerable"
+ },
+ "3": {
+  "item_id": "pb-fin-1013",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 3,
+  "saved_at": "2026-11-09T13:50:02",
+  "seconds": 627.7,
+  "sentences": [],
+  "state": "not_answerable"
+ },
+ "30": {
+  "item_id": "pb-med-0026",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 30,
+  "saved_at": "2026-12-04T17:27:41",
+  "seconds": 43.4,
+  "sentences": [
+   {
+    "char_end": 6130,
+    "char_start": 5931,
+    "part_id": "body",
+    "text": "If the A/B MAC (A) needs more information than the principle diagnosis to make the\nrequired determination, it should obtain it from the hospital, the attending physician, or\nother appropriate source."
+   }
+  ],
+  "state": "answerable"
+ },
+ "31": {
+  "item_id": "pb-med-0083",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 31,
+  "saved_at": "2026-12-04T17:28:06",
+  "seconds": 25.1,
+  "sentences": [
+   {
+    "char_end": 77269,
+    "char_start": 77207,
+    "part_id": "body",
+    "text": "The TPNIES is based on 65 percent of the MAC-determined price."
+   }
+  ],
+  "state": "answerable"
+ },
+ "32": {
+  "item_id": "pb-med-0111",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 32,
+  "saved_at": "2026-12-04T17:28:58",
+  "seconds": 52.7,
+  "sentences": [
+   {
+    "char_end": 13300,
+    "char_start": 13154,
+    "part_id": "body",
+    "text": "Clinical trials for non-significant risk devices (devices which do not require an FDA-\napproved IDE) are the responsibility of the hospital’s IRB."
+   },
+   {
+    "char_end": 13485,
+    "char_start": 13302,
+    "part_id": "body",
+    "text": "While these devices do not\nrequire an FDA-approved IDE, many of the FDA-approved IDE requirements apply to\nthese non-significant risk devices (e.g., they may not be legally marketed)."
+   },
+   {
+    "char_end": 13640,
+    "char_start": 13487,
+    "part_id": "body",
+    "text": "Medicare\ncontractors are responsible for making the coverage determinations on non-significant\ndevices that are the responsibility of the hospital’s IRB."
+   },
+   {
+    "char_end": 13796,
+    "char_start": 13642,
+    "part_id": "body",
+    "text": "Contractors should apply the\nsame coverage criteria, where appropriate, to these devices as are applied to FDA-\napproved IDE Category A and B IDE devices."
+   }
+  ],
+  "state": "answerable"
+ },
+ "33": {
+  "item_id": "pb-med-0036",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 33,
+  "saved_at": "2026-12-09T19:35:00",
+  "seconds": 121.5,
+  "sentences": [
+   {
+    "char_end": 9143,
+    "char_start": 8867,
+    "part_id": "body",
+    "text": "A retroactive election not to use the lifetime reserve days must be filed within 90 days\nfollowing the beneficiary's discharge from the hospital unless benefits are available from\na third party payer to pay for the services and the hospital agrees to the retroactive\nelection."
+   },
+   {
+    "char_end": 15912,
+    "char_start": 15692,
+    "part_id": "body",
+    "text": "In that situation, the beneficiary would be required to pay for all of\nthe hospital's charges for such outlier days regardless of his or her election and therefore\nwould not benefit from the use of lifetime reserve days."
+   },
+   {
+    "char_end": 21069,
+    "char_start": 20898,
+    "part_id": "body",
+    "text": "If a beneficiary is physically or mentally unable to file an election not to use reserve days,\ncertain other individuals may file the election on the beneficiary's behalf:"
+   },
+   {
+    "char_end": 24112,
+    "char_start": 23583,
+    "part_id": "body",
+    "text": "In the\ncase of a stay that is categorized as a short-stay outlier for payment purposes (because the\npatient has run out of regular benefit days prior to exceeding the short-stay outlier\nthreshold of 5/6 of the ALOS for the specific LTC-DRG), the remaining days of the\npatient’s stay will be counted against the beneficiary’s lifetime reserve days (in the\nabsence of an election not to use them) for the remainder of the episode of care, that is,\nuntil either the patient is discharged or the life-time reserve days are exhausted."
+   },
+   {
+    "char_end": 25809,
+    "char_start": 25682,
+    "part_id": "body",
+    "text": "A beneficiary's election not to use reserve days should specify the name of the hospital\nand the starting date of the election."
+   },
+   {
+    "char_end": 29441,
+    "char_start": 29265,
+    "part_id": "body",
+    "text": "A revocation of election not to use lifetime reserve days must be made within 90 days\nfollowing the beneficiary's discharge from the hospital with the following exception:  The"
+   }
+  ],
+  "state": "answerable"
+ },
+ "34": {
+  "item_id": "pb-med-1002",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 34,
+  "saved_at": "2026-12-09T19:35:18",
+  "seconds": 18.2,
+  "sentences": [
+   {
+    "char_end": 9398,
+    "char_start": 9275,
+    "part_id": "body",
+    "text": "The HH PPS has set forth a split percentage payment approach to the 30-day unit of\npayment in calendar year (CY) 2020 only."
+   },
+   {
+    "char_end": 9482,
+    "char_start": 9400,
+    "part_id": "body",
+    "text": "For each 30-day period in CY 2020, there\nwill be a 20/80 split percentage payment."
+   },
+   {
+    "char_end": 10101,
+    "char_start": 9761,
+    "part_id": "body",
+    "text": "For CY 2020, HHAs initially certified for participation in Medicare on or after January\n1, 2019, do not receive split-percentage payments but will submit “no-pay” RAPs at the\nbeginning of every 30-day period and will receive a final payment with a claim\nsubmission at the end of each 30-day period, unless there is an applicable adjustment."
+   }
+  ],
+  "state": "answerable"
+ },
+ "35": {
+  "item_id": "pb-med-0008",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "Believe to be answerable - But unable to locate exact \"list,\" however there is a direct reference to the 13 medical conditions",
+  "position": 35,
+  "saved_at": "2026-12-09T19:42:22",
+  "seconds": 423.6,
+  "sentences": [
+   {
+    "char_end": 26666,
+    "char_start": 26433,
+    "part_id": "body",
+    "text": "CFR 424.13(c) and 424.14(e) provide that a beneficiary who is already\nappropriately an inpatient can be kept in the hospital as an inpatient if the\nonly reason they remain in the hospital is they are waiting for a post-acute\nSNF bed."
+   },
+   {
+    "char_end": 24984,
+    "char_start": 24850,
+    "part_id": "body",
+    "text": "(See\nCY 2015 Outpatient Prospective Payment System Final Rule, 79 FR 66997 and\n42 CFR 412 Subpart F, 42 CFR 424.13 and 42 CFR 424.15):"
+   },
+   {
+    "char_end": 72646,
+    "char_start": 72495,
+    "part_id": "body",
+    "text": "This is true regardless of whether the\npatient is treated in the IRF for 1 or more of the 13 medical conditions listed in 42 CFR §\n412.29(b)(2) or not."
+   }
+  ],
+  "state": "answerable"
+ },
+ "36": {
+  "item_id": "pb-fin-1025",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 36,
+  "saved_at": "2026-12-09T19:45:40",
+  "seconds": 198.3,
+  "sentences": [
+   {
+    "char_end": 15577,
+    "char_start": 15429,
+    "part_id": "10K_1A",
+    "text": "Impacts and risks related to the COVID-19 pandemic may also have the effect of heightening many of the other risk factors described in this section."
+   },
+   {
+    "char_end": 21871,
+    "char_start": 21227,
+    "part_id": "10K_1A",
+    "text": "Important factors that could impact our businesses include the pace of technological developments and related cost considerations, the levels of economic growth in different markets around the world and the adoption and pace of implementation of climate change-related policies (such as carbon taxes, cap and trade regimes, increased efficiency standards, greenhouse gas emission reduction targets or commitments, incentives or mandates for particular types of energy or policies that impact the availability of financing for certain types of projects) at the national and sub-national levels or by customers, investors or other private actors."
+   },
+   {
+    "char_end": 33999,
+    "char_start": 33810,
+    "part_id": "10K_1A",
+    "text": "and Europe, is highly complex with risks related to the safety and security of workers, impacts on local communities, corruption, breach or theft of intellectual property and other factors."
+   }
+  ],
+  "state": "answerable"
+ },
+ "37": {
+  "item_id": "pb-med-0078",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 37,
+  "saved_at": "2026-12-09T19:51:23",
+  "seconds": 342.4,
+  "sentences": [
+   {
+    "char_end": 39207,
+    "char_start": 38960,
+    "part_id": "body",
+    "text": "When a beneficiary is transported by ground ambulance and transferred to an air\nambulance, the ground ambulance may bill Medicare for the level of service provided\nand mileage from the point of pickup to the point of transfer to the air ambulance."
+   }
+  ],
+  "state": "answerable"
+ },
+ "38": {
+  "item_id": "pb-med-0081",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 38,
+  "saved_at": "2026-12-09T20:01:42",
+  "seconds": 619.3,
+  "sentences": [
+   {
+    "char_end": 20407,
+    "char_start": 20246,
+    "part_id": "body",
+    "text": "o An onset of dialysis adjustment for adult patients that have Medicare ESRD entitlement\nduring their initial 4 months of dialysis, (see §60.A.4 of this chapter)"
+   }
+  ],
+  "state": "answerable"
+ },
+ "39": {
+  "item_id": "pb-med-0040",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 39,
+  "saved_at": "2026-12-09T20:52:46",
+  "seconds": 3064.1,
+  "sentences": [
+   {
+    "char_end": 30759,
+    "char_start": 30532,
+    "part_id": "body",
+    "text": "I wish to revoke the election previously made by me or on my behalf not to use\nlifetime reserve days to pay for the inpatient hospital services furnished me by\n(name of hospital) during my stay there beginning (admission date)."
+   }
+  ],
+  "state": "answerable"
+ },
+ "4": {
+  "item_id": "pb-med-1009",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 4,
+  "saved_at": "2026-11-09T13:50:53",
+  "seconds": 51.6,
+  "sentences": [
+   {
+    "char_end": 7397,
+    "char_start": 7317,
+    "part_id": "body",
+    "text": "In addition, the reason for the ambulance transport must be medically necessary."
+   },
+   {
+    "char_end": 9458,
+    "char_start": 9259,
+    "part_id": "body",
+    "text": "It is important to note that neither the presence nor\nabsence of a signed physician’s order for an ambulance transport necessarily proves (or\ndisproves) whether the transport was medically necessary."
+   },
+   {
+    "char_end": 9900,
+    "char_start": 9632,
+    "part_id": "body",
+    "text": "No payment may be made for the transport of ambulance staff or other personnel when\nthe beneficiary is not onboard the ambulance (e.g., an ambulance transport to pick up a\nspecialty care unit from one hospital to provide services to a beneficiary at another\nhospital)."
+   }
+  ],
+  "state": "answerable"
+ },
+ "40": {
+  "item_id": "pb-med-0047",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 40,
+  "saved_at": "2026-12-09T20:54:39",
+  "seconds": 112.8,
+  "sentences": [
+   {
+    "char_end": 28835,
+    "char_start": 28509,
+    "part_id": "body",
+    "text": "For diagnostic services furnished during calendar year (CY) 2010 whether directly or\nunder arrangement in the hospital or in an on-campus outpatient department of the\nhospital, as defined at 42 CFR 413.65, “direct supervision” means that the physician must\nbe present on the same campus where the services are being furnished."
+   }
+  ],
+  "state": "answerable"
+ },
+ "41": {
+  "item_id": "pb-fin-1007",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 41,
+  "saved_at": "2026-12-09T20:55:22",
+  "seconds": 42.6,
+  "sentences": [
+   {
+    "char_end": 25890,
+    "char_start": 25563,
+    "part_id": "10K_1A",
+    "text": "If these labor relations are not effectively managed at the local level, they could escalate in the form of corporate campaigns supported by the labor organizations and could negatively affect our Company’s overall reputation and brand image, which in turn could have a negative impact on our products’ acceptance by consumers."
+   },
+   {
+    "char_end": 36246,
+    "char_start": 35563,
+    "part_id": "10K_1A",
+    "text": "Allegations, even if untrue, that we are not respecting one or more of the 30 human rights found in the United Nations Universal Declaration of Human Rights; actual or perceived failure by our suppliers or other business partners to comply with applicable workplace and labor laws, including child labor laws, or their actual or perceived abuse or misuse of migrant workers; and adverse publicity surrounding obesity and health concerns related to our products, water usage, environmental impact, labor relations or the like could negatively affect our Company’s overall reputation and brand image, which in turn could have a negative impact on our products’ acceptance by consumers."
+   }
+  ],
+  "state": "answerable"
+ },
+ "42": {
+  "item_id": "pb-fin-1039",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 42,
+  "saved_at": "2026-12-09T20:55:44",
+  "seconds": 21.6,
+  "sentences": [
+   {
+    "char_end": 2367,
+    "char_start": 2260,
+    "part_id": "10K_1A",
+    "text": "Our ability to import products in a timely and cost-effective manner may be affected by disruptions at U.S."
+   },
+   {
+    "char_end": 3872,
+    "char_start": 3537,
+    "part_id": "10K_1A",
+    "text": "Additional risks associated with foreign sourcing that could negatively impact our business include adverse changes in foreign economic conditions, import regulations, restrictions on the transfer of funds, duties, tariffs, quotas and political or labor interruptions, foreign currency fluctuations, expropriation, and nationalization."
+   }
+  ],
+  "state": "answerable"
+ },
+ "43": {
+  "item_id": "pb-med-0077",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 43,
+  "saved_at": "2026-12-09T20:56:04",
+  "seconds": 20.2,
+  "sentences": [
+   {
+    "char_end": 2406,
+    "char_start": 2061,
+    "part_id": "body",
+    "text": "Basic Life Support (BLS) ambulances must be staffed by at least two people, who meet\nthe requirements of state and local laws where the services are being furnished and where,\nat least one of whom must (1) be certified at a minimum as an emergency medical\ntechnician-basic (EMT-basic) by the state or local authority where the services are being"
+   },
+   {
+    "char_end": 52204,
+    "char_start": 51753,
+    "part_id": "body",
+    "text": "The ambulance vehicle must be staffed by at least two people who meet the requirements\nof the state and local laws where the services are being furnished, and at least one of the\nstaff members must be certified at a minimum as an emergency medical technician-basic\n(EMT-Basic) by the state or local authority where the services are being furnished and be\nlegally authorized to operate all lifesaving and life-sustaining equipment on board the\nvehicle."
+   }
+  ],
+  "state": "answerable"
+ },
+ "44": {
+  "item_id": "pb-fin-1004",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 44,
+  "saved_at": "2026-12-09T20:56:16",
+  "seconds": 12.0,
+  "sentences": [
+   {
+    "char_end": 92678,
+    "char_start": 92303,
+    "part_id": "10K_1A",
+    "text": "JPMorgan Chase could also incur unanticipated costs or losses in connection with the First Republic acquisition, including if JPMorgan Chase fails to comply with the conditions of the shared-loss agreements with the FDIC related to certain loans and lending-related commitments, which could diminish the coverage of the credit losses these agreements are designed to provide."
+   }
+  ],
+  "state": "answerable"
+ },
+ "45": {
+  "item_id": "pb-med-0019",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 45,
+  "saved_at": "2026-12-09T20:56:30",
+  "seconds": 14.2,
+  "sentences": [
+   {
+    "char_end": 44,
+    "char_start": 0,
+    "part_id": "body",
+    "text": "10 - Benefit Period (Spell of Illness)\n(Rev."
+   },
+   {
+    "char_end": 311,
+    "char_start": 131,
+    "part_id": "body",
+    "text": "A “Benefit period” is a period of consecutive days during which medical benefits for\ncovered services, with certain specified maximum limitations, are available to the\nbeneficiary."
+   },
+   {
+    "char_end": 421,
+    "char_start": 313,
+    "part_id": "body",
+    "text": "Under Part A, 60 full days of hospitalization plus 30 coinsurance days\nrepresent the maximum benefit period."
+   },
+   {
+    "char_end": 562,
+    "char_start": 423,
+    "part_id": "body",
+    "text": "The benefit period is renewed when the\nbeneficiary has not been an inpatient of a hospital or of a SNF (see §20.B) for 60\nconsecutive days."
+   },
+   {
+    "char_end": 767,
+    "char_start": 563,
+    "part_id": "body",
+    "text": "Refer to Pub.100-01, Medicare General Information, Eligibility, and\nEntitlement Manual, Chapter 3, “Deductible, Coinsurance Amounts, and Payment\nLimitations” for additional information on benefit periods."
+   }
+  ],
+  "state": "answerable"
+ },
+ "46": {
+  "item_id": "pb-fin-1028",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 46,
+  "saved_at": "2026-12-09T20:56:45",
+  "seconds": 15.3,
+  "sentences": [
+   {
+    "char_end": 47190,
+    "char_start": 46913,
+    "part_id": "10K_1A",
+    "text": "government investigation concerning independent copay assistance organizations that provide financial assistance to Medicare patients, in 2018, we entered into a Corporate Integrity Agreement with the Office of the Inspector General of the HHS (OIG), which expired in May 2023."
+   }
+  ],
+  "state": "answerable"
+ },
+ "47": {
+  "item_id": "pb-med-0063",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 47,
+  "saved_at": "2026-12-09T20:57:04",
+  "seconds": 18.3,
+  "sentences": [
+   {
+    "char_end": 22731,
+    "char_start": 22363,
+    "part_id": "body",
+    "text": "An elapsed period of more than 30 days is permitted for SNF admissions where the\npatient’s condition makes it medically inappropriate to begin an active course of\ntreatment in a SNF immediately after hospital discharge, and it is medically predictable at\nthe time of the hospital discharge that he or she will require covered care within a\npredeterminable time period."
+   },
+   {
+    "char_end": 25767,
+    "char_start": 25366,
+    "part_id": "body",
+    "text": "When a patient’s medical needs and the course of treatment are not predictable at the\ntime of hospital discharge because the exact pattern of care required and the time frame\nin which it will be required is dependent on the developing nature of the patient’s\ncondition, an admission to a SNF more than 30 days after discharge from the hospital is\nnot justified under this exception to the 30-day rule."
+   }
+  ],
+  "state": "answerable"
+ },
+ "48": {
+  "item_id": "pb-med-0050",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 48,
+  "saved_at": "2026-12-09T20:57:23",
+  "seconds": 19.2,
+  "sentences": [
+   {
+    "char_end": 21246,
+    "char_start": 21103,
+    "part_id": "body",
+    "text": "Effective January 1, 2010, an outlier cap precludes any HHA from receiving more than 10\npercent of their total home health payment in outliers."
+   }
+  ],
+  "state": "answerable"
+ },
+ "49": {
+  "item_id": "pb-fin-1032",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 49,
+  "saved_at": "2026-12-09T20:57:35",
+  "seconds": 12.4,
+  "sentences": [
+   {
+    "char_end": 68944,
+    "char_start": 67385,
+    "part_id": "10K_1A",
+    "text": "We face risks and uncertainties related to our COVID-19 products, including Comirnaty and Paxlovid or any potential future COVID-19 vaccines, treatments or combinations, including, among others, the risk that as the market for COVID-19 products remains endemic and seasonal, demand for our COVID-19 products has and may continue to be reduced or not meet expectations, which has and may continue to lead to reduced revenues, excess inventory or other unanticipated charges; risks related to our ability to develop and commercialize variant adapted vaccines, combinations and/or treatments; uncertainties related to recommendations and coverage for, and the public’s adherence to, vaccines, boosters, treatments or combinations; risks related to our ability to accurately predict revenue for Comirnaty and Paxlovid or any potential future COVID-19 vaccines or treatments; whether and when EUA or biologics license applications or amendments to any such applications may be filed in particular jurisdictions for Comirnaty or any other potential vaccine or vaccine candidates, including those related to potential future annual boosters, re-vaccinations, or vaccines in additional populations, and if obtained, whether or when such EUA or licenses, or existing EUAs, will expire or terminate; whether and when additional supply or purchase agreements will be reached or existing agreements will be modified; potential third-party royalties or other claims related to Comirnaty or Paxlovid; and the other risks and uncertainties discussed throughout this Item 1A."
+   }
+  ],
+  "state": "answerable"
+ },
+ "5": {
+  "item_id": "pb-med-1020",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 5,
+  "saved_at": "2026-11-09T13:51:29",
+  "seconds": 35.5,
+  "sentences": [
+   {
+    "char_end": 33981,
+    "char_start": 33687,
+    "part_id": "body",
+    "text": "During the ESRD PPS transition period (see §70 of this chapter) ESRD facilities were  required to report the\nrenal dialysis AMCC tests with the appropriate modifiers (CD, CE, or CF) on their claims for purposes of\napplying the 50/50 rule under the composite rate portion of the blended payment."
+   },
+   {
+    "char_end": 40202,
+    "char_start": 40008,
+    "part_id": "body",
+    "text": "The nature of the illness or injury (diagnosis, complaint, or symptom) requiring the performance of the\ntest(s) must have been present, along with ICD diagnosis coding, on the claim for payment."
+   }
+  ],
+  "state": "answerable"
+ },
+ "50": {
+  "item_id": "pb-fin-0024",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 50,
+  "saved_at": "2026-12-09T20:57:49",
+  "seconds": 13.4,
+  "sentences": [],
+  "state": "not_answerable"
+ },
+ "6": {
+  "item_id": "pb-med-0091",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 6,
+  "saved_at": "2026-11-09T13:58:57",
+  "seconds": 448.3,
+  "sentences": [
+   {
+    "char_end": 5655,
+    "char_start": 5407,
+    "part_id": "body",
+    "text": "It is paid under the\nphysician fee schedule for all CORF services and items except for CORF physician\nservices (which are administrative in nature), drugs and biologicals and durable medical\nequipment, prosthetics, orthotics, and supplies (DMEPOS)."
+   },
+   {
+    "char_end": 36749,
+    "char_start": 36587,
+    "part_id": "body",
+    "text": "Prosthetic devices, other than dental devices and renal dialysis machines, are covered\nCORF services if they are included in the rehabilitation plan of treatment."
+   },
+   {
+    "char_end": 37406,
+    "char_start": 37186,
+    "part_id": "body",
+    "text": "Coverage of a prosthetic device includes all services necessary for formulating its design,\nmaterial, and component selection; measurement, fittings, static and dynamic alignments;\nand instructing the patient in its use."
+   },
+   {
+    "char_end": 38068,
+    "char_start": 38004,
+    "part_id": "body",
+    "text": "Examples of prosthetic devices include artificial legs and arms."
+   }
+  ],
+  "state": "answerable"
+ },
+ "7": {
+  "item_id": "pb-med-0004",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 7,
+  "saved_at": "2026-11-09T14:29:13",
+  "seconds": 1815.7,
+  "sentences": [
+   {
+    "char_end": 28928,
+    "char_start": 28538,
+    "part_id": "body",
+    "text": "Inpatient Rehabilitation Facilities (IRFs):  The documentation that IRFs\nare already required to complete to meet the IRF coverage requirements\n(such as the preadmission screening (including the physician review and\nconcurrence), the post-admission physician evaluation, and the required\nadmission orders) may be used to satisfy the certification and\nrecertification statement requirements."
+   },
+   {
+    "char_end": 33526,
+    "char_start": 33413,
+    "part_id": "body",
+    "text": "Inpatient rehabilitation\nfacilities (IRFs) must adhere to the admission requirements specified in 42\nCFR 412.622."
+   },
+   {
+    "char_end": 71039,
+    "char_start": 70621,
+    "part_id": "body",
+    "text": "The inpatient rehabilitation facility (IRF) benefit is designed to provide intensive\nrehabilitation therapy in a resource intensive inpatient hospital environment for patients\nwho, due to the complexity of their nursing, medical management, and rehabilitation\nneeds, require and can reasonably be expected to benefit from an inpatient stay and an\ninterdisciplinary team approach to the delivery of rehabilitation care."
+   },
+   {
+    "char_end": 77643,
+    "char_start": 77394,
+    "part_id": "body",
+    "text": "The “rehabilitation physician” need not be a salaried employee of the IRF, but must be a\nlicensed physician who is determined by the IRF to have specialized training and\nexperience in inpatient rehabilitation, in accordance with 42 CFR § 412.622(c)."
+   },
+   {
+    "char_end": 81854,
+    "char_start": 81756,
+    "part_id": "body",
+    "text": "110.1.5 - Required Inpatient Rehabilitation Facility Patient Assessment\nInstrument (IRF-PAI)\n(Rev."
+   },
+   {
+    "char_end": 82217,
+    "char_start": 82143,
+    "part_id": "body",
+    "text": "110.2 - Inpatient Rehabilitation Facility Medical Necessity Criteria\n(Rev."
+   },
+   {
+    "char_end": 84862,
+    "char_start": 84651,
+    "part_id": "body",
+    "text": "The patient must require physician supervision by a rehabilitation physician,\ndefined as a licensed physician who is determined by the IRF to have specialized\ntraining and experience in inpatient rehabilitation."
+   },
+   {
+    "char_end": 85629,
+    "char_start": 85250,
+    "part_id": "body",
+    "text": "Beginning with the second week of admission to the\nIRF, a non-physician practitioner who is determined by the IRF to have\nspecialized training and experience in inpatient rehabilitation may conduct 1of\nthe 3 required face-to-face visits with the patient per week, provided that such\nduties are within the non-physician practitioner’s scope of practice under\napplicable state law."
+   },
+   {
+    "char_end": 94183,
+    "char_start": 93803,
+    "part_id": "body",
+    "text": "Beginning with the second week of\nadmission to the IRF, a non-physician practitioner who is determined by the IRF to have\nspecialized training and experience in inpatient rehabilitation may conduct 1 of the 3\nrequired face-to-face visits with the patient per week, provided that such duties are within\nthe non-physician practitioner’s scope of practice under applicable state law."
+   }
+  ],
+  "state": "answerable"
+ },
+ "8": {
+  "item_id": "pb-fin-1020",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 8,
+  "saved_at": "2026-11-09T17:17:54",
+  "seconds": 10121.0,
+  "sentences": [
+   {
+    "char_end": 3107,
+    "char_start": 2863,
+    "part_id": "10K_1A",
+    "text": "The global economic slowdown and stay-at-home orders enacted across the United States disrupted auction activity in many locations, which adversely impacted and caused delays in realizing the resale value for off-lease and repossessed vehicles."
+   },
+   {
+    "char_end": 3247,
+    "char_start": 3108,
+    "part_id": "10K_1A",
+    "text": "Although auction values have increased significantly, future or additional restrictions could have a similar adverse impact on Ford Credit."
+   },
+   {
+    "char_end": 38030,
+    "char_start": 37902,
+    "part_id": "10K_1A",
+    "text": "Actual return volumes may be influenced by these factors, as well as by contractual lease-end values relative to auction values."
+   },
+   {
+    "char_end": 38211,
+    "char_start": 38100,
+    "part_id": "10K_1A",
+    "text": "If auction values decrease significantly in the future, return volumes could exceed Ford Credit’s expectations."
+   }
+  ],
+  "state": "answerable"
+ },
+ "9": {
+  "item_id": "pb-fin-1018",
+  "key_sha": "a26cdc3236a1fbb1ca67ef3c4b8afbe16ff8d5b9c293aa6f907f9f0baad2272a",
+  "note": "",
+  "position": 9,
+  "saved_at": "2026-11-11T17:29:27",
+  "seconds": 2400.2,
+  "sentences": [
+   {
+    "char_end": 16727,
+    "char_start": 16571,
+    "part_id": "10K_1A",
+    "text": "In Europe, the United Kingdom withdrew from the European Union effective as of January 31, 2020, and is now in a period of transition until the end of 2020."
+   },
+   {
+    "char_end": 16906,
+    "char_start": 16795,
+    "part_id": "10K_1A",
+    "text": "During the transition period, the United Kingdom and European Union will negotiate future trading arrangements."
+   },
+   {
+    "char_end": 17164,
+    "char_start": 16907,
+    "part_id": "10K_1A",
+    "text": "Until a final agreement has been reached, an exit without a trade agreement in place, which would result in the United Kingdom losing access to free trade agreements for goods and services with the European Union and other countries, continues to be a risk."
+   },
+   {
+    "char_end": 17342,
+    "char_start": 17165,
+    "part_id": "10K_1A",
+    "text": "An exit from the European Union without an agreement in place would likely result in a significant reduction in industry volumes in the United Kingdom, increased tariffs on U.K."
+   },
+   {
+    "char_end": 32237,
+    "char_start": 32018,
+    "part_id": "10K_1A",
+    "text": "Business - Governmental Standards,” the European Union recently imposed stringent new regulations governing motor vehicle fleet CO2 emissions beginning in 2020, with significant potential penalties for excess emissions."
+   }
+  ],
+  "state": "answerable"
+ }
+}
