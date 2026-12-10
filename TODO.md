@@ -150,8 +150,9 @@ Decisions already settled: `DECISIONS.md` PB-DEC 001–011. OPEN: 012–014.
 - [x] Trevor's blind audit (M7); no v1.1 needed; scored against v1.0
 - [x] Results v1 against key v1.0 (`results/index.json`, `docs/results-v1.0.md`), with the pre-registered breakdowns
       (now implemented) and three measured limitations added first (PB-DEC 052)
-- [ ] **Gate:** results committed after methodology and limitations (git order checked); per-metric CIs; overlap
-      flags present. **← stop**
+- [x] **Gate:** results (`4c42d1a`) committed after methodology and limitations (`4062b85`); per-metric CIs; overlap
+      flags checked (none apply: no juror or drafter is on the leaderboard). Fresh clone, no `.env`, keys unset:
+      reproduced byte for byte in 435 s, `site/data` now really checked; site builds (248 pages). **← stop**
 
 ## M9 — the viewer — awaiting approval (built early, while the jury fills in)
 - [x] Next.js 15 + TypeScript static export reading only `site/data/` (exported by `tools/export_site.py`): the

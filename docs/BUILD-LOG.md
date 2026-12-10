@@ -781,6 +781,10 @@ Entry template: **What happened · Decisions · Learnings · What broke (+ fix) 
 - The audit rate wasn't on the homepage beside the scores; added, with the ceiling and the leak, linking the
   limitations.
 
+- **Gate rehearsal:** fresh local clone, no `.env`, every key unset, release `data-2026-11-02` from the local archive:
+  `reproduce.py` regenerated every committed artifact byte for byte in 435 s, including the results against key
+  v1.0 and, for the first time for real, `site/data`. Then `npm ci`, typecheck and build: 248 pages.
+
 ### Open / next
 - **Trevor:** approve the M8 gate (results v1). Then the push, which is his call: it starts the clean-clone CI, the
   data release upload and the weekly new-model check.
