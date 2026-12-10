@@ -3,7 +3,7 @@ private/
 
 # Secrets and local data
 .env
-data/
+/data/
 
 # Python / Node
 .venv/

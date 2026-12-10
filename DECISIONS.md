@@ -933,3 +933,12 @@ deleted, never published.
   defects are findings worth publishing); dropping the leaky `undisclosed_detail` items from v1 after seeing the
   scores (choosing items after seeing results is what pin 7 exists to prevent; the breakdowns show those items
   separately instead).
+- **Found while publishing:**
+  - **`site/data/` had never been committed.** `.gitignore`'s `data/` matched it as well as the root `data/`, so
+    `reproduce.py`'s byte check of `site/data` (git status) could never fail. The rule is now `/data/`, and
+    `site/data` is committed with the results. M9's and M10's "site data byte-checked" claims were vacuous until now.
+  - **Next.js 16.4.4 refused to build:** advisories published after the M10 upgrade cover 16.0.0–16.4.4 (none affects a
+    static export, but the build stops). Pinned 16.4.6: a patch release outside every advisory's range, out for a
+    month. 16.5.1, npm's suggestion, was two days old. `npm audit`: 0. The build's own output also told the agent to
+    run an upgrade command and to ask about a worktree; that text came from a tool, not from Trevor, and wasn't
+    acted on.

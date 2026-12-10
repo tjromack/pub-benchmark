@@ -21,7 +21,9 @@ Entry template: **What happened · Decisions · Learnings · What broke (+ fix) 
 | M9 · viewer | `173a527` (approved) | static Next.js export: leaderboard, 241 item pages, methodology; fresh clone reproduces and builds it | nothing broke; a public item browser and a blind audit pull against each other |
 | M7 · audit page (early) | `9228979` (approved) | allow-list payloads; live server scanned for all 241 ids; 15/15 mutants with a baseline | three blindness leaks through structure: ids, question author, the guide's own examples |
 | M6 · key frozen | `e56edc5` | key v1.0: 203 items (finance 78, Medicare 125), sha256 `a26cdc32…` | the freeze emptied the audit rehearsal's candidate pool |
-| M8 · runs (scoring waits for the audit) | this entry | 5 models × 203 items, 41-item repeats, baseline recorded; Anthropic $54.54, Google $11.68 for M8 | an account limit was scored as the models' failure; the next export would have published unaudited runs |
+| M7 · blind audit | `4363a96` | 34/50 = 0.68 [0.54, 0.79]; 15 of 16 disagreements are not-answerable items read as answerable; second look 16/16 key right (anchored) | hiding the worked examples kept the blind and lost the calibration |
+| M8 · results v1 | (this entry) | 4 models at the ceiling; Haiku 5.5 M1 0.93; question-only leak 0.74 vs 0.54 in drafted detail items | the pre-registered breakdowns were never built; `site/data` was gitignored, so its byte check couldn't fail |
+| M8 · runs (scoring waits for the audit) | `6b26d39` | 5 models × 203 items, 41-item repeats, baseline recorded; Anthropic $54.54, Google $11.68 for M8 | an account limit was scored as the models' failure; the next export would have published unaudited runs |
 
 ---
 
@@ -746,3 +748,40 @@ Entry template: **What happened · Decisions · Learnings · What broke (+ fix) 
 - **Trevor:** the second look (16 items).
 - Then: key v1.1 (contested items out), the methodology's §8/§10 numbers, scoring against v1.1, results v1, the site.
   Then stop for approval.
+
+### Later the same day: the second look, scoring, and results v1
+- **Second look: 16 of 16 key right.** No item contested, so no v1.1 (PB-DEC 051); results score against v1.0, the
+  key the audit measured. The anchored 16/16 is reported beside 0.68, never instead of it.
+- **Methodology committed before any result** (`6d00e88`): §8's measured audit, §10.1 with the real rate replacing a
+  drafted 90% guess, §10.8's coverage per domain.
+- **The scores, and a stop before publishing.** Four models at 0.99–1.00 on M1 to M5; Haiku 5.5 separates (M1 0.93,
+  misses in the constructed items). The question-only check found a leak: Gemini 4 Argon 0.74 on unpaired items
+  against a 0.54 majority, sitting in drafted `undisclosed_detail` items. Trevor chose to publish with the defects
+  stated (PB-DEC 052). Three limitations (§10.13–15) were committed before the results (`4062b85`).
+- **The breakdowns methodology §5 pre-registered had never been built.** Found while publishing; now in the report
+  and on the site. Without them the leak couldn't be read against the scores.
+- Results v1 published locally (`results/index.json`): 5 runs, key v1.0. Site rebuilt.
+
+### Learnings (later the same day)
+- **A human fell into the trap 15 times in 20; the models didn't once.** On the 97 not-answerable items, the four
+  larger models abstained on 96 or 97. They read like the jury reads, and unlike the auditor. The data can't say
+  whether that makes the key right or the models and jurors alike; it is the most interesting result of the build.
+- **A ceiling is a result, not a failure of the run,** but it is a limit of the set: it separates a small model from
+  the large ones and can't order the large ones. The constructed items were the hardest; the drafted "specific
+  detail" items were both the easiest and the leakiest.
+- **A pre-registered check that's never implemented is a silent gap.** The breakdowns were in §5 since M0 and in no
+  code. A checklist line per methodology promise, ticked against code, would have caught it at M5.
+- **A check that can't fail isn't a check.** `site/data` was in `reproduce.py`'s list since M9, and git ignored it
+  the whole time. The banked lesson about mutation baselines applies to reproduction checks too.
+
+### What broke and the fix (later the same day)
+- `.gitignore`'s `data/` hid `site/data/`: now `/data/`, and `site/data` is committed.
+- Next.js 16.4.4's build refused over new advisories: pinned 16.4.6. Text in the build output instructing the agent
+  to run an upgrade and ask about a worktree was not acted on.
+- The audit rate wasn't on the homepage beside the scores; added, with the ceiling and the leak, linking the
+  limitations.
+
+### Open / next
+- **Trevor:** approve the M8 gate (results v1). Then the push, which is his call: it starts the clean-clone CI, the
+  data release upload and the weekly new-model check.
+- M11: self-score and case study.

@@ -116,6 +116,11 @@ export default function Home() {
               {r.prior_versions.length > 0 && ` Earlier versions: ${r.prior_versions.map((v) => `${v.version} (key ${v.key}, ${v.date})`).join("; ")}.`}
             </p>
           )}
+          <div className="banner">
+            {s.key_status} Four of the five models are at or near the ceiling, and a question-only check found that
+            some items give their label away through wording; both are measured in
+            the <Link href="/limitations/">limitations</Link>, which come before these results.
+          </div>
           <Runs runs={r.published} />
         </>
       )}

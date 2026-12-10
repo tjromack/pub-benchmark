@@ -134,9 +134,10 @@ Decisions already settled: `DECISIONS.md` PB-DEC 001–011. OPEN: 012–014.
       checked by `assert_blind` (PB-DEC 043). 13 tests, including a live server scanned for every item id;
       2 mutants
 - [x] `tools/score_audit.py`: the first-five projection, then agreement with a Wilson interval
-- [ ] Seeded sample drawn and committed before labeling; Trevor labels it
-- [ ] **Gate:** agreement with key v1.0 and its CI published on the methodology page; disagreements handled per the
-      protocol, into a new key version. **← stop**
+- [x] Seeded sample (fixed by the key's hash); Trevor labeled all 50; labels committed before any comparison
+- [x] Agreement: 34/50 = 0.68 [0.54, 0.79], published in methodology §8 and §10.1 (`docs/audit-v1.0.md`)
+- [x] Second look at the 16 disagreements (PB-DEC 050): 16/16 key right, anchored; no v1.1 (PB-DEC 051)
+- [x] **Gate:** agreement and CI on the methodology page; disagreements handled per the protocol. **← stop**
 
 ## M8 — the scored run — in progress (runs before the audit; scoring after; PB-DEC 045)
 - [x] Main runs, key v1.0's 203 items: Fable 5.1, Sonnet 5.5, Haiku 5.5 (batch, $30.48); Gemini 4 Argon, Gemini 3.8
@@ -146,8 +147,9 @@ Decisions already settled: `DECISIONS.md` PB-DEC 001–011. OPEN: 012–014.
 - [x] Question-only baseline recorded, unscored: 1,015 calls, $5.04
 - [x] Scoring and publishing refuse until the audit is complete; the site shows only what `results/index.json` names
       (PB-DEC 047). 21 mutants
-- [ ] Trevor's blind audit (M7), then key v1.1, then scoring
-- [ ] Leaderboard models from env; scored run against the audited key; results v1 written, never overwritten
+- [x] Trevor's blind audit (M7); no v1.1 needed; scored against v1.0
+- [x] Results v1 against key v1.0 (`results/index.json`, `docs/results-v1.0.md`), with the pre-registered breakdowns
+      (now implemented) and three measured limitations added first (PB-DEC 052)
 - [ ] **Gate:** results committed after methodology and limitations (git order checked); per-metric CIs; overlap
       flags present. **← stop**
 
