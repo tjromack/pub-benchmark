@@ -904,3 +904,15 @@ deleted, never published.
 - **Learning:** the audit page showed the guide's definitions without its worked examples, because those quote real
   items. That kept the blind and lost the calibration on "about the subject but doesn't state it". Worked examples
   built from documents outside the dataset would keep both; a future audit should have them.
+
+## PB-DEC 051 — No key v1.1: the second look kept every label, so results score against v1.0 (2026-12-09)
+**Status:** Decided. Follows from PB-DEC 050's rule; no judgment added.
+
+- **What happened:** Trevor marked all 16 disagreements key right (`audit/v1.0/review.json`). Under PB-DEC 050 no
+  item becomes contested, so a v1.1 would hold the same 203 items with the same labels.
+- **Decision:** no v1.1. A minor version marks a corrected label (methodology §9), and a copy would add a second name
+  for one key. Results v1 are scored against v1.0 (sha256 `a26cdc32…`), the version the audit measured, so the
+  published rate and the scored key are the same thing.
+- **Reported as:** blind agreement 0.68 [0.54, 0.79] (primary, unchanged); second look 16/16 key right (anchored,
+  separate). The limitations (§10.1) say plainly that the anchored figure can't replace the blind one.
+- **Alternative rejected:** making v1.1 anyway, to show the protocol ran. The review file and this entry show it ran.

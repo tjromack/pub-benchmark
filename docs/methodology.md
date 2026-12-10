@@ -1,9 +1,10 @@
 # Methodology
 
-> **Status:** M0 draft, 2026-10-22, for Trevor's approval. Written before any item, label or result exists, as the
-> pins require (`CLAUDE.md` pin 7). Choices marked *Proposed* are recorded in `DECISIONS.md` PB-DEC 015–023. Values
-> that depend on an OPEN decision (PB-DEC 012–014) are `[TKTK]`. Once results publish, this document changes only
-> through a new version, with the change logged.
+> **Status:** the version results v1 are read against, 2026-12-09. Drafted at M0 (2026-10-22) before any item,
+> label or result existed, as the pins require (`CLAUDE.md` pin 7), and approved then. Choices are recorded in
+> `DECISIONS.md`. Since M0, measured values have replaced the placeholders: the audit (§8), the key's error rate in the
+> limitations (§10.1) and each domain's coverage (§10.8). Once results publish, this document changes only through a
+> new version, with the change logged.
 
 ## 1. The question
 
@@ -153,7 +154,7 @@ Shown on the methodology page beside the results:
 The key's error rate, measured once per key version that results are scored against (PB-DEC 020).
 
 - **Frame:** every `scored` item in the frozen key (v1.0 at M6). Dev, contested and excluded items are outside it.
-- **Sample:** simple random, n = `[TKTK: PB-DEC 014]` (about 40–50). The seed is the first 16 hex digits of the
+- **Sample:** simple random, n = 50 (PB-DEC 032). The seed is the first 16 hex digits of the
   frozen key file's sha256, so it is fixed before anyone looks and can't be re-drawn.
 - **Blind:** the local labeling page shows the document parts (with a search box), the question, and the labeling
   guide's definitions. It never shows, preloads or sends to the browser the key's label, the label method, the jury's
@@ -173,6 +174,20 @@ The key's error rate, measured once per key version that results are scored agai
   *Still disagree* and *unsure* make it `contested` in v1.1: out of scoring, kept and counted, the same treatment a
   jury split gets. No label is rewritten by hand. The count of *key right* decisions is reported beside the blind
   rate as a separate, anchored figure (made after seeing the key), never as a corrected rate.
+- **Measured, key v1.0** (`docs/audit-v1.0.md`, from `tools/score_audit.py --key v1.0`):
+  - **Agreement with the key: 34/50 = 0.68, 95% Wilson interval [0.54, 0.79].** This is the key's measured error
+    rate, and it applies to every item in the key, audited or not.
+  - The disagreements go one way. Of the 20 sampled items the key calls not answerable, the audit marked 15
+    answerable. Of the 30 the key calls answerable, it marked 1 not answerable. 12 of the 16 are Medicare.
+  - Evidence overlap where both said answerable: 21/29. Marked implausible or malformed: 0/50.
+  - **The second look (anchored):** all 16 disagreements marked *key right* after seeing the key
+    (`audit/v1.0/review.json`). So no item became contested, and no v1.1 was made: it would equal v1.0, and a minor
+    version marks a corrected label (§9). Results are scored against v1.0. Build 3 measured how strongly seeing an
+    answer pulls a labeler toward it (0 overrides in 99), so 16/16 can't separate "the key was right" from that
+    pull. It is reported, and it doesn't change 0.68.
+  - **A likely cause, in the audit's design:** the page showed the guide's definitions without its worked examples,
+    because those quote real items. That kept the blind and removed the calibration on "about the subject but
+    doesn't state it", where 15 of the 16 disagreements sit (PB-DEC 050).
 - **Not measured:** agreement between two humans. There is one auditor.
 - **Time:** not yet measured. Reading a 70k-character section for an absence takes longer than confirming a quote. The
   first five audit items are timed and the estimate is reported before the rest are labeled.
@@ -196,9 +211,13 @@ The key's error rate, measured once per key version that results are scored agai
 
 Drafted now, before any result exists. Updated with measured values as they arrive, never softened afterwards.
 
-1. **The key is built by code and by models, not by people.** Its error rate is one person's blind audit of a sample
-   of about `[TKTK]` items, and at that size the 95% interval is roughly 18 points wide (about 0.78–0.96 if 90% agree). Errors the jurors share can
-   survive outside the sample, and nothing here measures two humans' agreement.
+1. **The key is built by code and by models, not by people, and its measured agreement with a blind human reading
+   is 0.68 [0.54, 0.79]** on 50 sampled items (§8). This was drafted expecting about 0.90; the measured rate is
+   lower, and its interval's top is below that guess. Nearly every disagreement is a not-answerable item the human
+   read as answerable, so the not-answerable labels carry the doubt. The human's later, unblinded second look sided
+   with the key on all 16, but that look saw the key and can't stand in for a blind rate. Read every metric that
+   depends on not-answerable labels (M1, M5) with this in mind. Errors the jurors share can survive outside the
+   sample, and nothing here measures two humans' agreement.
 2. **"Unanswerable" is relative to the parts shown.** A construction label proves its anchor terms are absent from
    those parts. A paraphrase the anchors miss would make the label wrong, which is why the jury screens construction
    items and the audit samples them.
@@ -217,7 +236,10 @@ Drafted now, before any result exists. Updated with measured values as they arri
    reported separately.
 7. **Long contexts.** Documents are shown whole, up to tens of thousands of tokens. Results reflect long-context
    reading as much as abstention, and a model whose window can't hold an item isn't scored on it (shown as such).
-8. **Two domains, English, U.S. public documents,** with coverage stated per domain `[TKTK]`. Nothing here speaks to
+8. **Two domains, English, U.S. public documents.** Key v1.0 covers: **finance**, 78 items over 56 SEC filings
+   (53 10-K, 3 10-Q) from 11 companies, periods ending 2018-01-31 to 2025-12-31, parts Item 1A, Item 7 and the
+   10-Q's Part I Item 2 and Part II Item 1A; **Medicare**, 125 items over 21 revisions of 15 chapters of the Medicare
+   Benefit Policy Manual (100-02: chapters 1–14 and 16), revisions dated 2003-10-01 to 2026-03-05. Nothing here speaks to
    other domains, languages or document types.
 9. **Medicare text is PDF extraction, and older revisions are archive captures.** The canonical text is what PyMuPDF
    (pinned) extracts, with tables flattened to lines. A revision the archive never captured is missing, so
