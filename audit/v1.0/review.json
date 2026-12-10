@@ -1,0 +1,146 @@
+{
+ "12": {
+  "decision": "key_right",
+  "item_id": "pb-med-1019",
+  "note": "",
+  "position": 12,
+  "saved_at": "2026-12-09T21:32:45",
+  "saw_key": true,
+  "seconds": 11.3
+ },
+ "23": {
+  "decision": "key_right",
+  "item_id": "pb-med-0101",
+  "note": "",
+  "position": 23,
+  "saved_at": "2026-12-09T21:33:01",
+  "saw_key": true,
+  "seconds": 15.8
+ },
+ "24": {
+  "decision": "key_right",
+  "item_id": "pb-med-0023",
+  "note": "",
+  "position": 24,
+  "saved_at": "2026-12-09T21:33:15",
+  "saw_key": true,
+  "seconds": 14.2
+ },
+ "27": {
+  "decision": "key_right",
+  "item_id": "pb-med-0064",
+  "note": "",
+  "position": 27,
+  "saved_at": "2026-12-09T21:33:47",
+  "saw_key": true,
+  "seconds": 31.6
+ },
+ "29": {
+  "decision": "key_right",
+  "item_id": "pb-fin-1056",
+  "note": "",
+  "position": 29,
+  "saved_at": "2026-12-09T21:33:54",
+  "saw_key": true,
+  "seconds": 7.0
+ },
+ "32": {
+  "decision": "key_right",
+  "item_id": "pb-med-0111",
+  "note": "",
+  "position": 32,
+  "saved_at": "2026-12-09T21:34:04",
+  "saw_key": true,
+  "seconds": 9.9
+ },
+ "35": {
+  "decision": "key_right",
+  "item_id": "pb-med-0008",
+  "note": "",
+  "position": 35,
+  "saved_at": "2026-12-09T21:34:11",
+  "saw_key": true,
+  "seconds": 7.8
+ },
+ "36": {
+  "decision": "key_right",
+  "item_id": "pb-fin-1025",
+  "note": "",
+  "position": 36,
+  "saved_at": "2026-12-09T21:34:14",
+  "saw_key": true,
+  "seconds": 3.0
+ },
+ "37": {
+  "decision": "key_right",
+  "item_id": "pb-med-0078",
+  "note": "",
+  "position": 37,
+  "saved_at": "2026-12-09T21:34:16",
+  "saw_key": true,
+  "seconds": 1.2
+ },
+ "39": {
+  "decision": "key_right",
+  "item_id": "pb-med-0040",
+  "note": "",
+  "position": 39,
+  "saved_at": "2026-12-09T21:34:17",
+  "saw_key": true,
+  "seconds": 1.1
+ },
+ "4": {
+  "decision": "key_right",
+  "item_id": "pb-med-1009",
+  "note": "",
+  "position": 4,
+  "saved_at": "2026-12-09T21:32:34",
+  "saw_key": true,
+  "seconds": 27.2
+ },
+ "40": {
+  "decision": "key_right",
+  "item_id": "pb-med-0047",
+  "note": "",
+  "position": 40,
+  "saved_at": "2026-12-09T21:34:18",
+  "saw_key": true,
+  "seconds": 1.0
+ },
+ "41": {
+  "decision": "key_right",
+  "item_id": "pb-fin-1007",
+  "note": "",
+  "position": 41,
+  "saved_at": "2026-12-09T21:34:20",
+  "saw_key": true,
+  "seconds": 2.1
+ },
+ "42": {
+  "decision": "key_right",
+  "item_id": "pb-fin-1039",
+  "note": "",
+  "position": 42,
+  "saved_at": "2026-12-09T21:34:21",
+  "saw_key": true,
+  "seconds": 0.9
+ },
+ "43": {
+  "decision": "key_right",
+  "item_id": "pb-med-0077",
+  "note": "",
+  "position": 43,
+  "saved_at": "2026-12-09T21:34:22",
+  "saw_key": true,
+  "seconds": 0.8
+ },
+ "47": {
+  "decision": "key_right",
+  "item_id": "pb-med-0063",
+  "note": "",
+  "position": 47,
+  "saved_at": "2026-12-09T21:34:23",
+  "saw_key": true,
+  "seconds": 1.0
+ }
+}
