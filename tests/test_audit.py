@@ -112,6 +112,7 @@ def test_live_server_never_sends_an_item_id_or_a_label(tmp_path):
             payloads.append(urllib.request.urlopen(f"{base}/api/item/{p}").read().decode())
         page = urllib.request.urlopen(f"{base}/").read().decode()
         assert not any(i in page for i in all_ids)           # the static page carries no data at all
+        assert "function search" in urllib.request.urlopen(f"{base}/search.js").read().decode()
         for body in payloads:                                 # the JSON the server sends: no id, no label field
             assert not any(i in body for i in all_ids)
             keys = set()

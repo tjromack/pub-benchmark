@@ -113,6 +113,59 @@ def check_label(sub: dict, texts: dict[str, str]) -> dict:
             "seconds": round(float(secs), 1) if isinstance(secs, (int, float)) else None}
 
 
+# ---- after the audit: the second look at disagreements, unblinded (PB-DEC 050) ----
+
+REVIEW = ("key_right", "disagree", "unsure")
+
+
+def disagreements(labels: dict[str, dict], items: dict[str, dict]) -> list[str]:
+    """Audit positions (as saved) where the audit's state isn't the key's, in audit order. The same rule as
+    `agreement`: implausible or malformed counts as a disagreement."""
+    out = []
+    for pos, r in labels.items():
+        it = items[r["item_id"]]
+        if not (r["state"] in ("answerable", "not_answerable") and (r["state"] == "answerable") == it["label"]["answerable"]):
+            out.append(pos)
+    return sorted(out, key=int)
+
+
+def review_view(n: int, total: int, item: dict, rec: dict, texts: dict[str, str]) -> dict:
+    """Both sides of one disagreement: the audit's label and sentences, and the key's label, how it was made, and its
+    evidence or, for a constructed item, the passage the previous version had. The blind is over; this is unblinded
+    by design, and the review records that it saw the key."""
+    lab, prov = item["label"], item["provenance"]
+    con = prov["construction"]
+    note = prov["note"]
+    return {
+        "n": n, "total": total, "position": rec["position"], "title": item["document"]["title"],
+        "question": item["question"]["text"],
+        "parts": [{"part": p["part_id"], "heading": p["heading"], "text": texts[p["part_id"]],
+                   "sentences": sentences(texts[p["part_id"]])} for p in item["document"]["parts"]],
+        "audit": {"state": rec["state"], "note": rec["note"],
+                  "spans": [{"part": s["part_id"], "start": s["char_start"], "end": s["char_end"]}
+                            for s in rec["sentences"]]},
+        "key": {"state": "answerable" if lab["answerable"] else "not_answerable", "method": prov["label_method"],
+                "kind": lab.get("unanswerable_kind"), "gold_answers": lab.get("gold_answers") or [],
+                "evidence": [{"part": e["part_id"], "start": e["char_start"], "end": e["char_end"]}
+                             for e in lab.get("evidence") or []],
+                "note": {"text": note["text"], "author": note["author"], "model_written": note.get("model_written"),
+                         "model_id": note.get("model_id")} if note else None,
+                "removed": {"from": con["source_unit"]["doc_id"], "text": con["source_unit"]["span"]["text"],
+                            "anchors": [a["term"] for a in con["anchors"]]} if con else None,
+                "jury": [{"model_id": v["model_id"], "state": v["state"], "rationale": v["rationale"]}
+                         for v in (prov["jury"] or {}).get("verdicts", [])]},
+    }
+
+
+def check_review(sub: dict) -> dict:
+    decision = sub.get("decision")
+    if decision not in REVIEW:
+        raise ValueError(f"decision must be one of {REVIEW}")
+    secs = sub.get("seconds")
+    return {"decision": decision, "note": str(sub.get("note", "")).strip(), "saw_key": True,
+            "seconds": round(float(secs), 1) if isinstance(secs, (int, float)) else None}
+
+
 def complete(root: Path) -> bool:
     """Has a blind audit finished? tools/score_audit.py writes audit/<key>/complete.json only when the whole sample
     is saved. Scoring the scored split and publishing both refuse until then (PB-DEC 047)."""

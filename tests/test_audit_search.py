@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-PAGE = Path(__file__).resolve().parents[1] / "tools" / "audit_page.html"
+PAGE = Path(__file__).resolve().parents[1] / "tools" / "audit_search.js"
 SENTENCES = [
     "Hospitals are reimbursed monthly for each covered stay.",     # 0
     "Payment is made monthly and is paid in arrears.",             # 1

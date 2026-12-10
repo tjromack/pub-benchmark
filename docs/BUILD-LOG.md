@@ -703,3 +703,46 @@ Entry template: **What happened · Decisions · Learnings · What broke (+ fix) 
 
 ### Open / next
 - **Trevor:** the rest of the audit. Then everything listed in the previous entry.
+
+---
+
+## 2026-12-09 — The blind audit: 0.68, and a second look
+
+### What happened
+- Trevor finished all 50. His labels were committed as saved (`c770af4`) before anything compared them with the key.
+  Then `score_audit.py` computed the pre-registered rate once: **34/50 = 0.68, Wilson [0.54, 0.79]** (`4363a96`).
+  Evidence overlap where both said answerable: 21/29. Marked implausible or malformed: 0/50.
+- **The disagreements go one way.** 20 sampled items are not answerable in the key; the audit marked 15 of them
+  answerable. 1 goes the other way. 12 are Medicare, 4 finance.
+- The protocol didn't say how disagreements change the key. Trevor chose a second look (PB-DEC 050): a local review
+  page with both sides; still disagree or unsure makes an item contested in v1.1. The rule went into the methodology
+  before any review decision.
+- Built `tools/review_server.py` + `review_page.html`; the search matcher moved to `tools/audit_search.js`, shared by
+  both pages. Checked in a scripted DOM against the live servers (headless Edge printed nothing on this machine).
+
+### Decisions
+- PB-DEC 050: the second look; disagreements become contested, never relabeled; 0.68 stays the published rate.
+
+### Learnings
+- **The limitations section guessed 90% agreement.** The measured rate is 68%, and the interval's top (0.79) is
+  below the guess. "Never softened afterwards" now has something to bite on.
+- **The audit's own design probably lowered the rate.** Hiding the worked examples protected the blind, and removed
+  the calibration on "about the subject but doesn't state it", exactly where 15 of 16 disagreements sit. Examples
+  from outside the dataset would have kept both.
+- **A human fell into the trap the benchmark sets, 15 times in 20.** Whether that says more about the key or about
+  the task's difficulty is what the second look is for, and either answer is a case-study finding.
+- **Claude held back its own reading** of the disagreements: a model from one juror's family judging the key isn't
+  independent, and showing it first would anchor the human.
+- **"/ to search" was advertised on the audit page and never wired up.** Found while building the review page and
+  fixed. A shortcut hint is a claim, and it needs a test or a check like any other.
+
+### What broke and the fix
+- Headless Edge printed no DOM and wrote no screenshot here; a scripted DOM (linkedom, in the scratchpad, against the
+  live servers) checked both pages instead.
+- A mutant went stale because the review view repeats a line the blind view has; it now targets the blind view's
+  own line. 23/23.
+
+### Open / next
+- **Trevor:** the second look (16 items).
+- Then: key v1.1 (contested items out), the methodology's §8/§10 numbers, scoring against v1.1, results v1, the site.
+  Then stop for approval.

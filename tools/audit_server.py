@@ -107,6 +107,8 @@ def handler(a: Audit):
         def do_GET(self) -> None:
             if self.path == "/":
                 self._send(200, (ROOT / "tools" / "audit_page.html").read_bytes(), "text/html; charset=utf-8")
+            elif self.path == "/search.js":
+                self._send(200, (ROOT / "tools" / "audit_search.js").read_bytes(), "text/javascript; charset=utf-8")
             elif self.path == "/api/state":
                 self._json(200, a.state())
             elif m := re.fullmatch(r"/api/item/(\d+)", self.path):

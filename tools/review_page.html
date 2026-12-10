@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit review</title>
+<style>
+/* The second look at the audit's disagreements (PB-DEC 050). Unblinded by design. Local, no requests beyond this
+   server. */
+:root { --bg:#f7f6f2; --sheet:#fff; --ink:#1d2128; --muted:#5d6470; --line:#dcdad3; --mine:#fbeeb8; --key:#cfeedd;
+  --hit:#dbe7fb; --focus:#1f4fa3; --mark:#b9d3ff; --a:#2f6b4f; --n:#a3322a; --f:#8a6a1f;
+  --serif: Georgia, "Times New Roman", serif; --sans: system-ui, "Segoe UI", Arial, sans-serif; }
+@media (prefers-color-scheme: dark) { :root { --bg:#15171b; --sheet:#1d2025; --ink:#e6e4de; --muted:#a2a7b0;
+  --line:#33373e; --mine:#5a4a12; --key:#1d4a35; --hit:#22324c; --focus:#8fb2ee; --mark:#2d4f8a; --a:#7fc6a2;
+  --n:#ec8f86; --f:#d9b75e; } }
+* { box-sizing: border-box }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 var(--sans); padding:0 16px 40px }
+.wrap { max-width: 1100px; margin: 0 auto; display: grid; gap: 12px }
+header { position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 12px 0 8px; border-bottom: 1px solid var(--line); display: grid; gap: 6px }
+.row { display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; justify-content:space-between }
+.bar { height:4px; background:var(--line); border-radius:2px; overflow:hidden } .bar i { display:block; height:100%; background:var(--ink) }
+.small { font-size:.85rem; color:var(--muted) }
+.card { background:var(--sheet); border:1px solid var(--line); border-radius:8px; padding:14px 16px }
+.q { font-family:var(--serif); font-size:1.2rem; font-weight:600; line-height:1.45 }
+.sides { display:grid; grid-template-columns: 1fr 1fr; gap:12px } @media (max-width: 760px) { .sides { grid-template-columns: 1fr } }
+.side h4 { margin:0 0 6px; font-size:.95rem } .side .lab { font-weight:700 }
+.side.mine { border-left: 6px solid var(--mine) } .side.key { border-left: 6px solid var(--key) }
+.quote { font-family:var(--serif); white-space:pre-wrap; background:var(--bg); border-radius:6px; padding:8px 10px; margin:6px 0; max-height:30vh; overflow:auto }
+.mw { font-size:.78rem; color:var(--muted); text-transform:uppercase; letter-spacing:.04em }
+.doc { position:relative; background:var(--sheet); border:1px solid var(--line); border-radius:8px; padding:16px 18px; height:50vh; overflow-y:auto;
+  font-family:var(--serif); line-height:1.65; white-space:pre-wrap; overflow-wrap:anywhere }
+.doc h3 { font-family:var(--sans); font-size:.95rem; margin:4px 0 10px; color:var(--muted); white-space:normal }
+.s { border-radius:2px } .s.mine { background:var(--mine) } .s.keyev { background:var(--key) }
+.s.mine.keyev { background: linear-gradient(var(--mine) 50%, var(--key) 50%) }
+.s.hit { box-shadow: inset 0 -3px var(--focus) } .s.cur { outline: 2px solid var(--focus); outline-offset: 1px }
+mark { background: var(--mark); color: inherit; border-radius: 2px }
+button { font:inherit; padding:7px 12px; border-radius:6px; border:1px solid var(--line); background:var(--sheet); color:var(--ink); cursor:pointer }
+button.on { outline: 3px solid var(--focus) }
+button.a { color:var(--a) } button.n { color:var(--n) } button.f { color:var(--f) }
+button.primary { background:var(--ink); color:var(--sheet); border-color:var(--ink) }
+input, textarea { font:inherit; padding:7px 10px; border:1px solid var(--line); border-radius:6px; background:var(--sheet); color:var(--ink) }
+textarea { width:100%; min-height:2.6em }
+.find { display:flex; flex:1 1 360px; gap:6px; align-items:center } .find button { padding:5px 9px }
+.pos { display:flex; flex-wrap:wrap; gap:4px } .pos button { padding:2px 7px; font-size:.8rem } .pos .done { opacity:.45 }
+.guide { white-space:pre-wrap; font-size:.9rem; max-height:40vh; overflow:auto }
+.err { color:var(--n) }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="row">
+      <strong>Audit review: the second look</strong>
+      <span class="small" id="progress"></span>
+      <span class="small">Keys: <b>K</b> key right · <b>D</b> I still disagree · <b>U</b> unsure · <b>/</b> search</span>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+  </header>
+
+  <div class="card small">
+    The blind audit is finished and its rate is recorded. This page shows both sides of each item where your audit
+    label and the key differ. <b>Key right</b> keeps the item as the key has it. <b>I still disagree</b> or
+    <b>Unsure</b> takes it out of scoring (contested) in the next key version. Your decision is recorded as made after
+    seeing the key, and is reported separately from the blind rate.
+  </div>
+
+  <div class="card">
+    <div class="small" id="doctitle"></div>
+    <div class="q" id="question"></div>
+  </div>
+
+  <div class="sides">
+    <div class="card side mine" id="mine"></div>
+    <div class="card side key" id="key"></div>
+  </div>
+
+  <div class="row">
+    <div class="find">
+      <input id="find" placeholder="Search the document" style="flex:1 1 auto">
+      <button id="prev" type="button" title="Previous match (Shift+Enter)">▲</button>
+      <button id="next" type="button" title="Next match (Enter)">▼</button>
+    </div>
+    <span class="small" id="findn"></span>
+    <button id="jmine" type="button">Your sentences ▸</button>
+    <button id="jkey" type="button">Key evidence ▸</button>
+    <button id="guidebtn" type="button">Definitions</button>
+  </div>
+  <div class="card guide" id="guide" hidden></div>
+  <div class="small">Yellow: sentences you selected. Green: the key's evidence. Search: words in any order, endings and
+    one typo forgiven, "quotes" for a phrase.</div>
+  <div class="doc" id="doc" aria-label="Document"></div>
+
+  <div class="row" style="justify-content:flex-start">
+    <button class="a" data-d="key_right">K · Key right</button>
+    <button class="n" data-d="disagree">D · I still disagree</button>
+    <button class="f" data-d="unsure">U · Unsure</button>
+  </div>
+  <textarea id="note" placeholder="Note (optional; recorded as yours)"></textarea>
+  <div class="row" style="justify-content:flex-start">
+    <button class="primary" id="save">Save and next</button>
+    <span class="small" id="msg"></span>
+  </div>
+  <div class="card"><div class="small" style="margin-bottom:6px">All items (faded = decided). You can reopen any.</div><div class="pos" id="positions"></div></div>
+</div>
+<script src="/search.js"></script>
+<script>
+let S = null, cur = 1, item = null, decision = null, started = 0, hits = [], hitAt = -1, index = null, findNote = "";
+let mineEls = [], keyEls = [], mineAt = -1, keyAt = -1;
+const $ = (id) => document.getElementById(id);
+const LABEL = { answerable: "Answerable", not_answerable: "Not answerable", implausible: "Implausible", malformed: "Malformed" };
+const KEYD = { key_right: "Key right", disagree: "I still disagree", unsure: "Unsure" };
+const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; };
+
+async function boot() {
+  S = await (await fetch("/api/state")).json();
+  $("guide").textContent = S.guide;
+  const next = Array.from({ length: S.total }, (_, i) => i + 1).find((p) => !S.done.includes(p));
+  await open(next || 1);
+}
+
+function renderPositions() {
+  $("positions").innerHTML = "";
+  for (let p = 1; p <= S.total; p++) {
+    const b = el("button", S.done.includes(p) ? "done" : "", p);
+    if (p === cur) b.classList.add("on");
+    b.title = S.saved[p] ? KEYD[S.saved[p]] : "not decided";
+    b.onclick = () => open(p); $("positions").appendChild(b);
+  }
+  $("progress").textContent = `${S.done.length} of ${S.total} decided · item ${cur} (audit position ${item ? item.position : "?"})`;
+  $("bar").style.width = `${100 * S.done.length / S.total}%`;
+}
+
+const overlaps = (spans, part, s, e) => spans.some((x) => x.part === part && x.start < e && s < x.end);
+
+function sides() {
+  const m = $("mine"); m.innerHTML = "";
+  m.append(el("h4", "", "Your blind audit label"), el("div", "lab", LABEL[item.audit.state]));
+  m.append(el("div", "small", item.audit.spans.length ? `${item.audit.spans.length} sentence(s) selected, in yellow below.` : "No sentences selected."));
+  if (item.audit.note) m.append(el("div", "quote", item.audit.note));
+  const k = $("key"), K = item.key; k.innerHTML = "";
+  k.append(el("h4", "", "The key (v1.0)"), el("div", "lab", LABEL[K.state]));
+  k.append(el("div", "small", `Made by: ${K.method}${K.kind ? " · kind: " + K.kind.replace(/_/g, " ") : ""}`));
+  if (K.evidence.length) k.append(el("div", "small", `${K.evidence.length} evidence sentence(s), in green below.`));
+  if (K.gold_answers.length) { k.append(el("div", "mw", "Reference answer (model-written)")); k.append(el("div", "quote", K.gold_answers[0])); }
+  if (K.removed) {
+    k.append(el("div", "mw", `The passage the previous version (${K.removed.from}) had, absent from this one`));
+    k.append(el("div", "quote", K.removed.text));
+    k.append(el("div", "small", `Checked absent here: ${K.removed.anchors.map((a) => "“" + a + "”").join(", ")} (with variants)`));
+  }
+  if (K.note) { k.append(el("div", "mw", `Key's note (${K.note.model_written ? "model-written, " + (K.note.model_id || "") : K.note.author})`)); k.append(el("div", "quote", K.note.text)); }
+  for (const v of K.jury) { k.append(el("div", "mw", `Juror ${v.model_id} (model-written): ${LABEL[v.state] || v.state}`)); k.append(el("div", "quote", v.rationale)); }
+}
+
+async function open(n) {
+  cur = n; item = await (await fetch(`/api/item/${n}`)).json();
+  decision = null; $("note").value = ""; $("msg").textContent = ""; $("find").value = ""; $("findn").textContent = "";
+  hits = []; hitAt = -1; index = null; mineEls = []; keyEls = []; mineAt = -1; keyAt = -1;
+  document.querySelectorAll("[data-d]").forEach((b) => b.classList.toggle("on", S.saved[n] === b.dataset.d));
+  if (S.saved[n]) decision = S.saved[n];
+  $("doctitle").textContent = item.title; $("question").textContent = item.question;
+  sides();
+  const doc = $("doc"); doc.innerHTML = "";
+  for (const part of item.parts) {
+    doc.appendChild(el("h3", "", part.heading));
+    let at = 0;
+    for (const [s, e] of part.sentences) {
+      if (s > at) doc.appendChild(document.createTextNode(part.text.slice(at, s)));
+      const span = el("span", "s"); span.textContent = span._t = part.text.slice(s, e);
+      if (overlaps(item.audit.spans, part.part, s, e)) { span.classList.add("mine"); mineEls.push(span); }
+      if (overlaps(item.key.evidence, part.part, s, e)) { span.classList.add("keyev"); keyEls.push(span); }
+      doc.appendChild(span); at = e;
+    }
+    if (at < part.text.length) doc.appendChild(document.createTextNode(part.text.slice(at)));
+    doc.appendChild(document.createTextNode("\n\n"));
+  }
+  $("jmine").textContent = `Your sentences (${mineEls.length}) ▸`; $("jmine").disabled = !mineEls.length;
+  $("jkey").textContent = `Key evidence (${keyEls.length}) ▸`; $("jkey").disabled = !keyEls.length;
+  doc.scrollTop = 0; started = performance.now(); renderPositions();
+}
+
+function scrollTo(x) { const doc = $("doc"); doc.scrollTop = x.offsetTop - doc.clientHeight / 2; }
+$("jmine").onclick = () => { if (mineEls.length) { mineAt = (mineAt + 1) % mineEls.length; scrollTo(mineEls[mineAt]); } };
+$("jkey").onclick = () => { if (keyEls.length) { keyAt = (keyAt + 1) % keyEls.length; scrollTo(keyEls[keyAt]); } };
+
+function setDecision(d) { decision = d; document.querySelectorAll("[data-d]").forEach((b) => b.classList.toggle("on", b.dataset.d === d)); }
+document.querySelectorAll("[data-d]").forEach((b) => (b.onclick = () => setDecision(b.dataset.d)));
+
+function paint(span, ranges) {
+  span.textContent = span._t;
+  if (!ranges) return;
+  const rs = ranges.slice().sort((a, b) => a[0] - b[0]), merged = [];
+  for (const r of rs) { const last = merged[merged.length - 1]; if (last && r[0] <= last[1]) last[1] = Math.max(last[1], r[1]); else merged.push(r.slice()); }
+  const nodes = []; let at = 0;
+  for (const [i, j] of merged) {
+    if (i > at) nodes.push(document.createTextNode(span._t.slice(at, i)));
+    nodes.push(el("mark", "", span._t.slice(i, j))); at = j;
+  }
+  if (at < span._t.length) nodes.push(document.createTextNode(span._t.slice(at)));
+  span.replaceChildren(...nodes);
+}
+function clearFind() { for (const h of hits) { h.classList.remove("hit", "cur"); paint(h); } hits = []; hitAt = -1; $("findn").textContent = ""; }
+function find(q) {
+  clearFind();
+  if (!q || q.trim().length < 2) return;
+  const spans = Array.from(document.querySelectorAll(".s"));
+  if (!index) index = spans.map((x) => x._t);
+  const r = search(index, q);
+  for (const h of r.hits) { spans[h.n].classList.add("hit"); paint(spans[h.n], h.ranges); hits.push(spans[h.n]); }
+  if (!hits.length) { $("findn").textContent = "no match"; return; }
+  findNote = r.best < r.terms ? ` · none has all ${r.terms} terms; these have ${r.best}` : "";
+  go(1);
+}
+function go(d) {
+  if (!hits.length) return;
+  if (hitAt >= 0) hits[hitAt].classList.remove("cur");
+  hitAt = (hitAt + d + hits.length) % hits.length;
+  hits[hitAt].classList.add("cur"); scrollTo(hits[hitAt]);
+  $("findn").textContent = `${hitAt + 1} of ${hits.length} sentence${hits.length === 1 ? "" : "s"}${findNote}`;
+}
+let findTimer = 0;
+$("find").addEventListener("input", (e) => { clearTimeout(findTimer); findTimer = setTimeout(() => find(e.target.value), 150); });
+$("find").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") { e.preventDefault(); clearTimeout(findTimer); if (!hits.length) find(e.target.value); else go(e.shiftKey ? -1 : 1); }
+  if (e.key === "Escape") { e.target.value = ""; clearFind(); }
+});
+$("next").onclick = () => go(1);
+$("prev").onclick = () => go(-1);
+$("guidebtn").onclick = () => { $("guide").hidden = !$("guide").hidden; };
+
+document.addEventListener("keydown", (e) => {
+  if (["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+  if (e.key === "/") { e.preventDefault(); $("find").focus(); return; }
+  const d = { k: "key_right", d: "disagree", u: "unsure" }[e.key.toLowerCase()];
+  if (d) setDecision(d);
+});
+
+$("save").onclick = async () => {
+  if (!decision) { $("msg").innerHTML = '<span class="err">Choose a decision first.</span>'; return; }
+  const body = { decision, note: $("note").value, seconds: (performance.now() - started) / 1000 };
+  const r = await fetch(`/api/review/${cur}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  if (!r.ok) { $("msg").innerHTML = `<span class="err">${(await r.json()).error}</span>`; return; }
+  if (!S.done.includes(cur)) S.done.push(cur);
+  S.saved[cur] = decision;
+  const next = Array.from({ length: S.total }, (_, i) => i + 1).find((p) => !S.done.includes(p));
+  if (next) await open(next); else { renderPositions(); $("msg").textContent = "All decided. Thank you."; }
+};
+boot();
+</script>
+</body>
+</html>

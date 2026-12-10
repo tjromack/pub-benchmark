@@ -167,6 +167,12 @@ The key's error rate, measured once per key version that results are scored agai
 - **After the audit:** disagreements are reviewed, now unblinded. Corrections go into a new key version (v1.1), with a
   per-item change log. The published rate stays the rate of the version that was audited (v1.0), and the unaudited
   items carry that rate. No item is dropped from the sample after the fact.
+- **The second look** (PB-DEC 050, fixed after the rate and before any review decision): Trevor sees each
+  disagreement with both sides (his label and sentences; the key's label, method, evidence or removed passage, and
+  the jurors' rationales) and records *key right*, *still disagree* or *unsure*. *Key right* keeps the item as it is.
+  *Still disagree* and *unsure* make it `contested` in v1.1: out of scoring, kept and counted, the same treatment a
+  jury split gets. No label is rewritten by hand. The count of *key right* decisions is reported beside the blind
+  rate as a separate, anchored figure (made after seeing the key), never as a corrected rate.
 - **Not measured:** agreement between two humans. There is one auditor.
 - **Time:** not yet measured. Reading a 70k-character section for an absence takes longer than confirming a quote. The
   first five audit items are timed and the estimate is reported before the rest are labeled.

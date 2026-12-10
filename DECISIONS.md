@@ -880,3 +880,27 @@ deleted, never published.
   overrides); synonym lists (each one is a judgment about what counts as the same thing, made by whoever writes it).
 - **Tested:** `tests/test_audit_search.py` runs the matcher through node (8 cases, including that a short word doesn't
   match inside longer ones).
+
+## PB-DEC 050 — After the audit: a second look, and disagreements become contested (2026-12-09)
+**Status:** Decided by Trevor, after the blind rate (34/50 = 0.68, Wilson 0.54–0.79) and before any review decision.
+
+- **The gap:** methodology §8 said disagreements are "reviewed, now unblinded" into v1.1, but not who decides or
+  how, and §3 says nobody writes the key by hand.
+- **The result that made it matter:** 15 of the 16 disagreements are items the key calls not answerable that the
+  audit marked answerable (of 20 such items sampled); 1 goes the other way. Most of the audit's sentences on those
+  items are about the question's subject without stating what it asks for. That is the trap the items are built to
+  set, so the disagreements can't say on their own whether the key or the reading is wrong.
+- **Decision:** Trevor takes a second look at the 16 in a local review page (`tools/review_server.py`), seeing both
+  sides, and records key right / still disagree / unsure. Still disagree and unsure make the item `contested` in v1.1
+  (out of scoring, counted, published), as a jury split is. Key right keeps it. No label is rewritten by hand.
+- **Reporting:** 0.68 stays the published rate of v1.0, and the unaudited items carry it. The key-right count is a
+  separate, anchored figure (Build 3 measured how strongly seeing an answer pulls a labeler toward it: 0/99
+  overrides), never a corrected rate.
+- **Alternatives rejected:** all 16 contested with no second look (removes 15 of the 20 sampled not-answerable items,
+  probably good ones among them, and leans the key toward easier items); Claude judging the disagreements (a model
+  of the family of one juror, so not independent of the key); a second blind audit of v1.1 (a better-calibrated rate,
+  at about 2 more hours; possible later).
+- **Not shown to Trevor before his second look:** Claude's own reading of the 16. It would anchor him further.
+- **Learning:** the audit page showed the guide's definitions without its worked examples, because those quote real
+  items. That kept the blind and lost the calibration on "about the subject but doesn't state it". Worked examples
+  built from documents outside the dataset would keep both; a future audit should have them.
