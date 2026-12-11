@@ -101,4 +101,5 @@ uv run python tools/reproduce.py         # rebuild, replay every recorded respon
 
 ## License
 
-`[TKTK]` (proposed: MIT for code, CC BY 4.0 for the dataset; `DECISIONS.md` PB-DEC 011).
+Code: MIT ([`LICENSE`](LICENSE)). Dataset files: CC BY 4.0 ([`LICENSE-DATA.md`](LICENSE-DATA.md)). Source documents
+and recorded model responses keep their own terms (PB-DEC 011).

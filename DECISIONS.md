@@ -122,7 +122,9 @@ writing a note on every item and re-labeling 30+ items a week apart.
   in code no milestone has asked for.
 
 ## PB-DEC 011 — Only public documents; license (2026-10-22)
-**Status:** Public-documents rule decided (pin). License *Proposed*.
+**Status:** Public-documents rule decided (pin). License decided 2026-12-10, before the first push, as proposed
+(Trevor delegated open decisions to the recommendation): `LICENSE` (MIT), `LICENSE-DATA.md` (CC BY 4.0), which also
+says source documents and recorded model responses keep their own terms.
 
 - **Decision:** every source document is public and cited by URL and version. No client or private data, ever.
 - **Proposed:** MIT for the code (matching Builds 2 and 3) and CC BY 4.0 for the dataset files, so the items can be
