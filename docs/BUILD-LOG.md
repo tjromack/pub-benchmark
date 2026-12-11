@@ -22,7 +22,9 @@ Entry template: **What happened · Decisions · Learnings · What broke (+ fix) 
 | M7 · audit page (early) | `9228979` (approved) | allow-list payloads; live server scanned for all 241 ids; 15/15 mutants with a baseline | three blindness leaks through structure: ids, question author, the guide's own examples |
 | M6 · key frozen | `e56edc5` | key v1.0: 203 items (finance 78, Medicare 125), sha256 `a26cdc32…` | the freeze emptied the audit rehearsal's candidate pool |
 | M7 · blind audit | `4363a96` | 34/50 = 0.68 [0.54, 0.79]; 15 of 16 disagreements are not-answerable items read as answerable; second look 16/16 key right (anchored) | hiding the worked examples kept the blind and lost the calibration |
-| M8 · results v1 | (this entry) | 4 models at the ceiling; Haiku 5.5 M1 0.93; question-only leak 0.74 vs 0.54 in drafted detail items | the pre-registered breakdowns were never built; `site/data` was gitignored, so its byte check couldn't fail |
+| M10 · push + clean clone | (2026-12-10 entry) | fresh GitHub runner, no key: byte for byte in 415 s; release 168 MB | the first CI run started before the release it downloads existed |
+| M11 · self-score, case study | (2026-12-10 entry) | 16/16 after fixing three README gaps; case study with every number checked | two case-study figures were wrong until checked against their sources |
+| M8 · results v1 | `4c42d1a` | 4 models at the ceiling; Haiku 5.5 M1 0.93; question-only leak 0.74 vs 0.54 in drafted detail items | the pre-registered breakdowns were never built; `site/data` was gitignored, so its byte check couldn't fail |
 | M8 · runs (scoring waits for the audit) | `6b26d39` | 5 models × 203 items, 41-item repeats, baseline recorded; Anthropic $54.54, Google $11.68 for M8 | an account limit was scored as the models' failure; the next export would have published unaudited runs |
 
 ---
@@ -789,3 +791,39 @@ Entry template: **What happened · Decisions · Learnings · What broke (+ fix) 
 - **Trevor:** approve the M8 gate (results v1). Then the push, which is his call: it starts the clean-clone CI, the
   data release upload and the weekly new-model check.
 - M11: self-score and case study.
+
+---
+
+## 2026-12-10 — The push, the first real clean-clone run, and M11
+
+### What happened
+- Trevor approved M8, the push, and M11.
+- **Before anything went public:** git history scanned for key-shaped strings and for `.env`, `private/` or `data/`
+  files (none ever committed); the data release unpacked and scanned the same way (no keys, no email, no request
+  headers in the 3,104 cached responses; "authorization" hits were the documents' own text). Licenses decided as
+  PB-DEC 011 proposed: MIT for code, CC BY 4.0 for the dataset.
+- **Push order:** pushed to the private repo first, uploaded release `data-2026-11-02` (168,427,927 bytes, matching the
+  manifest), then let CI prove it before changing visibility. The first run failed with "release not found": it
+  started before the release existed. Re-run: **reproduced byte for byte on a fresh GitHub runner in 415 s**, then
+  built the site.
+- **M11:** self-score 16/16 after fixing the gaps it found (no "who it's for", no screenshot, a four-command
+  quickstart now one line); `docs/CASE-STUDY.md` written, with every number checked against its source.
+- The weekly new-model check now skips with a message when the repository has no API-key secrets, instead of
+  failing every week. Adding the secrets is Trevor's call.
+
+### Learnings
+- **Prove it private, then publish.** A push, a release and a passing run can all happen before anyone can see them.
+  Order matters: the release has to exist before the run that downloads it.
+- **Fact-check the case study like code.** Two figures were wrong in the first draft (a reply count off by three; a
+  vague "excluded as implausible" that was really three different reasons). Both were caught by reading the source.
+- **Headless Edge works here when launched through PowerShell's Start-Process and pointed at a served page.** From
+  Git Bash it printed nothing, and over `file://` the page loads without its CSS.
+
+### What broke and the fix
+- First CI run: release not found (ordering); re-run after the upload passed.
+- A shell command that would have read key prefixes from `.env` was blocked by the permission classifier; the secret
+  scan was redone without reading `.env` at all, which is all it needed.
+
+### Open / next
+- Trevor: whether to add API-key secrets for the weekly new-model check; whether to host the site (GitHub Pages)
+  so a reader can look before cloning.

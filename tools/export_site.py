@@ -152,8 +152,9 @@ def main() -> int:
     labels = Counter((r["domain"], r["label"]) for r in recs)
     write("summary.json", {
         "title": "pub-benchmark",
-        "promise": "An open, versioned dataset and leaderboard for one question: when the answer isn't in the "
-                   "document, does the model say so?",
+        "promise": "An open, versioned dataset of questions over public SEC filings and Medicare manuals, about half "
+                   "of them not answerable from the document they're asked of, and a leaderboard of how models handle "
+                   "both.",
         "domains": [{"id": d, "coverage": COVERAGE[d], "items": sum(1 for r in recs if r["domain"] == d),
                      "states": {s: n for (dd, s), n in sorted(states.items()) if dd == d},
                      "labels": {lab: n for (dd, lab), n in sorted(labels.items()) if dd == d}} for d in DOMAINS],

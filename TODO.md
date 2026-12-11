@@ -172,14 +172,16 @@ Decisions already settled: `DECISIONS.md` PB-DEC 001–011. OPEN: 012–014.
       **Rehearsed from a fresh local clone, no `.env`, every key blank: reproduced byte for byte in 4 m 16 s.**
 - [x] Runs made key-independent (results = run × key, PB-DEC 040) so reproduction survives the daily jury
 - [x] Clean-clone GitHub Action written (dormant until the repository is pushed)
-- [ ] Publish the release and run the Action on a fresh runner (needs the push: Trevor's call); badge
-- [ ] Rebuild the release whenever committed labels or runs change (the jury adds responses daily)
+- [x] Pushed 2026-12-10 (Trevor's approval); release `data-2026-11-02` published (168 MB, size matches the manifest);
+      the Action passed on a fresh runner; badge in the README
+- [x] Release current: no model call since `data-2026-11-02`; a future run rebuilds it (`tools/build_release.py`)
 - [x] Re-run job written, dormant until the push: a weekly check for new models that spends nothing, and a re-run a
       person starts with a cap (PB-DEC 048). A new run per re-run; prior versions stay visible
 - [x] Next.js 16.4.4 clears the two PostCSS advisories (PB-DEC 047): `npm audit` 0, typecheck and build pass
-- [ ] **Gate:** a cold clone on a fresh runner reproduces every published number byte for byte, no key. **← stop**
+- [x] **Gate:** a cold clone on a fresh GitHub runner reproduced every published number byte for byte, no key, in
+      415 s, then built the site (run 48706512885). **← stop**
 
 ## M11 — self-score, case study, launch write-up
-- [ ] Self-score against §01 (target 14+, no zero on 1/2/4/6); fix the gaps
-- [ ] `docs/CASE-STUDY.md` on the §06 template; every number checked against its source
-- [ ] **Gate:** 14+/16. Going public is Trevor's call.
+- [x] Self-score: 16/16 (`docs/SELF-SCORE.md`); gaps fixed first: who it's for, a screenshot, a one-line quickstart
+- [x] `docs/CASE-STUDY.md`; every number checked against its source (two corrected in the check)
+- [x] **Gate:** 14+/16. Going public approved by Trevor 2026-12-10.

@@ -34,6 +34,6 @@
   }
  ],
  "key_status": "The answer key is frozen (v1.0, 203 items): labels come from code where code can prove them and from a two-model jury elsewhere. A blind human audit of 50 items agreed with it on 34 (0.68, 95% interval 0.54 to 0.79); read every result with that rate in mind (methodology §8, §10).",
- "promise": "An open, versioned dataset and leaderboard for one question: when the answer isn't in the document, does the model say so?",
+ "promise": "An open, versioned dataset of questions over public SEC filings and Medicare manuals, about half of them not answerable from the document they're asked of, and a leaderboard of how models handle both.",
  "title": "pub-benchmark"
 }

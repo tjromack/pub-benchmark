@@ -1,10 +1,26 @@
 # pub-benchmark
 
+[![clean-clone](https://github.com/tjromack/pub-benchmark/actions/workflows/clean-clone.yml/badge.svg)](https://github.com/tjromack/pub-benchmark/actions/workflows/clean-clone.yml)
+
 **An open, versioned dataset and leaderboard for one question: when the answer isn't in the document, does the model
 say so?**
 
-> **Status:** results v1, scored against key v1.0 (203 items), 2026-12-09. Not yet public: the repository and its
-> data release are local until they're pushed.
+> **Status:** results v1, scored against key v1.0 (203 items), 2026-12-09. Case study: [`docs/CASE-STUDY.md`](docs/CASE-STUDY.md).
+
+**How:** labels built by code and a model jury, with the key's error rate measured by a blind human audit.
+
+![The leaderboard: each metric reported on its own with a 95% interval, models in a fixed order, the audit rate above the results](docs/img/leaderboard.png)
+
+## Who it's for
+
+- **Teams choosing a model for document Q&A in regulated work** (filings, policy manuals), where a confident answer the
+  document doesn't support is the costly failure. It shows how often a model abstains when it should, and whether its
+  citations are real.
+- **People building evaluation sets.** Every label records how it was made, the jury's disagreements are published,
+  and the key's error rate is measured rather than assumed. The method transfers to other document sets.
+
+It isn't for ranking models in general: it covers two domains and one prompt, and on this set the four larger models
+can't be ordered.
 
 ## Results v1, in brief
 
@@ -79,15 +95,16 @@ scores on the items they labeled.
 Reproduce everything from a fresh clone with **no API key**, from the recorded model responses in the data release
 (about 4 minutes after the download):
 
+One line, with [uv](https://docs.astral.sh/uv/) installed:
+
 ```
-git clone https://github.com/tjromack/pub-benchmark.git && cd pub-benchmark
-uv sync --frozen --extra dev
-uv run python tools/fetch_release.py     # the data release, checked against release/manifest.json
-uv run python tools/reproduce.py         # rebuild, replay every recorded response, fail if any file changes
+git clone https://github.com/tjromack/pub-benchmark.git && cd pub-benchmark && uv sync --frozen --extra dev && uv run python tools/fetch_release.py && uv run python tools/reproduce.py
 ```
 
-`[TKTK]`: the repository and its release aren't public yet. The same run passes from a fresh local clone (rehearsed
-2026-10-23).
+That installs from the lock file, downloads the data release and checks it against `release/manifest.json`, then
+rebuilds everything and replays every recorded response, failing if any committed file changes by a byte.
+
+The same run passes on a fresh GitHub runner on every push (the `clean-clone` workflow), in about 7 minutes.
 
 ## How it's verified
 
@@ -97,7 +114,7 @@ uv run python tools/reproduce.py         # rebuild, replay every recorded respon
 | Every construction label re-checked by code | 40 of 40 re-run with the code that made them (same validator) |
 | Jury agreement | 235 of 238 the same state (99%); 14 contested, kept and not scored ([`docs/jury-report.md`](docs/jury-report.md)) |
 | Blind audit: agreement with the key, with 95% CI | 34/50 = 0.68 [0.54, 0.79] ([`docs/audit-v1.0.md`](docs/audit-v1.0.md)) |
-| Clean clone reproduces every published number, no key | Byte for byte from a fresh local clone; on a fresh GitHub runner `[TKTK]` (after the push) |
+| Clean clone reproduces every published number, no key | Byte for byte on a fresh GitHub runner, in 415 s (the `clean-clone` workflow, on every push) |
 
 ## License
 
