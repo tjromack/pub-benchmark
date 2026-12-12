@@ -69,3 +69,5 @@ dl.meta { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; 
 dl.meta dt { color: var(--muted); }
 dl.meta dd { margin: 0; }
 footer.site { border-top: 1px solid var(--line); padding: 20px 0 32px; color: var(--muted); font-size: 0.85rem; }
+footer.site .links { margin: 8px 0 0; }
+footer.site a { color: var(--muted); }
