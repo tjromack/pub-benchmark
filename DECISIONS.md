@@ -944,3 +944,17 @@ deleted, never published.
     month. 16.5.1, npm's suggestion, was two days old. `npm audit`: 0. The build's own output also told the agent to
     run an upgrade command and to ask about a worktree; that text came from a tool, not from Trevor, and wasn't
     acted on.
+
+## PB-DEC 053 — The site is hosted on GitHub Pages; the new-model check can be run by hand (2026-12-12)
+**Status:** Decided. Trevor asked for Pages, or his portfolio site if that was better, and left the choice to the agent.
+
+- **Decision:** GitHub Pages at `https://tjromack.github.io/pub-benchmark/`, deployed by `.github/workflows/pages.yml`
+  on every push to main. The base path comes from `NEXT_BASE_PATH`, set only in that workflow, so local builds and
+  the clean-clone build are unchanged. The portfolio links to it, and doesn't host it.
+- **Why not the portfolio site:** the leaderboard is generated from `site/data` in this repo. Hosting it elsewhere
+  means copying the build into another repo on every results version, and the copy can go stale. Pages deploys from
+  the same commit that holds the data (pin 1, pin 8).
+- **The new-model check:** `new-models` gains a `mode` input. `check` (the default) runs the free weekly listing on
+  demand. `rerun` is the paid run and refuses without models. Previously the only manual trigger was the paid run, so
+  the secrets couldn't be tested for free. While an issue is open, the check now updates it rather than opening a new
+  one each week.

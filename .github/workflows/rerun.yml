@@ -49,8 +49,16 @@ jobs:
             exit 0
           fi
           new=$(uv run --frozen python tools/check_new_models.py)
-          if [ -n "$new" ]; then
-            gh issue create --title "New models to consider for the benchmark" --body "$new"
+          title="New models to consider for the benchmark"
+          if [ -z "$new" ]; then echo "No new models."; exit 0; fi
+          # One open issue at a time: refresh it rather than open a duplicate each week. Closing it (after
+          # tools/check_new_models.py --update is committed) lets the next new model open a fresh one.
+          open=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then
+            gh issue edit "$open" --body "$new"
+            echo "Updated issue #$open"
+          else
+            gh issue create --title "$title" --body "$new"
           fi
 
   rerun:

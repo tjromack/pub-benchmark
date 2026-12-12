@@ -6,6 +6,9 @@
 say so?**
 
 > **Status:** results v1, scored against key v1.0 (203 items), 2026-12-09. Case study: [`docs/CASE-STUDY.md`](docs/CASE-STUDY.md).
+>
+> **Browse it:** the leaderboard, all 241 items and the methodology at **https://tjromack.github.io/pub-benchmark/**
+> (a static build of the committed `site/data`; nothing is computed in the browser).
 
 **How:** labels built by code and a model jury, with the key's error rate measured by a blind human audit.
 

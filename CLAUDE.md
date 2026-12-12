@@ -95,6 +95,11 @@ multi-model jury elsewhere, and the key's error rate is measured by one blind hu
   That's normal; don't resubmit.
 - **A job started before a lock existed doesn't hold the lock.** When adding a lock while a job runs, hold it on
   the job's behalf until it exits (M3).
+- **`gh` here has two accounts, and the active one may not be tjromack.** A 403 on push or on `gh secret list` means
+  the wrong account. Prefix that one command with `GH_TOKEN="$(gh auth token --user tjromack)"`; for git push add
+  `-c credential.helper= -c 'credential.helper=!gh auth git-credential'`. Don't switch the active account.
+- **Git Bash rewrites a leading `/` in env values** (`NEXT_BASE_PATH=/pub-benchmark` became a `C:/Program Files/Git`
+  path). Use `MSYS_NO_PATHCONV=1`.
 - **A labeler who sees the model's answer is not blind.** Build 3's suggestion-assisted labels came back 0/99
   overrides (FD-DEC 026). The audit page never shows, preloads or ships the jury's answer to the browser.
 

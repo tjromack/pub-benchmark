@@ -827,3 +827,30 @@ Entry template: **What happened · Decisions · Learnings · What broke (+ fix) 
 ### Open / next
 - Trevor: whether to add API-key secrets for the weekly new-model check; whether to host the site (GitHub Pages)
   so a reader can look before cloning.
+
+## 2026-12-12 — The site goes live; the new-model check runs
+
+### What happened
+- Trevor added the two API-key secrets and asked for hosting: Pages, or his portfolio if that was better. The agent
+  chose Pages (PB-DEC 053). The portfolio's case study should link to it; the portfolio repo isn't in this workspace,
+  so that link is still to add.
+- `next.config.mjs` reads the base path from `NEXT_BASE_PATH`; `pages.yml` builds with `/pub-benchmark` and
+  deploys. Before pushing, a local build was checked: every `href`/`src` in every page carries the base path.
+- **Live:** https://tjromack.github.io/pub-benchmark/. The home page, methodology, limitations, items, guide and an
+  item page all returned 200, the stylesheet loaded, and a headless screenshot showed the styled leaderboard.
+- `new-models` gained a free `mode=check` dispatch. Its first run found both secrets, listed the providers' models
+  and opened issue #1 with 7 ids not in `release/known-models.json`. Some of them (image, transcription) aren't
+  text models this benchmark could score; the list is a prompt for a person, not a queue.
+- That exposed a gap: nothing marks a listed id as seen, so the same issue would have reopened every Monday. While
+  one is open, the job now updates it instead.
+
+### What broke and the fix
+- **`gh` was logged in as a second account** ("internetter"), which can't read the repo's secrets (403) or push to it
+  (403). The earlier pushes worked, so the active account must have changed since. Commands now run with tjromack's
+  token for that call only (`GH_TOKEN="$(gh auth token --user tjromack)"`); the active account wasn't switched.
+- **Git Bash rewrote `NEXT_BASE_PATH=/pub-benchmark`** into `C:/Program Files/Git/pub-benchmark`, and Next refused
+  it. Fixed with `MSYS_NO_PATHCONV=1` locally; the Linux runner isn't affected.
+
+### Open / next
+- Trevor: review issue #1. If none of the ids are worth a run, run `tools/check_new_models.py --update`, commit the
+  snapshot and close the issue. A run of a new model is `new-models` with `mode=rerun`, the model ids and a cap.
