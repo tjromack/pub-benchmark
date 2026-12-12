@@ -2,6 +2,7 @@
  "anthropic": [
   "claude-fable-5",
   "claude-fable-5-1",
+  "claude-fable-5-2",
   "claude-haiku-4-5-20251001",
   "claude-haiku-5-5",
   "claude-opus-4-5-20251101",
@@ -43,12 +44,18 @@
   "gemini-3.8-flash-lite-tts",
   "gemini-3.8-flash-tts",
   "gemini-4-argon",
+  "gemini-4-carbon",
+  "gemini-4-hydrogen",
+  "gemini-4-neon",
   "gemini-flash-latest",
   "gemini-flash-lite-latest",
   "gemini-nano-banana-2.1",
+  "gemini-nano-banana-3",
   "gemini-omni-1.1-flash",
+  "gemini-omni-1.2-flash",
   "gemini-omni-flash-preview",
   "gemini-pro-latest",
-  "gemini-robotics-er-2-preview"
+  "gemini-robotics-er-2-preview",
+  "gemini-transcribe-1"
  ]
 }
