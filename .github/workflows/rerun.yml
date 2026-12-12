@@ -1,5 +1,6 @@
 # New models (M10, PB-DEC 048). The weekly check skips until ANTHROPIC_API_KEY and GOOGLE_API_KEY are repository secrets.
 # The weekly schedule only looks: it lists the providers' models and opens an issue when one is new. It spends nothing.
+# The same check can be started by hand (mode=check, the default).
 # A re-run spends money, so a person starts it, naming the model and a cap. It writes a new run, never overwriting one
 # (pin 8), and opens a pull request. Publishing stays a separate step (tools/publish_results.py).
 name: new-models
@@ -9,12 +10,17 @@ on:
     - cron: "0 12 * * 1"
   workflow_dispatch:
     inputs:
+      mode:
+        description: "check: list new models, free (the weekly job, run now). rerun: score the models below, paid."
+        type: choice
+        options: [check, rerun]
+        default: check
       models:
-        description: "Model ids to run, comma-separated (never a model that already has a run: the recorder would replay it)"
-        required: true
+        description: "rerun only: model ids, comma-separated (never a model that already has a run: the recorder would replay it)"
+        required: false
       cap_usd:
-        description: "Stop before any call if this run's estimate is above this many dollars"
-        required: true
+        description: "rerun only: stop before any call if this run's estimate is above this many dollars"
+        required: false
         default: "30"
 
 permissions:
@@ -24,7 +30,7 @@ permissions:
 
 jobs:
   detect:
-    if: github.event_name == 'schedule'
+    if: github.event_name == 'schedule' || inputs.mode == 'check'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -48,10 +54,15 @@ jobs:
           fi
 
   rerun:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'rerun'
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
+      - name: Refuse a re-run without models
+        if: inputs.models == ''
+        run: |
+          echo "mode=rerun needs the models input."
+          exit 1
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
         with:
