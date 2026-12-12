@@ -854,3 +854,14 @@ Entry template: **What happened · Decisions · Learnings · What broke (+ fix) 
 ### Open / next
 - Trevor: review issue #1. If none of the ids are worth a run, run `tools/check_new_models.py --update`, commit the
   snapshot and close the issue. A run of a new model is `new-models` with `mode=rerun`, the model ids and a cap.
+
+### Later the same day: issue #1 closed, and the portfolio entry
+- Trevor had the seven ids marked as seen (added to `release/known-models.json` exactly, nothing fetched) and the
+  issue closed; a re-run of the check printed "No new models." None was scored: at the ceiling, a new large model
+  would add a row, not information.
+- The hosted site gained a GitHub link in the nav and repo/case-study links in the footer; a reader arriving from
+  the portfolio had no way back to the source. The repo's GitHub description, topics and homepage were set.
+- **Portfolio:** the case study was written straight into the tjromack-site repo (same machine) in that site's
+  format and voice, rather than handed over as a brief. Figures were re-derived from this repo's outputs, as that
+  repo's update guide requires; three draft sentences that overreached their sources were cut back before the build.
+  `astro check` 0 errors; seo-check and figure-check pass. Committed there, not pushed: a push deploys.
